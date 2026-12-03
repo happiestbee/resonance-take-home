@@ -1,0 +1,191 @@
+<!doctype html>
+<!-- Design sketch for the pre-submission claims assistant. Rendered to docs/design.png (1600 px wide). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pre-submission claims assistant: design</title>
+<style>
+  :root {
+    --ink: #191919; --ink-2: #555b66; --line: #d9dde3; --page: #ffffff; --panel: #f7f8fa;
+    --rules: #257de0; --rules-bg: #eef5fd;
+    --ai: #f47230;    --ai-bg: #fef3ec;
+    --human: #00b894; --human-bg: #e9f8f4;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink);
+         font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .sheet { width: 1600px; padding: 40px 48px 36px; }
+  h1 { font-size: 30px; margin: 0 0 4px; font-weight: 700; letter-spacing: -0.01em; }
+  .sub { color: var(--ink-2); margin: 0 0 28px; font-size: 16px; }
+  .flow { display: grid; grid-template-columns: 250px 34px 1fr 34px 1fr 34px 1fr; align-items: stretch; }
+  .arrow { display: flex; align-items: center; justify-content: center; color: #9aa1ab; font-size: 26px; }
+  .box { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); padding: 16px 18px; }
+  .stage { border-radius: 12px; padding: 0; overflow: hidden; border: 1px solid var(--line); background: #fff;
+           display: flex; flex-direction: column; }
+  .stage .head { padding: 12px 18px 10px; border-bottom: 1px solid var(--line); }
+  .stage .head .tag { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600;
+                      text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-2); }
+  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .stage .head h2 { margin: 4px 0 0; font-size: 19px; }
+  .stage .head .meta { color: var(--ink-2); font-size: 13px; margin-top: 2px; }
+  .stage .body { padding: 12px 18px 16px; flex: 1; }
+  .rules .head { background: var(--rules-bg); } .rules { border-top: 4px solid var(--rules); }
+  .ai .head { background: var(--ai-bg); }       .ai { border-top: 4px solid var(--ai); }
+  .human .head { background: var(--human-bg); } .human { border-top: 4px solid var(--human); }
+  .label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-2);
+           margin: 10px 0 4px; }
+  .label:first-child { margin-top: 0; }
+  ul { margin: 0; padding-left: 18px; } li { margin: 2px 0; }
+  .out { margin-top: 12px; padding: 9px 12px; border-radius: 8px; background: var(--panel); border: 1px solid var(--line);
+         font-size: 14px; }
+  .out b { font-weight: 600; }
+  .inputs h2 { margin: 0 0 8px; font-size: 17px; }
+  .inputs .file { padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .inputs .file:last-of-type { border-bottom: none; }
+  .inputs .file span { color: var(--ink-2); display: block; font-size: 12.5px; }
+  .gate { margin: 18px 0 0; display: grid; grid-template-columns: 250px 34px 1fr 34px 1fr 34px 1fr; }
+  .gate .note { grid-column: 3 / 6; border: 1px dashed #b9c0ca; border-radius: 10px; padding: 9px 14px; font-size: 14px;
+                color: var(--ink); background: #fff; }
+  .eval { margin-top: 22px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel);
+          padding: 16px 20px; display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 28px; }
+  .eval h3 { margin: 0 0 6px; font-size: 16px; }
+  .eval p { margin: 0; font-size: 14px; color: var(--ink); }
+  .big { font-size: 22px; font-weight: 700; }
+  .k { color: var(--ink-2); font-size: 13px; }
+  .stats { display: flex; gap: 22px; margin-top: 6px; }
+  .legend { display: flex; gap: 22px; margin-top: 18px; color: var(--ink-2); font-size: 13px; align-items: center; }
+  .legend span { display: inline-flex; align-items: center; gap: 7px; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>Pre-submission claims assistant: design</h1>
+  <p class="sub">Before a home-care claim is submitted: predict paid or denied (and the payer's denial code), explain why
+    with the payer's own policy, suggest the fix, and let a billing specialist decide. <b>Rules decide · AI explains · a person approves.</b></p>
+
+  <div class="flow">
+    <div class="box inputs">
+      <h2>Synthetic data pack</h2>
+      <div class="file">Claims to check <span>546 unsubmitted claims</span></div>
+      <div class="file">Claims history <span>3,830 with outcomes (paid / denied + code)</span></div>
+      <div class="file">EVV visits <span>5,076 clock-in/out records</span></div>
+      <div class="file">Authorizations <span>780 (patient, service, window, units)</span></div>
+      <div class="file">Payer manuals + bulletins <span>Northwind · Harbor · Summit</span></div>
+      <div class="out"><b>loader.py</b>: normalize payer names and dates, de-duplicate, verified EVV minutes per
+        patient-service-day, split policy into citable sections. Read-only.</div>
+    </div>
+    <div class="arrow">→</div>
+
+    <div class="stage rules">
+      <div class="head">
+        <div class="tag"><i class="dot" style="background:var(--rules)"></i>1 · Deterministic rules</div>
+        <h2>Rules engine <span style="font-weight:400">(rules.py)</span></h2>
+        <div class="meta">Every claim · instant · $0 · unit-tested · auditable</div>
+      </div>
+      <div class="body">
+        <div class="label">Per-claim checks</div>
+        <ul>
+          <li>D01 verified EVV exists · D09 units ≤ EVV time</li>
+          <li>D03 timely filing (bulletins by date of service)</li>
+          <li>D04 modifier · D07 / D08 authorization</li>
+          <li>D10 Summit whole-hour rule <i>(inferred from history)</i></li>
+        </ul>
+        <div class="label">Replayed in submission order</div>
+        <ul>
+          <li>D02 authorization drawdown · D05 duplicates · D06 daily cap</li>
+        </ul>
+        <div class="label">One code per claim</div>
+        <ul><li>Each payer's checking order, learned from dev claims only</li></ul>
+        <div class="out"><b>Prediction</b> (authoritative): paid / denied + code, with evidence and policy citation
+          → <b>predictions.csv</b></div>
+      </div>
+    </div>
+    <div class="arrow">→</div>
+
+    <div class="stage ai">
+      <div class="head">
+        <div class="tag"><i class="dot" style="background:var(--ai)"></i>2 · AI triage</div>
+        <h2>Claude Haiku 5.5 <span style="font-weight:400">(llm_triage.py)</span></h2>
+        <div class="meta">Flagged claims only (~33%) · ≈ $0.16 per 1,000 claims · cached</div>
+      </div>
+      <div class="body">
+        <div class="label">Context it gets</div>
+        <ul>
+          <li>The claim, its EVV and authorization, the rules' findings</li>
+          <li>All payer manuals + bulletins (cached prompt prefix)</li>
+        </ul>
+        <div class="label">Strict structured output (Pydantic)</div>
+        <ul><li>risk · code · plain-English reason · one citation · concrete fix · confidence</li></ul>
+        <div class="label">Code-side guards → a person must look</div>
+        <ul>
+          <li>call / validation failed · confidence &lt; 0.75</li>
+          <li>citation not a real section of this payer's documents</li>
+          <li>disagrees with the rules · any rule review flag</li>
+        </ul>
+        <div class="out"><b>Advisory only</b>: explains and suggests; never changes the prediction.</div>
+      </div>
+    </div>
+    <div class="arrow">→</div>
+
+    <div class="stage human">
+      <div class="head">
+        <div class="tag"><i class="dot" style="background:var(--human)"></i>3 · Human in the loop</div>
+        <h2>Review queue <span style="font-weight:400">(app.py, Streamlit)</span></h2>
+        <div class="meta">Billing specialist · every flagged claim</div>
+      </div>
+      <div class="body">
+        <div class="label">What they see</div>
+        <ul>
+          <li>Queue ordered by risk × billed $</li>
+          <li>Rules verdict, every rule that fired, evidence on file</li>
+          <li>Quoted payer policy</li>
+          <li>AI fix + confidence; badge when it disagrees</li>
+        </ul>
+        <div class="label">What they do</div>
+        <ul>
+          <li><b>Approve</b> · <b>Override</b> (reason required) · <b>Hold</b></li>
+        </ul>
+        <div class="out"><b>review_log.csv</b>, append-only. Nothing is edited or submitted automatically.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="gate">
+    <div class="note"><b>Gate to the AI and to a person:</b> any rule fired, or a review flag: inferred rule ·
+      corrected claim · EVV visit pending · payer's code order untested. Clean claims skip the AI and are marked ready to submit.</div>
+  </div>
+
+  <div class="eval">
+    <div>
+      <h3>How we know it works (evaluator.py)</h3>
+      <p>History split 70/30 <b>dev / eval</b>, stratified by payer × outcome, frozen before any rule was written.
+        Everything was tuned on dev; eval was scored <b>once</b>.</p>
+    </div>
+    <div>
+      <h3>Rules on held-out claims (1,151)</h3>
+      <div class="stats">
+        <div><div class="big">100%</div><div class="k">precision</div></div>
+        <div><div class="big">94.6%</div><div class="k">recall (= ceiling)</div></div>
+        <div><div class="big">0%</div><div class="k">false positives</div></div>
+      </div>
+      <p class="k" style="margin-top:6px">Every miss is an opaque D99 ("contact payer") with no visible cause.</p>
+    </div>
+    <div>
+      <h3>AI on 40 past claims (real outcomes)</h3>
+      <div class="stats">
+        <div><div class="big">40/40</div><div class="k">valid, real citations</div></div>
+        <div><div class="big">4/4</div><div class="k">cited the bulletin</div></div>
+        <div><div class="big">3 of 3</div><div class="k">disagreements: payer sided with rules</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <span><i class="dot" style="background:var(--rules)"></i>Deterministic, decides</span>
+    <span><i class="dot" style="background:var(--ai)"></i>AI, advisory</span>
+    <span><i class="dot" style="background:var(--human)"></i>Human, approves</span>
+    <span style="margin-left:auto">Synthetic data: scores are an upper bound for real payers, not a forecast.</span>
+  </div>
+</div>
+</body>
+</html>

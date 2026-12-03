@@ -17,17 +17,9 @@ A prototype for Exchange4Health's home-care billing teams. Before a claim goes t
 
 ## How it works (design sketch)
 
-```
-data/ (read-only) ──► loader ──► RULES (plain Python, all 546 claims, $0, unit-tested)
-                                   │  EVV · units · timely filing · authorization · modifier · duplicates · daily cap
-                                   │  → predicted status + ONE denial code (authoritative), with evidence and policy citation
-                                   ▼  only flagged claims (~33%)
-                                 HAIKU 5.5 TRIAGE (strict Pydantic output, cached in .cache/)
-                                   │  → plain-English reason, one citable policy source, concrete fix, confidence
-                                   │  guards force human review: failed call · confidence < 0.75 · bad citation ·
-                                   ▼  disagrees with the rules · inferred rule · corrected claim · pending EVV · untested precedence
-                                 REVIEW QUEUE (Streamlit): approve · override (reason required) · hold → review_log.csv
-```
+![Design sketch: synthetic data → deterministic rules (every claim) → Haiku 5.5 triage (flagged claims only, advisory) → human review queue, with the dev/eval evaluation underneath](docs/design.png)
+
+The source of the diagram is [docs/design.html](docs/design.html).
 
 **Why this split.**
 - **The rules decide.** In the history, structured checks reproduce every denial that has a visible cause, with almost no false alarms. They are cheap, instant and auditable.
@@ -49,21 +41,30 @@ The full plan and risk decisions are in [PLAN.md](PLAN.md). Every choice and mea
 
 ## Run it
 
-You need Python 3.11+. Put the provided data pack in `data/` (it is not committed).
+You need Python 3.11+. The repo includes everything needed to run it offline:
+- the synthetic data pack (`data/`, read-only);
+- every saved AI response (`.cache/`);
+- the evaluation record (`outputs/metrics_*.json`).
+
+**No API key is needed** unless you want new AI calls.
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
-pytest -q                                                    # 258 tests, no network, $0
-python -m src.evaluator --split-report                       # verify the data and the frozen dev/eval split
-python -m src.evaluator --rules-only --split dev --check-targets   # rules backtest (eval split: scored once)
-python -m src.evaluator --llm --split dev --limit 40 --check-targets  # AI triage scored on past claims (~$0.02, cached)
-python -m src.pipeline --rules-only --all --out predictions.csv    # predictions for all 546 claims, $0
-python -m src.pipeline --limit 15                            # + Haiku triage for 15 flagged claims (needs ANTHROPIC_API_KEY)
-streamlit run app.py                                         # the review queue; works offline from saved results
+streamlit run app.py      # the review queue at http://localhost:8501 (AI notes come from .cache/, $0)
+pytest -q                 # 258 tests, no network, $0
+```
+
+**Optional commands, all $0 unless marked:**
+```bash
+python -m src.evaluator --split-report                                # verify the data and the frozen dev/eval split
+python -m src.evaluator --rules-only --split dev --check-targets      # rules backtest (the eval split was scored once)
+python -m src.evaluator --llm --split dev --limit 40 --check-targets  # AI scored on past claims (cached, so $0)
+python -m src.pipeline --rules-only --all --out predictions.csv       # predictions for all 546 claims
+python -m src.pipeline --limit 15 --dry-run                           # cost estimate for AI triage (no calls)
 ```
 
 **Keys and spending:**
-- The API key is read from the shell's `ANTHROPIC_API_KEY` and is never stored.
+- New AI calls read the key from the shell's `ANTHROPIC_API_KEY`. It is never stored, logged or committed.
 - Every AI runner takes `--limit`, which defaults to 20.
 - A cost estimate is printed before any call (`--dry-run` stops there).
 - More than 50 live calls need `--approve-cost`.
@@ -121,21 +122,9 @@ streamlit run app.py                                         # the review queue;
 - **Authorizations, duplicates and Harbor's daily cap depend on earlier claims.** Claims are replayed in submission order (ties broken by claim id), mixing history with the unsubmitted claims, so a prediction can depend on another claim's *predicted* outcome.
 - **Corrected claims (frequency 7)** are never treated as duplicates and always go to a person. The history has no examples of them.
 
-## Demo path (about 10 minutes)
+## Demo
 
-1. **Problem (1 min):** the 546 claims, 169 predicted denials, $17.8k at risk. These are the KPI tiles on the Review queue tab. The batch overview below them shows which denial reasons hold the money and why claims need a person.
-2. **A denial with a fix (2 min).** The top of the queue is the highest risk × dollars. Open it to show the rules verdict, the evidence (for example verified minutes against billed units), the quoted policy, then the AI's plain-English reason, its fix and its citation.
-3. **Where a person matters (2 min):**
-   - a Summit D10 claim (inferred rule, AI disagrees);
-   - a corrected claim;
-   - a `manual_edit_pending` EVV hold;
-   - an `untested_precedence` claim.
-   
-   Then override one with a reason and show `outputs/review_log.csv`.
-4. **Does it work? (3 min)** On the "How well does it work?" tab:
-   - eval scored once, recall capped by the opaque D99s;
-   - the AI evaluation: when it disagreed, the payer sided with the rules.
-5. **How I built it with AI (2 min):** see below.
+A 10-minute walkthrough, with the claims to open, is in [docs/DEMO.md](docs/DEMO.md).
 
 ## Not in v1
 
@@ -157,6 +146,11 @@ streamlit run app.py                                         # the review queue;
 ## How AI was used
 
 **Tools.** Built with Claude Code (Opus 5.5 and Sonnet 5.5). Claude Haiku 5.5 runs per claim at runtime.
+
+**How the work was steered:**
+- [CLAUDE.md](CLAUDE.md) holds the standing rules: the rules-vs-AI boundary, a $40 budget, `--limit`, the cache and the test standards.
+- [PLAN.md](PLAN.md) was agreed before any code. It was built in four slices, each verified and committed.
+- [DECISIONS.md](DECISIONS.md) records every scope choice and measured number as it happened.
 
 **How its work was checked:**
 - a read-only inspection of the data before any design;
