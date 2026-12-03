@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "MEDIUM",
+    "predicted_denial_code": "NONE",
+    "predicted_denial_reason": "The claim appears payable: 28 units match the 430 verified minutes (430 / 15 = 28 complete units, with Harbor's no-partial-units rule), modifier U3 is correct for a Saturday T1019 on 2026-09-19, the 28 units are under the 32-unit daily maximum, and Harbor has no timely filing limit. The corrected claim (frequency 7) references C018284, so it is not a duplicate, but the remaining balance on AUTH10396 (60 units authorized) is not shown and must be checked.",
+    "cited_policy_source": "PY02 bulletin 2026-08",
+    "suggested_fix": "Confirm that AUTH10396 has at least 28 units remaining after earlier paid claims, and confirm that original claim C018284 was denied for the modifier so the correction is valid. Keep modifier U3, frequency code 7, and original_claim_id C018284.",
+    "confidence": 0.8,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 436,
+    "o": 908,
+    "r": 4038,
+    "w": 0
+  }
+}

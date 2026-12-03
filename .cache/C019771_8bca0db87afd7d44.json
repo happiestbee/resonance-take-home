@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D10",
+    "predicted_denial_reason": "The rules engine predicts a Summit contract-specific denial based on an inferred whole-hour billing rule (contract amendment 3) that is not in the published manual. The EVV record supports the billed units: 148 verified minutes is 9 full 15-minute units with 13 minutes left over, and partial units are not billable under PY03 manual section 9.1, so 9 units matches the published rule.",
+    "cited_policy_source": "PY03 manual \u00a79.5",
+    "suggested_fix": "Confirm whether Summit contract amendment 3 requires whole-hour billing before submitting. If it does, change units from 9 to 8 (120 verified minutes, 2 whole hours). If it does not, leave units at 9 and document the contract check before submitting.",
+    "confidence": 0.5,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 556,
+    "o": 1082,
+    "r": 4038,
+    "w": 0
+  }
+}

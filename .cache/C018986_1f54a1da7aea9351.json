@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D05",
+    "predicted_denial_reason": "A claim for patient PT0153, service T1019, date of service 2026-10-12 was already submitted to Northwind, so this new frequency-code 1 claim duplicates it and will be denied under manual \u00a76.4. The other checks pass: 203 verified minutes support 14 units (13 full units plus an 8-minute remainder), the authorization AUTH12006 covers the date with 252 units, and the claim was filed 21 days after service, within the 30-day limit.",
+    "cited_policy_source": "PY01 manual \u00a76.4",
+    "suggested_fix": "Do not submit C018986 as a new claim; first look up the earlier submitted claim for PT0153, T1019 on 2026-10-12. If that earlier claim was denied for a fixable reason, submit a corrected claim with frequency code 7 and that claim's ID in original_claim_id; if it was paid or is pending, leave this claim unsent.",
+    "confidence": 0.9,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 518,
+    "o": 902,
+    "r": 4038,
+    "w": 0
+  }
+}

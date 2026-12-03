@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D10",
+    "predicted_denial_reason": "The rules engine predicts denial under an inferred Summit whole-hour billing rule, because 30 units is not a multiple of 4 (whole hours). Published terms support the claim: 454 verified EVV minutes covers 30 full 15-minute units (450 minutes), and the claim is within the 208-unit authorization and filed 7 days after service.",
+    "cited_policy_source": "PY03 manual \u00a79.5",
+    "suggested_fix": "Confirm with the Summit contract (Contract amendment 3) whether whole-hour billing applies to T1019; do not submit until confirmed. If it applies, change units from 30 to 28, which is 7 whole hours and within the 454 verified minutes; if it does not, the claim may be submitted as billed at 30 units.",
+    "confidence": 0.5,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 558,
+    "o": 912,
+    "r": 4038,
+    "w": 0
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D09",
+    "predicted_denial_reason": "The claim bills 33 units but the verified EVV time of 485 minutes supports only 32 whole 15-minute units (485/15 = 32.3), so Summit will deny the excess unit. The rules engine's D10 whole-hour rule is inferred from past denials and is not in the published Summit manual, so it is a less certain basis for the denial.",
+    "cited_policy_source": "PY03 manual \u00a79.1",
+    "suggested_fix": "Change units from 33 to 32 before submission, since partial units are not billable and only 32 full units are supported by 485 verified minutes. Before finalizing, confirm with the Summit contract whether a whole-hour billing rule (Contract amendment 3) applies, because it would change the correct unit count. If the claim has already been submitted, send a corrected claim with frequency code 7 and original_claim_id C008100.",
+    "confidence": 0.6,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 664,
+    "o": 917,
+    "r": 4038,
+    "w": 0
+  }
+}

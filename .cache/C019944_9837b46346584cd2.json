@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D09",
+    "predicted_denial_reason": "The claim bills 29 units, but the single verified EVV visit has 425 minutes, which supports only 28 complete 15-minute units under PY02's rule that partial units are not billable (425 / 15 = 28.33). The payer will deny the 29th unit as billed units exceeding verified EVV time.",
+    "cited_policy_source": "PY02 manual: Visit verification",
+    "suggested_fix": "Change units from 29 to 28 before submitting. Also adjust billed_amount from 156.60 to 151.20 at the same $5.40 per unit rate. Leave the modifier and auth_id as they are, since no other rule fires.",
+    "confidence": 0.95,
+    "requires_human_review": false
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 524,
+    "o": 628,
+    "r": 4038,
+    "w": 0
+  }
+}

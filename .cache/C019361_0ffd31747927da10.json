@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D02",
+    "predicted_denial_reason": "Claim C019361 bills 9 units of S5125 on 2026-10-22, but AUTH10492 has only 2 of its 40 units remaining, so Harbor will deny the 7 units above the balance. The 143 verified EVV minutes support 9 complete 15-minute units, so the billed units are not the problem.",
+    "cited_policy_source": "PY02 manual: Authorizations",
+    "suggested_fix": "Ask Harbor to issue a new or increased S5125 authorization covering the 7 units beyond the 2 remaining, or confirm whether the agency will bill only 2 units against AUTH10492. Do not resubmit the claim for 9 units until the authorization balance supports them, and check whether other claims have already drawn down the balance.",
+    "confidence": 0.9,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 518,
+    "o": 1189,
+    "r": 4038,
+    "w": 0
+  }
+}

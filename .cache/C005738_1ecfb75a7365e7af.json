@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D08",
+    "predicted_denial_reason": "Date of service 2026-10-04 falls outside authorization AUTH12249, which covers 2026-06-01 to 2026-08-31, so the payer will deny for an authorization that is not valid on that date. The claim was also submitted 69 days after service, past Summit's 60-day limit, so timely filing (D03) will likely be denied as well.",
+    "cited_policy_source": "PY03 manual \u00a79.2",
+    "suggested_fix": "Confirm whether Summit issued a new authorization covering 2026-10-04 for patient PT0168 and service T1005, and if one exists, replace auth_id AUTH12249 with that number and resubmit as a new claim. Do not expect a frequency-code-7 correction to fix the filing delay, because the 60-day limit is already exceeded; check the agency's contract under \u00a79.5 for any exception before deciding whether to write off the claim.",
+    "confidence": 0.85,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 618,
+    "o": 873,
+    "r": 4038,
+    "w": 0
+  }
+}

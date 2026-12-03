@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D09",
+    "predicted_denial_reason": "The claim bills 26 units, but 366 verified EVV minutes support only 24 whole 15-minute units (360 minutes, with 6 leftover minutes that cannot be billed), so Summit will deny the 2 excess units. The rules engine's D10 whole-hour rule is inferred from claim history rather than published, and the published units rule governs this denial, so the payer would most likely report D09.",
+    "cited_policy_source": "PY03 manual \u00a79.1",
+    "suggested_fix": "Change units on claim C020531 from 26 to 24 and resubmit as a corrected claim with frequency code 7 and original_claim_id C020531. Keep modifier blank and auth_id AUTH11587, which already cover the date of service and have sufficient units.",
+    "confidence": 0.7,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 660,
+    "o": 776,
+    "r": 4038,
+    "w": 0
+  }
+}

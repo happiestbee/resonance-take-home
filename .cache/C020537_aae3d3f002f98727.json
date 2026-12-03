@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D07",
+    "predicted_denial_reason": "The claim has no Summit authorization number, and Summit requires one on every claim, so it will be denied as D07. The claim also bills 9 units, but the 122 verified EVV minutes support only 8 whole 15-minute units (the leftover 2 minutes do not reach the 8-minute threshold), so D09 would also apply.",
+    "cited_policy_source": "PY03 manual \u00a79.2",
+    "suggested_fix": "Enter the Summit authorization number for member PT0161, T1005, covering 2026-10-16 in the auth_id field before submission. Change units from 9 to 8 to match the 122 verified minutes. Confirm with the Summit contract whether the inferred whole-hour rule (D10) applies, since 8 units is not a whole number of hours either.",
+    "confidence": 0.8,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 636,
+    "o": 811,
+    "r": 4038,
+    "w": 0
+  }
+}

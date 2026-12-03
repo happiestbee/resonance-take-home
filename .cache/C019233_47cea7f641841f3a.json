@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D10",
+    "predicted_denial_reason": "The rules engine predicts a D10 contract-specific denial based on an inferred Summit whole-hour billing rule, which is not in the published manual. The claim's 7 units match the 109 verified minutes (105 full-unit minutes, so 7 units is supported), and the authorization, timely filing and EVV checks all pass.",
+    "cited_policy_source": "PY03 manual \u00a79.5",
+    "suggested_fix": "Do not change the claim yet. Confirm with the Summit contract whether whole-hour billing applies to S5125; if it does, change units from 7 to 4 for one whole hour, and if it does not, hold the claim for a human decision since the inferred rule may be wrong.",
+    "confidence": 0.6,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 556,
+    "o": 880,
+    "r": 4038,
+    "w": 0
+  }
+}

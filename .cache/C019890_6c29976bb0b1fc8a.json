@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D09",
+    "predicted_denial_reason": "The claim bills 14 units, but the single verified EVV visit of 191 minutes supports only 12 whole 15-minute units (180 minutes, with 11 minutes left over, which is too short for another unit). Summit will deny the 2 excess units as billed units above verified EVV time.",
+    "cited_policy_source": "PY03 manual \u00a79.1",
+    "suggested_fix": "Change units from 14 to 12 before submission, keeping frequency code 1 because the claim has not yet been submitted. Confirm with the Summit contract whether the inferred whole-hour billing rule (Contract amendment 3) applies, since that rule would also need the units to be a multiple of 4.",
+    "confidence": 0.6,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 661,
+    "o": 997,
+    "r": 4038,
+    "w": 0
+  }
+}

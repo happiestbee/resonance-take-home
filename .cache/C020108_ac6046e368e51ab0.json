@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D10",
+    "predicted_denial_reason": "The rules engine predicts a D10 contract-specific denial because 6 units is not a whole number of hours, but that rule is inferred from claim history and is not in the published Summit manual. The published terms are met: 100 verified minutes supports 6 complete 15-minute units, and the EVV, authorization, timely filing (30 of 60 days) and units-remaining checks all pass.",
+    "cited_policy_source": "PY03 manual \u00a79.5",
+    "suggested_fix": "Do not submit until someone confirms in the Summit contract whether whole-hour billing applies to T1005. If it does, change units from 6 to 4 (one whole hour from the 100 verified minutes); if it does not, submit the claim as is with 6 units.",
+    "confidence": 0.6,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 556,
+    "o": 979,
+    "r": 4038,
+    "w": 0
+  }
+}

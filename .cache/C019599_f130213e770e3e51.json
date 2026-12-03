@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D01",
+    "predicted_denial_reason": "The only EVV visit for PT0038 on 2026-09-29 was rejected and has 0 verified minutes, so Summit will find no verified EVV record for the date of service and deny the claim under D01. The 24 billed units also have no verified time behind them.",
+    "cited_policy_source": "PY03 manual \u00a79.1",
+    "suggested_fix": "Do not resubmit C019599 until the EVV visit for 2026-09-29 is corrected and verified through the aggregator; confirm the caregiver's clock-in/clock-out times, then rebill with the verified minutes converted to 15-minute units under the 8-minute rule in your Summit contract. If the visit cannot be verified, write off the claim rather than resubmitting.",
+    "confidence": 0.9,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 523,
+    "o": 292,
+    "r": 4038,
+    "w": 0
+  }
+}

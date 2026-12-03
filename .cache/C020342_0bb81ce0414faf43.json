@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D01",
+    "predicted_denial_reason": "There is no EVV visit on record for patient PT0121, service T1005 on 2026-10-01, and Northwind denies any claim lacking a verified EVV record for the member, service and date of service. The claim is for 32 units ($153.60) with no verified visit to support it.",
+    "cited_policy_source": "PY01 manual \u00a74.2",
+    "suggested_fix": "Do not submit claim C020342 until a verified EVV visit for PT0121, T1005 on 2026-10-01 exists; confirm with the caregiver and coordinator whether the visit was recorded, and if no visit occurred, remove or correct the claim rather than billing it. Also check that the 32 units are supported by verified time.",
+    "confidence": 0.95,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 477,
+    "o": 281,
+    "r": 4038,
+    "w": 0
+  }
+}

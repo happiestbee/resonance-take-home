@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D06",
+    "predicted_denial_reason": "Claim C020980 bills 36 units of T1005 for 2026-09-07, but Harbor allows no more than 32 HCBS units per member per day, and no other units are paid that day, so the claim would exceed the daily maximum by 4 units. The 542 verified EVV minutes support 36 complete 15-minute units, so the EVV time is not the problem; the daily cap is.",
+    "cited_policy_source": "PY02 manual: Daily maximum",
+    "suggested_fix": "Change the units on claim C020980 from 36 to 32 and recalculate billed_amount to 153.60 at the same $4.80 per-unit rate, keeping frequency code 1 since the claim has not been submitted yet. Confirm that no other HCBS units for PT0099 are billed to Harbor on 2026-09-07 before submitting.",
+    "confidence": 0.95,
+    "requires_human_review": false
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 522,
+    "o": 926,
+    "r": 4038,
+    "w": 0
+  }
+}

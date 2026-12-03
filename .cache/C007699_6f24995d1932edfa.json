@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D08",
+    "predicted_denial_reason": "Authorization AUTH10624 covers 2026-09-01 to 2026-11-30, but the date of service is 2026-08-24, so the authorization was not in force and Summit will deny the claim as D08. The other checks pass: EVV has one verified visit of 185 minutes, which supports 12 units (12 full 15-minute units with 5 minutes left over), and the claim was filed 8 days after service.",
+    "cited_policy_source": "PY03 manual \u00a79.2",
+    "suggested_fix": "Do not resubmit with AUTH10624 for this date of service. Check whether PT0048 has a Summit T1005 authorization that covers 2026-08-24, and if one exists, replace auth_id with that number on a new claim. If none exists, ask Summit about a retroactive authorization or follow the agency's write-off policy.",
+    "confidence": 0.9,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 529,
+    "o": 849,
+    "r": 4038,
+    "w": 0
+  }
+}

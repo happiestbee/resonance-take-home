@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D07",
+    "predicted_denial_reason": "Claim C019019 has no Northwind prior authorization number (auth_id is null), and Northwind denies every claim that lacks one. The 20 units billed for T1005 on 2026-10-18 are supported by the single verified EVV visit of 307 minutes (20 full units, 7 minutes left over), so the units are not the problem.",
+    "cited_policy_source": "PY01 manual \u00a74.5",
+    "suggested_fix": "Obtain the Northwind prior authorization covering member PT0136, service T1005 and date of service 2026-10-18, then enter its number in auth_id before submitting. Confirm that the authorization has at least 20 units remaining. Leave frequency_code as 1 because the claim has not yet been submitted.",
+    "confidence": 0.92,
+    "requires_human_review": false
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 394,
+    "o": 682,
+    "r": 4038,
+    "w": 0
+  }
+}

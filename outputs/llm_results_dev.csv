@@ -1,0 +1,41 @@
+claim_id,payer_id,actual,opaque,rules_code,model_code,hit_codes,governing_ref,cited,confidence,requires_review,review_reasons,source,error,cost_usd
+C017221,PY01,D03,False,D03,D03,D03,PY01 bulletin 2026-07,PY01 bulletin 2026-07,0.95,True,model_requested_review,cache,,0.0
+C009748,PY02,D04,False,D04,D04,D04,PY02 bulletin 2026-08,PY02 bulletin 2026-08,0.95,False,,cache,,0.0
+C011726,PY01,D01,False,D01,D01,"D01,D08",PY01 manual §4.2,PY01 manual §4.2,0.8,True,model_requested_review,cache,,0.0
+C014434,PY01,D02,False,D02,D02,"D02,D03",PY01 manual §4.5,PY01 manual §6.1,0.7,True,"low_confidence,model_requested_review",cache,,0.0
+C005016,PY02,D04,False,D04,D04,"D04,D06",PY02 manual: Modifiers,PY02 manual: Modifiers,0.88,True,model_requested_review,cache,,0.0
+C021473,PY02,D05,False,D05,D05,"D05,D06",PY02 manual: Duplicates,PY02 manual: Duplicates,0.85,True,model_requested_review,cache,,0.0
+C009632,PY02,D06,False,D06,D06,"D06,D02",PY02 manual: Daily maximum,PY02 manual: Daily maximum,0.7,True,"low_confidence,model_requested_review",cache,,0.0
+C018866,PY02,D07,False,D07,D07,"D07,D06",PY02 manual: Authorizations,PY02 manual: Authorizations,0.9,True,model_requested_review,cache,,0.0
+C016483,PY01,D08,False,D08,D08,"D08,D03",PY01 manual §4.5,PY01 manual §4.5,0.7,True,"low_confidence,model_requested_review",cache,,0.0
+C011400,PY01,D09,False,D09,D09,"D09,D02,D03",PY01 manual §4.3,PY01 manual §4.3,0.6,True,"low_confidence,model_requested_review",cache,,0.0
+C008100,PY03,D10,False,D10,D09,"D10,D09",PY03 manual §9.5,PY03 manual §9.1,0.6,True,"low_confidence,code_disagrees_with_rules,model_requested_review,rule_flag:inferred_rule",cache,,0.0
+C006732,PY02,D01,False,D01,D01,D01,PY02 manual: Visit verification,PY02 manual: Visit verification,0.9,True,model_requested_review,cache,,0.0
+C002196,PY01,D02,False,D02,D02,D02,PY01 manual §4.5,PY01 manual §4.5,0.92,True,model_requested_review,cache,,0.0
+C017641,PY01,D03,False,D03,D03,D03,PY01 manual §6.1,PY01 manual §6.1,0.95,True,model_requested_review,cache,,0.0
+C011422,PY02,D04,False,D04,D04,D04,PY02 manual: Modifiers,PY02 manual: Modifiers,0.95,False,,cache,,0.0
+C021457,PY03,D05,False,D05,D05,D05,PY03 manual §9.4,PY03 manual §9.4,0.8,True,model_requested_review,cache,,0.0
+C018808,PY02,D06,False,D06,D06,D06,PY02 manual: Daily maximum,PY02 manual: Daily maximum,0.93,False,,cache,,0.0
+C004897,PY03,D07,False,D07,D07,D07,PY03 manual §9.2,PY03 manual §9.2,0.92,False,,cache,,0.0
+C007699,PY03,D08,False,D08,D08,D08,PY03 manual §9.2,PY03 manual §9.2,0.9,True,model_requested_review,cache,,0.0
+C015159,PY03,D09,False,D09,D09,D09,PY03 manual §9.1,PY03 manual §9.1,0.95,False,,cache,,0.0
+C010808,PY03,D10,False,D10,D10,D10,PY03 manual §9.5,PY03 manual §9.1,0.5,True,"low_confidence,model_requested_review,rule_flag:inferred_rule",cache,,0.0
+C012372,PY02,PAID,False,D02,D02,D02,PY02 manual: Authorizations,PY02 manual: Authorizations,0.92,False,,cache,,0.0
+C016051,PY01,D03,False,D03,D03,D03,PY01 bulletin 2026-07,PY01 bulletin 2026-07,0.95,True,model_requested_review,cache,,0.0
+C018024,PY02,D04,False,D04,D04,"D04,D06",PY02 bulletin 2026-08,PY02 bulletin 2026-08,0.9,False,,cache,,0.0
+C006710,PY02,D01,False,D01,D01,"D01,D06",PY02 manual: Visit verification,PY02 manual: Visit verification,0.9,True,"model_requested_review,rule_flag:pending_evv",cache,,0.0
+C007725,PY01,D02,False,D02,D03,"D02,D03",PY01 manual §4.5,PY01 bulletin 2026-07,0.6,True,"low_confidence,code_disagrees_with_rules,model_requested_review",cache,,0.0
+C018736,PY02,D04,False,D04,D04,"D04,D06",PY02 manual: Modifiers,PY02 manual: Modifiers,0.9,True,model_requested_review,cache,,0.0
+C021511,PY02,D05,False,D05,D05,"D05,D06",PY02 manual: Duplicates,PY02 manual: Duplicates,0.9,True,model_requested_review,cache,,0.0
+C001316,PY01,D07,False,D07,D07,"D07,D03",PY01 manual §4.5,PY01 manual §4.5,0.7,True,"low_confidence,model_requested_review",cache,,0.0
+C005738,PY03,D08,False,D08,D08,"D08,D03",PY03 manual §9.2,PY03 manual §9.2,0.85,True,model_requested_review,cache,,0.0
+C006474,PY02,D09,False,D09,D09,"D09,D06",PY02 manual: Visit verification,PY02 manual: Visit verification,0.9,False,,cache,,0.0
+C011222,PY03,D10,False,D10,D09,"D10,D09",PY03 manual §9.5,PY03 manual §9.1,0.6,True,"low_confidence,code_disagrees_with_rules,model_requested_review,rule_flag:inferred_rule",cache,,0.0
+C008107,PY02,D01,False,D01,D01,D01,PY02 manual: Visit verification,PY02 manual: Visit verification,0.9,True,model_requested_review,cache,,0.0
+C015136,PY01,D02,False,D02,D02,D02,PY01 manual §4.5,PY01 manual §4.5,0.9,False,,cache,,0.0
+C010444,PY01,D03,False,D03,D03,D03,PY01 manual §6.1,PY01 manual §6.1,0.95,False,,cache,,0.0
+C013143,PY02,D04,False,D04,D04,D04,PY02 manual: Modifiers,PY02 manual: Modifiers,0.95,False,,cache,,0.0
+C021577,PY03,D05,False,D05,D05,D05,PY03 manual §9.4,PY03 manual §9.4,0.9,True,model_requested_review,cache,,0.0
+C004134,PY02,D06,False,D06,D06,D06,PY02 manual: Daily maximum,PY02 manual: Daily maximum,0.9,True,model_requested_review,cache,,0.0
+C007413,PY02,D07,False,D07,D07,D07,PY02 manual: Authorizations,PY02 manual: Authorizations,0.9,True,model_requested_review,cache,,0.0
+C005837,PY03,D08,False,D08,D08,D08,PY03 manual §9.2,PY03 manual §9.2,0.92,False,,cache,,0.0

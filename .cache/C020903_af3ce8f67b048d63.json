@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D09",
+    "predicted_denial_reason": "The claim bills 19 units, but the single verified EVV visit has 275 minutes, which supports only 18 whole 15-minute units (275 / 15 = 18.33, and partial units are not billable under Harbor's rules). Harbor will deny the 19th unit as exceeding verified time.",
+    "cited_policy_source": "PY02 manual: Visit verification",
+    "suggested_fix": "Change the units field on claim C020903 from 19 to 18, and recalculate billed_amount to match 18 units before submitting. Keep modifier U2, since 16 October 2026 is a Friday and the U3 weekend rule does not apply.",
+    "confidence": 0.95,
+    "requires_human_review": false
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 525,
+    "o": 619,
+    "r": 4038,
+    "w": 0
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D02",
+    "predicted_denial_reason": "Authorization AUTH11022 has 10 of 56 units remaining, but claim C020724 bills 12 units for S5125 on 2026-10-20, so Harbor will deny the 2 excess units. The 189 verified minutes support 12 complete 15-minute units, so the EVV time is not the problem.",
+    "cited_policy_source": "PY02 manual: Authorizations",
+    "suggested_fix": "Reduce units on claim C020724 from 12 to 10 so the claim fits the remaining authorization balance, or obtain a new or increased Harbor authorization for the member and S5125 before submitting at 12 units. Confirm the remaining balance with Harbor, since paid claims submitted earlier draw down the same authorization.",
+    "confidence": 0.9,
+    "requires_human_review": false
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 519,
+    "o": 809,
+    "r": 4038,
+    "w": 0
+  }
+}

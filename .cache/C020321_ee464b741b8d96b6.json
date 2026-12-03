@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D09",
+    "predicted_denial_reason": "The claim bills 38 units, but the 538 verified EVV minutes support only 36 units under Northwind's 8-minute rule: 35 full 15-minute units (525 minutes) plus a 13-minute remainder that qualifies as one more unit. Northwind will deny the 2 units above verified time.",
+    "cited_policy_source": "PY01 manual \u00a74.3",
+    "suggested_fix": "Change the units field on claim C020321 from 38 to 36 before submission, and recalculate the billed amount at the same per-unit rate (205.20 / 38 = 5.40, so 36 units would be 194.40). Submit it as a new claim (frequency code 1), since the claim has not been submitted yet.",
+    "confidence": 0.95,
+    "requires_human_review": false
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 518,
+    "o": 602,
+    "r": 4038,
+    "w": 0
+  }
+}

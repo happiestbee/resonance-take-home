@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D10",
+    "predicted_denial_reason": "The rules engine predicts a Summit contract-specific denial because 14 units (3.5 hours) is not a whole number of hours. That whole-hour rule is inferred from claim history and is not in the published Summit manual; the manual requires only complete 15-minute units, and 14 units (210 minutes) is within the 217 EVV-verified minutes, with AUTH13051 covering the 2026-10-21 date of service.",
+    "cited_policy_source": "PY03 manual \u00a79.5",
+    "suggested_fix": "Confirm the whole-hour billing term in the Summit contract (amendment 3) before resubmitting. If the contract does not require whole hours, leave units at 14 and resubmit only after a human approves the inferred rule's override. If it does require whole hours, change units from 14 to 12 (180 minutes, within the 217 verified minutes).",
+    "confidence": 0.5,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 558,
+    "o": 1025,
+    "r": 4038,
+    "w": 0
+  }
+}

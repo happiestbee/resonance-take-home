@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D10",
+    "predicted_denial_reason": "The rules engine predicts a D10 contract-specific denial based on an inferred Summit whole-hour billing rule, which is not in the published manual: 9 units is not a whole number of hours. Under the published terms the claim looks payable: 147 verified minutes support 9 full 15-minute units (9.8 units, partials not billable), and AUTH12973 covers PT0224 and S5125 on 2026-07-26 with 148 units authorized.",
+    "cited_policy_source": "PY03 manual \u00a79.1",
+    "suggested_fix": "Before submitting, confirm with the Summit contract (contract amendment 3) whether whole-hour billing applies to S5125. If it does, change units from 9 to 8 on claim C010808 and recalculate billed_amount; if it does not, submit the claim as is with units 9 and no modifier.",
+    "confidence": 0.5,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 557,
+    "o": 1189,
+    "r": 4038,
+    "w": 0
+  }
+}

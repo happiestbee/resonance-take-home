@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D03",
+    "predicted_denial_reason": "The claim was submitted on 2026-12-19, 108 days after the 2026-09-02 date of service. Because that date of service is on or after 1 August 2026, Northwind's 45-day timely filing limit applies, which closed on 2026-10-17. The EVV visit (474 verified minutes, 32 units) and the authorization AUTH12740 both support the claim, so timely filing is the only problem found.",
+    "cited_policy_source": "PY01 bulletin 2026-07",
+    "suggested_fix": "Do not send this as a corrected claim (frequency code 7), because a corrected claim does not fix a timely filing denial. Ask the billing lead to check whether Northwind's contract or the payer offers a timely filing exception or good-cause appeal, and decide whether to write off the claim under agency policy. Also review why the claim was held for 108 days.",
+    "confidence": 0.95,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 509,
+    "o": 848,
+    "r": 4038,
+    "w": 0
+  }
+}

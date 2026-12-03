@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D07",
+    "predicted_denial_reason": "Claim C019933 for S5125 on 2026-09-25 has no Summit authorization number (auth_id is null and no authorization record is on file), and Summit \u00a79.2 makes an authorization number mandatory on every claim, so the claim will be denied as D07. The EVV check passes: one verified visit of 308 minutes supports the 20 billed units, since 308 minutes gives 20 full 15-minute units with no partial unit billed.",
+    "cited_policy_source": "PY03 manual \u00a79.2",
+    "suggested_fix": "Do not submit yet. Obtain the Summit authorization number for member PT0106, S5125 and the 2026-09-25 date of service, then enter it in auth_id. Confirm that the authorization covers that date and has at least 20 units remaining before resubmitting.",
+    "confidence": 0.93,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 392,
+    "o": 661,
+    "r": 4038,
+    "w": 0
+  }
+}

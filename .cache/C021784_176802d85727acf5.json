@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "MEDIUM",
+    "predicted_denial_code": "NONE",
+    "predicted_denial_reason": "The claim appears payable: 1 verified EVV visit covers 480 minutes, which supports exactly 32 units of 15 minutes, and the claim was submitted 20 days after service, within Summit's 60-day limit. The rules engine's only flag is that this is a corrected claim (frequency 7 referencing C004639), and the remaining balance on AUTH10226 (108 units authorized) was not provided, so the unit drawdown could not be verified.",
+    "cited_policy_source": "PY03 manual \u00a79.1",
+    "suggested_fix": "Confirm that C004639 was denied or rejected for a fixable reason and that the correction is in scope, then check that AUTH10226 still has at least 32 unclaimed units before submitting. Keep frequency code 7 and original_claim_id C004639 as entered, and confirm that modifier U1 is what the Summit contract requires for T1019, since the manual does not specify a modifier.",
+    "confidence": 0.7,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 432,
+    "o": 886,
+    "r": 4038,
+    "w": 0
+  }
+}

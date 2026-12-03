@@ -1,0 +1,318 @@
+{
+  "production": {
+    "claims": 1151,
+    "denied": 332,
+    "tp": 314,
+    "fp": 0,
+    "fn": 18,
+    "tn": 819,
+    "precision": 1.0,
+    "recall": 0.9458,
+    "false_positive_rate": 0.0,
+    "code_accuracy_raw": 0.9873,
+    "code_accuracy": 1.0,
+    "dollar_recall": 0.9499,
+    "opaque_d99_denials": 18,
+    "recall_ceiling": 0.9458,
+    "by_payer": {
+      "PY01": {
+        "claims": 424,
+        "denied": 135,
+        "precision": 1.0,
+        "recall": 0.9481,
+        "false_positive_rate": 0.0
+      },
+      "PY02": {
+        "claims": 415,
+        "denied": 110,
+        "precision": 1.0,
+        "recall": 0.9364,
+        "false_positive_rate": 0.0
+      },
+      "PY03": {
+        "claims": 312,
+        "denied": 87,
+        "precision": 1.0,
+        "recall": 0.954,
+        "false_positive_rate": 0.0
+      }
+    },
+    "by_code": {
+      "D01": {
+        "actual": 54,
+        "predicted": 54,
+        "exact": 54,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "D02": {
+        "actual": 20,
+        "predicted": 20,
+        "exact": 20,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "D03": {
+        "actual": 65,
+        "predicted": 65,
+        "exact": 65,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "D04": {
+        "actual": 11,
+        "predicted": 11,
+        "exact": 11,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "D05": {
+        "actual": 8,
+        "predicted": 8,
+        "exact": 8,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "D06": {
+        "actual": 24,
+        "predicted": 24,
+        "exact": 24,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "D07": {
+        "actual": 23,
+        "predicted": 23,
+        "exact": 23,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "D08": {
+        "actual": 22,
+        "predicted": 22,
+        "exact": 22,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "D09": {
+        "actual": 72,
+        "predicted": 72,
+        "exact": 72,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "D10": {
+        "actual": 15,
+        "predicted": 15,
+        "exact": 15,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "D99": {
+        "actual": 18,
+        "predicted": 0,
+        "exact": 0,
+        "precision": null,
+        "recall": 0.0
+      }
+    },
+    "confusion_raw_actual_to_predicted": {
+      "D01": {
+        "D01": 54
+      },
+      "D02": {
+        "D02": 20
+      },
+      "D03": {
+        "D03": 65
+      },
+      "D04": {
+        "D04": 11
+      },
+      "D05": {
+        "D05": 8
+      },
+      "D06": {
+        "D06": 24
+      },
+      "D07": {
+        "D07": 23
+      },
+      "D08": {
+        "D08": 22
+      },
+      "D09": {
+        "D09": 72
+      },
+      "D10": {
+        "D10": 11
+      },
+      "D99": {
+        "D10": 4,
+        "PAID": 18
+      },
+      "PAID": {
+        "PAID": 819
+      }
+    }
+  },
+  "free_running": {
+    "claims": 1151,
+    "denied": 332,
+    "tp": 314,
+    "fp": 2,
+    "fn": 18,
+    "tn": 817,
+    "precision": 0.9937,
+    "recall": 0.9458,
+    "false_positive_rate": 0.0024,
+    "code_accuracy_raw": 0.9841,
+    "code_accuracy": 0.9968,
+    "dollar_recall": 0.9499,
+    "opaque_d99_denials": 18,
+    "recall_ceiling": 0.9458,
+    "by_payer": {
+      "PY01": {
+        "claims": 424,
+        "denied": 135,
+        "precision": 0.9922,
+        "recall": 0.9481,
+        "false_positive_rate": 0.0035
+      },
+      "PY02": {
+        "claims": 415,
+        "denied": 110,
+        "precision": 1.0,
+        "recall": 0.9364,
+        "false_positive_rate": 0.0
+      },
+      "PY03": {
+        "claims": 312,
+        "denied": 87,
+        "precision": 0.9881,
+        "recall": 0.954,
+        "false_positive_rate": 0.0044
+      }
+    },
+    "by_code": {
+      "D01": {
+        "actual": 54,
+        "predicted": 54,
+        "exact": 54,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "D02": {
+        "actual": 20,
+        "predicted": 21,
+        "exact": 19,
+        "precision": 0.9048,
+        "recall": 0.95
+      },
+      "D03": {
+        "actual": 65,
+        "predicted": 66,
+        "exact": 65,
+        "precision": 0.9848,
+        "recall": 1.0
+      },
+      "D04": {
+        "actual": 11,
+        "predicted": 11,
+        "exact": 11,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "D05": {
+        "actual": 8,
+        "predicted": 8,
+        "exact": 8,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "D06": {
+        "actual": 24,
+        "predicted": 24,
+        "exact": 24,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "D07": {
+        "actual": 23,
+        "predicted": 23,
+        "exact": 23,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "D08": {
+        "actual": 22,
+        "predicted": 22,
+        "exact": 22,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "D09": {
+        "actual": 72,
+        "predicted": 72,
+        "exact": 72,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "D10": {
+        "actual": 15,
+        "predicted": 15,
+        "exact": 15,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "D99": {
+        "actual": 18,
+        "predicted": 0,
+        "exact": 0,
+        "precision": null,
+        "recall": 0.0
+      }
+    },
+    "confusion_raw_actual_to_predicted": {
+      "D01": {
+        "D01": 54
+      },
+      "D02": {
+        "D02": 19,
+        "D03": 1
+      },
+      "D03": {
+        "D03": 65
+      },
+      "D04": {
+        "D04": 11
+      },
+      "D05": {
+        "D05": 8
+      },
+      "D06": {
+        "D06": 24
+      },
+      "D07": {
+        "D07": 23
+      },
+      "D08": {
+        "D08": 22
+      },
+      "D09": {
+        "D09": 72
+      },
+      "D10": {
+        "D10": 11
+      },
+      "D99": {
+        "D10": 4,
+        "PAID": 18
+      },
+      "PAID": {
+        "D02": 2,
+        "PAID": 817
+      }
+    }
+  }
+}

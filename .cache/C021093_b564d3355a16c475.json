@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D09",
+    "predicted_denial_reason": "The claim bills 12 units of T1019 but the EVV record shows only 120 verified minutes, which supports 8 whole 15-minute units under Summit's rule that partial units are not billable. Summit will deny the 4 units above the verified time.",
+    "cited_policy_source": "PY03 manual \u00a79.1",
+    "suggested_fix": "Change units from 12 to 8 on claim C021093 and confirm the billed amount is recalculated to match. Before resubmitting, confirm that modifier U1 is acceptable for T1019 under the agency's Summit contract, since the Summit manual does not list a modifier requirement and \u00a79.5 defers to contract terms.",
+    "confidence": 0.9,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 524,
+    "o": 551,
+    "r": 4038,
+    "w": 0
+  }
+}

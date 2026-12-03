@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D05",
+    "predicted_denial_reason": "An earlier claim for PT0255 S5125 on 2026-10-16 was already submitted to Harbor, and this claim is a new frequency-code 1 submission for the same patient, service and date, so Harbor will treat it as a duplicate. Even if that claim were ignored, 24 units already paid plus 24 billed gives 48 units for the day, above the 32-unit daily maximum, and the single verified visit of 371 minutes supports only 24 units.",
+    "cited_policy_source": "PY02 manual: Duplicates",
+    "suggested_fix": "Do not submit this claim as a new frequency-code 1 claim; first confirm the status of the earlier claim for 2026-10-16 in the billing system. If the earlier claim was voided or denied and this is its replacement, submit with frequency code 7 and enter that earlier claim's ID in original_claim_id, and confirm the daily total stays within 32 units with the earlier paid units included.",
+    "confidence": 0.85,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 622,
+    "o": 1089,
+    "r": 4038,
+    "w": 0
+  }
+}

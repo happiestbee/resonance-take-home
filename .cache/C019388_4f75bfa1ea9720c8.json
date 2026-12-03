@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D09",
+    "predicted_denial_reason": "The claim bills 14 units of T1005 but the single verified EVV visit has 186 minutes, which supports only 12 full 15-minute units (180 minutes); the remaining 6 minutes cannot be billed. The rules engine's D10 hit rests on an inferred Summit whole-hour contract amendment that is not in the published manual, so the published units-versus-verified-time rule is the more firmly supported denial reason.",
+    "cited_policy_source": "PY03 manual \u00a79.1",
+    "suggested_fix": "Change units from 14 to 12 before submission, matching the 186 verified minutes (12 full 15-minute units). Confirm with the Summit contract whether the inferred whole-hour amendment applies; 12 units also satisfies a multiple-of-4 rule.",
+    "confidence": 0.6,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 662,
+    "o": 1120,
+    "r": 4038,
+    "w": 0
+  }
+}

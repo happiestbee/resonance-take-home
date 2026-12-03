@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D01",
+    "predicted_denial_reason": "No EVV visit exists for patient PT0093, service S5125 on 2026-09-25, so Summit will deny the claim for lacking a verified EVV record for the billed date of service. The 16 billed units cannot be supported by any verified visit time.",
+    "cited_policy_source": "PY03 manual \u00a79.1",
+    "suggested_fix": "Confirm with the caregiver and coordinator whether a visit occurred on 2026-09-25 and whether an EVV record was missed or rejected; do not submit until a verified EVV visit supports the 16 units. If no visit occurred, void the claim and do not bill for 2026-09-25.",
+    "confidence": 0.92,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 475,
+    "o": 262,
+    "r": 4038,
+    "w": 0
+  }
+}

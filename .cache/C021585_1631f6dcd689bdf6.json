@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D05",
+    "predicted_denial_reason": "Summit will treat C021585 as a duplicate because the rules engine found an earlier claim for PT0247, T1005, on 2026-09-04, and this claim is frequency code 1. The other checks pass: 126 verified minutes supports 8 units, AUTH13268 covers the date with 148 units, and the claim was filed 41 days after service against a 60-day limit.",
+    "cited_policy_source": "PY03 manual \u00a79.4",
+    "suggested_fix": "Do not submit C021585 as a new frequency 1 claim. Find the earlier claim for PT0247, T1005 on 2026-09-04 in claims history and confirm its status. If that claim needs correcting, submit a frequency 7 correction referencing its claim ID in original_claim_id instead.",
+    "confidence": 0.85,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 517,
+    "o": 1171,
+    "r": 4038,
+    "w": 0
+  }
+}

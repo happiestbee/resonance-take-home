@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D05",
+    "predicted_denial_reason": "The payer will treat this as a duplicate because a T1019 claim for PT0226 on 2026-09-11 was already submitted to Summit, and this claim is a new frequency-1 claim for the same patient, service, date of service and payer. The claim otherwise matches the evidence: 360 verified minutes equals 24 units, AUTH13000 covers the date, and the 23-day filing gap is within 60 days.",
+    "cited_policy_source": "PY03 manual \u00a79.4",
+    "suggested_fix": "Do not submit this frequency-1 claim again; first locate the earlier submitted claim for PT0226, T1019, DOS 2026-09-11 and confirm its status. If this claim is a true duplicate, withdraw it and leave the earlier claim as the record of service. If the earlier claim is wrong and needs correction, change that claim using frequency code 7 with its claim ID in original_claim_id rather than adding this claim.",
+    "confidence": 0.8,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 519,
+    "o": 950,
+    "r": 4038,
+    "w": 0
+  }
+}

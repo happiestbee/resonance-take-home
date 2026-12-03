@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D07",
+    "predicted_denial_reason": "The claim carries no Summit authorization number (auth_id is null) and no authorization record exists for PT0237, so Summit will deny it under its mandatory authorization requirement. The EVV record is verified (1 visit, 248 minutes), which supports the units, so the authorization is the only defect found.",
+    "cited_policy_source": "PY03 manual \u00a79.2",
+    "suggested_fix": "Obtain the Summit authorization covering member PT0237, T1019 and the 2026-10-07 date of service, then enter its number in auth_id before resubmitting. Confirm the units (16) fit within that authorization's remaining balance.",
+    "confidence": 0.92,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 396,
+    "o": 259,
+    "r": 4038,
+    "w": 0
+  }
+}

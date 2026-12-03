@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D03",
+    "predicted_denial_reason": "The date of service is 2026-10-27, which falls after the 1 August 2026 change, so Northwind's 45-calendar-day timely filing limit applies. The claim was submitted on 2027-02-12, 108 days after service, so the payer will deny it as late. I checked the other elements: the EVV visit is verified for 98 minutes, which supports 7 units, and AUTH13325 covers the patient, service and date with 124 units authorized.",
+    "cited_policy_source": "PY01 bulletin 2026-07",
+    "suggested_fix": "Do not resubmit as a corrected claim, because a frequency code 7 claim will not cure a filing-limit denial. Check the clearinghouse or payer acceptance records for any earlier submission of this claim, and if one exists, confirm its received date with Northwind. Otherwise, decide with the payer contract whether a timely filing exception appeal is possible or whether the claim should be written off.",
+    "confidence": 0.95,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 509,
+    "o": 949,
+    "r": 4038,
+    "w": 0
+  }
+}

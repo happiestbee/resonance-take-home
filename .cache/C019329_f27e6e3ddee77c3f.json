@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D02",
+    "predicted_denial_reason": "The rules engine reports that AUTH12558 has 0 of 132 units left, so the 24 units billed on 2026-11-04 would exceed the remaining balance and be denied. The claim data does not show the paid units that reduced the balance, so this figure needs checking before any decision.",
+    "cited_policy_source": "PY03 manual \u00a79.2",
+    "suggested_fix": "Confirm the remaining units on AUTH12558 with Summit before submitting. If the balance is truly zero, request a new authorization or additional units covering 2026-11-04 rather than resubmitting this claim. The 24 units match the 368 verified minutes under \u00a79.1, so leave units unchanged.",
+    "confidence": 0.6,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 516,
+    "o": 854,
+    "r": 4038,
+    "w": 0
+  }
+}

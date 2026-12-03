@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D09",
+    "predicted_denial_reason": "The claim bills 8 units of S5125, but the single verified EVV visit records 110 minutes, which supports only 7 whole 15-minute units under Harbor's rule that partial units are not billable. Harbor will deny the 8th unit as billed time exceeding verified EVV time.",
+    "cited_policy_source": "PY02 manual: Visit verification",
+    "suggested_fix": "Change units from 8 to 7 and reduce billed_amount from 43.20 to 37.80 (7 units at the same $5.40 per-unit rate) before submitting. Leave modifier and auth_id AUTH10702 as they are, since the authorization covers this date of service and has enough units remaining.",
+    "confidence": 0.95,
+    "requires_human_review": false
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 523,
+    "o": 469,
+    "r": 4038,
+    "w": 0
+  }
+}

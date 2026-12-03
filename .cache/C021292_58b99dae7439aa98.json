@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D02",
+    "predicted_denial_reason": "The claim bills 36 units but AUTH12636 has only 28 of its 60 units left, so the payer will deny it for exceeding the remaining authorization. The claim was also submitted 68 days after the 2026-09-01 date of service, past the 45-day limit that applies to dates of service from 1 August 2026, so it is independently at risk of a timely filing denial (D03).",
+    "cited_policy_source": "PY01 manual \u00a74.5",
+    "suggested_fix": "Do not resubmit this claim until the timely filing issue is resolved, because a corrected claim cannot cure a late filing. Confirm with Northwind whether a late-filing exception applies, and if the claim is pursued, reduce units from 36 to 28 or obtain a new authorization with enough units before submitting.",
+    "confidence": 0.6,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 605,
+    "o": 1248,
+    "r": 4038,
+    "w": 0
+  }
+}

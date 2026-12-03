@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D04",
+    "predicted_denial_reason": "Personal care (T1019) on Saturday 2026-10-17 falls under the PY02 bulletin effective 1 September 2026, which requires modifier U3 for weekend dates of service. The claim carries U2, so Harbor will deny it as a missing or invalid modifier. The other checks pass: EVV is verified for 139 minutes, which supports 9 units, the authorization AUTH12475 covers the date and has 196 units, the daily total of 9 is under 32, and no filing limit applies to Harbor.",
+    "cited_policy_source": "PY02 bulletin 2026-08",
+    "suggested_fix": "Change the modifier on claim C009748 from U2 to U3 before submission. If the claim has already been submitted and denied, submit a corrected claim with frequency code 7 and original_claim_id set to C009748, keeping the modifier as U3. Confirm the 9 units and the authorization number AUTH12475 are unchanged.",
+    "confidence": 0.95,
+    "requires_human_review": false
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 527,
+    "o": 817,
+    "r": 4038,
+    "w": 0
+  }
+}

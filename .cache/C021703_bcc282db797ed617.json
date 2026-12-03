@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D09",
+    "predicted_denial_reason": "The claim bills 36 units of S5125 for 2026-09-04, but the verified EVV time of 532 minutes supports only 35 whole 15-minute units, so Harbor will deny the excess units under its visit-verification rule. The same claim also exceeds Harbor's 32-unit daily maximum across all HCBS services, and the rules engine reports an earlier claim for the same patient, service and date that could make this a duplicate.",
+    "cited_policy_source": "PY02 manual: Visit verification",
+    "suggested_fix": "Before resubmitting, check Harbor's claims history for an existing claim for PT0300, S5125, 2026-09-04 and do not submit a new claim if one exists. If none exists, change units from 36 to 32 so the claim fits both the 32-unit daily cap and the 35 verified units, and keep frequency code 1 with no original_claim_id.",
+    "confidence": 0.6,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 739,
+    "o": 1417,
+    "r": 4038,
+    "w": 0
+  }
+}

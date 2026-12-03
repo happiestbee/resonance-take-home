@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D09",
+    "predicted_denial_reason": "The claim bills 36 units, but 532 verified minutes support only 35 complete 15-minute units under Harbor's rule. It also exceeds Harbor's 32-unit daily maximum with 0 units already paid that day, and the rules engine reports a possible duplicate claim for the same patient, service and date.",
+    "cited_policy_source": "PY02 manual: Visit verification",
+    "suggested_fix": "Change units from 36 to 32, which is within both the verified time and the daily maximum, and confirm the authorization balance covers it. Before resubmitting, check whether a claim for PT0300 S5125 on 2026-09-04 was already submitted to Harbor; if one exists, do not submit this as a new claim. Keep the modifier blank because S5125 is not T1019.",
+    "confidence": 0.7,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 725,
+    "o": 1311,
+    "r": 4038,
+    "w": 0
+  }
+}

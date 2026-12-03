@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D04",
+    "predicted_denial_reason": "The claim bills T1019 on Wednesday 2026-10-14 with modifier U3, but Harbor requires U2 for weekday personal care; the U3 weekend modifier applies only from 2026-09-01 to Saturdays and Sundays. The claim also bills 36 units for that date, which exceeds Harbor's 32-unit daily maximum with no units previously paid that day, so it would also trigger D06.",
+    "cited_policy_source": "PY02 manual: Modifiers",
+    "suggested_fix": "Change the modifier from U3 to U2 because 2026-10-14 is a Wednesday. Reduce units from 36 to 32 to meet Harbor's daily maximum, since the single verified visit of 549 minutes supports 36 units and the remaining units cannot be moved to another date of service. Confirm with the payer contract or a supervisor how the four excess units should be handled before resubmitting as frequency code 1.",
+    "confidence": 0.9,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 630,
+    "o": 1168,
+    "r": 4038,
+    "w": 0
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D05",
+    "predicted_denial_reason": "A claim for PT0113 T1005 on 2026-10-04 was already submitted to Summit, so this new frequency-1 claim for 16 units ($76.80) duplicates it for the same patient, service, date of service and payer. The verified EVV of 254 minutes supports the 16 units billed, so units are not the problem.",
+    "cited_policy_source": "PY03 manual \u00a79.4",
+    "suggested_fix": "Look up the earlier claim for PT0113 T1005 on 2026-10-04 and confirm its current status before doing anything else. Do not submit this claim as frequency code 1. If the earlier claim was denied for a correctable reason, submit a corrected claim with frequency code 7 and that earlier claim's ID in original_claim_id.",
+    "confidence": 0.8,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 518,
+    "o": 949,
+    "r": 4038,
+    "w": 0
+  }
+}

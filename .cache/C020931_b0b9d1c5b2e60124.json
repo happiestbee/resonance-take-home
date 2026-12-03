@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D01",
+    "predicted_denial_reason": "The only EVV visit for PT0150 on 2026-11-09 has status rejected and 0 verified minutes, so Harbor will find no verified visit supporting the 14 units of S5125 billed for that date of service. Harbor pays only for care supported by a verified EVV visit.",
+    "cited_policy_source": "PY02 manual: Visit verification",
+    "suggested_fix": "Do not submit this claim until the rejected EVV visit for PT0150 on 2026-11-09 is investigated and a verified visit exists, then reconcile the 14 billed units against verified minutes. If no verified visit can be obtained, do not bill this date of service.",
+    "confidence": 0.93,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 524,
+    "o": 266,
+    "r": 4038,
+    "w": 0
+  }
+}

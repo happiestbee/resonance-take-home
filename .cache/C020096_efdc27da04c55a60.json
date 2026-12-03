@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D08",
+    "predicted_denial_reason": "Authorization AUTH10329 covers 2026-06-01 to 2026-08-31, but the date of service is 2026-11-10, so the authorization was not in force and Harbor will deny the claim as not valid for that date of service. The 369 verified minutes and 24 billed units would also need to fit the new authorization's balance.",
+    "cited_policy_source": "PY02 manual: Authorizations",
+    "suggested_fix": "Do not resubmit under AUTH10329; obtain a current Harbor authorization for T1005 covering 2026-11-10 for PT0028, then update the auth_id on claim C020096 and confirm the 24 units remain within its balance before submitting.",
+    "confidence": 0.92,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 534,
+    "o": 276,
+    "r": 4038,
+    "w": 0
+  }
+}

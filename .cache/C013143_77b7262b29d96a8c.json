@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D04",
+    "predicted_denial_reason": "Service date 2026-07-29 is a Wednesday, so T1019 must carry modifier U2. The claim has U3, which applies only to weekend dates of service from 1 September 2026, so Harbor will deny it as a missing or invalid modifier. The units (8) match the 123 verified minutes (8 complete 15-minute units plus 3 leftover minutes that are not billable), and the authorization covers the date with 160 units.",
+    "cited_policy_source": "PY02 manual: Modifiers",
+    "suggested_fix": "Change the modifier on claim C013143 from U3 to U2 before submission. Leave units at 8, which match the verified time, and keep frequency code 1 since the claim has not yet been submitted.",
+    "confidence": 0.95,
+    "requires_human_review": false
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 528,
+    "o": 658,
+    "r": 4038,
+    "w": 0
+  }
+}

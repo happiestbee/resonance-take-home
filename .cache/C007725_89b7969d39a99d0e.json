@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D03",
+    "predicted_denial_reason": "Claim C007725 was submitted 84 days after the 2026-10-02 date of service. Bulletin 2026-07 sets a 45-day timely filing limit for dates of service on or after 1 August 2026, so the claim is late. The claim also bills 20 units against AUTH13909, which has only 16 of 112 units remaining, so D02 also applies, but the timely filing failure is the more fundamental defect.",
+    "cited_policy_source": "PY01 bulletin 2026-07",
+    "suggested_fix": "Do not resubmit this claim as a new or corrected claim, since a late filing will not be cured by a frequency code 7 correction. Escalate to a supervisor to check for proof of earlier timely submission or a filing-limit exception under the Northwind contract. If neither exists, handle the claim under the agency's write-off procedure and reduce any future claims against AUTH13909 to the 16 remaining units.",
+    "confidence": 0.6,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 603,
+    "o": 1025,
+    "r": 4038,
+    "w": 0
+  }
+}

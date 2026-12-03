@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D08",
+    "predicted_denial_reason": "Date of service 2026-06-23 falls outside authorization AUTH12247, which is valid only from 2026-09-01 to 2026-11-30, so Summit will not accept it against this authorization. The patient, service code and payer match, and the other checks pass: 129 verified EVV minutes support the 8 units billed, and submission at 49 days is within Summit's 60-day filing limit.",
+    "cited_policy_source": "PY03 manual \u00a79.2",
+    "suggested_fix": "Confirm whether the patient had a Summit T1005 authorization in force on 2026-06-23 and, if so, change auth_id to that authorization number; otherwise do not resubmit this claim against AUTH12247 and request a retroactive authorization covering 2026-06-23 from Summit before billing.",
+    "confidence": 0.92,
+    "requires_human_review": false
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 531,
+    "o": 606,
+    "r": 4038,
+    "w": 0
+  }
+}

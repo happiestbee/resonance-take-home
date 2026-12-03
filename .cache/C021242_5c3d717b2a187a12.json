@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D01",
+    "predicted_denial_reason": "No EVV visit exists for patient PT0110, service T1005, on the date of service 2026-09-27, so Summit has no verified evidence that the 12 billed units of care took place. Summit requires a verified EVV record for each billed date of service, member and service, and will deny the claim.",
+    "cited_policy_source": "PY03 manual \u00a79.1",
+    "suggested_fix": "Do not submit claim C021242 until a verified EVV visit for PT0110 and T1005 on 2026-09-27 is located and accepted by the aggregator; if no visit occurred, void the 12 units rather than billing them. Confirm the EVV record for that date with the caregiver and coordinator before any resubmission.",
+    "confidence": 0.95,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 476,
+    "o": 281,
+    "r": 4038,
+    "w": 0
+  }
+}

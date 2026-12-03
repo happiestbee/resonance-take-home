@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D02",
+    "predicted_denial_reason": "Claim bills 28 units against AUTH13816, but only 18 of the 24 authorized units remain, so the payer will deny the excess. The 430 verified EVV minutes support 28 Harbor units (430 minutes is 28 complete 15-minute increments), so the units are supported by EVV but not by the remaining authorization.",
+    "cited_policy_source": "PY02 manual: Authorizations",
+    "suggested_fix": "Reduce units on the corrected claim from 28 to 18 to match the remaining balance on AUTH13816, or obtain a new Harbor authorization covering the additional 10 units before resubmitting. Keep frequency code 7 with original_claim_id C007413, and confirm the claim's modifier of U3 is correct for this Saturday date of service.",
+    "confidence": 0.9,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 538,
+    "o": 1013,
+    "r": 4038,
+    "w": 0
+  }
+}

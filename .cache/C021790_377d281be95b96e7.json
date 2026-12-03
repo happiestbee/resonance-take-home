@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "MEDIUM",
+    "predicted_denial_code": "NONE",
+    "predicted_denial_reason": "No denial trigger found: the claim has one verified EVV visit of 278 minutes, which supports 18 full 15-minute units (270 minutes, with 8 minutes left over), and 16 billed units is within that. The authorization AUTH13247 covers PT0245 and T1005 from 2026-06-01 to 2026-08-31, so the 2026-08-06 date of service is in range, and submission at 22 days is within Summit's 60-day limit.",
+    "cited_policy_source": "PY03 manual \u00a79.1",
+    "suggested_fix": "Confirm that the original claim C008176 was denied or voided before this corrected claim is released, since frequency code 7 must replace an existing claim. Consider changing units from 16 to 18 on the corrected claim, because 278 verified minutes supports 18 units, but only if the original claim's status and the remaining units on AUTH13247 are confirmed first.",
+    "confidence": 0.78,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 430,
+    "o": 933,
+    "r": 4038,
+    "w": 0
+  }
+}

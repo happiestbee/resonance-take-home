@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D02",
+    "predicted_denial_reason": "The claim bills 32 units for 16 Aug 2026, but AUTH13569 has only 18 of 136 units remaining, so Northwind will deny it for exceeding the authorization balance. The 32 units match the 475 verified minutes under the 8-minute rule (31 full units plus 10 leftover minutes), and the timely filing, EVV, modifier and authorization dates all check out.",
+    "cited_policy_source": "PY01 manual \u00a74.5",
+    "suggested_fix": "Do not resubmit 32 units against AUTH13569. Request additional T1019 units or a new Northwind authorization covering 2026-08-16, then bill against that authorization. If no more units can be obtained, decide whether to bill only the 18 remaining units, recognizing that this bills fewer units than the verified time supports.",
+    "confidence": 0.92,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 518,
+    "o": 1063,
+    "r": 4038,
+    "w": 0
+  }
+}

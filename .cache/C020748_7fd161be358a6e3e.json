@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D01",
+    "predicted_denial_reason": "The only EVV visit for PT0100 on 2026-09-20 is still manual_edit_pending and is not verified, and the verified minutes total 0, so Northwind will find no verified EVV record for the date of service. The claim also bills 24 units with no verified time behind them.",
+    "cited_policy_source": "PY01 manual \u00a74.2",
+    "suggested_fix": "Hold the claim and do not submit it until the EVV visit for 2026-09-20 is verified by the payer aggregator, then confirm the verified minutes support 24 units. If the visit cannot be verified, do not bill T1019 for that date. Also confirm the modifier U1 is correct for this payer and service, since the rules engine did not flag it.",
+    "confidence": 0.9,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 548,
+    "o": 288,
+    "r": 4038,
+    "w": 0
+  }
+}

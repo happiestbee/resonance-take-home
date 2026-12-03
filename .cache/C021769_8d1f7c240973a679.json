@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "MEDIUM",
+    "predicted_denial_code": "NONE",
+    "predicted_denial_reason": "The claim looks payable: one verified EVV visit of 138 minutes supports 9 complete 15-minute units, the modifier U2 is correct for a Tuesday T1019 visit, and AUTH10766 covers PT0061 and T1019 on 2026-08-25. Harbor applies no timely filing limit to in-state HCBS, and 9 units is well under the 32-unit daily maximum. The remaining authorization balance is not in the data, so it could not be checked.",
+    "cited_policy_source": "PY02 manual: Visit verification",
+    "suggested_fix": "Confirm that AUTH10766 still has at least 9 units remaining and that original claim C005497 is the claim being corrected, then keep frequency code 7 with original_claim_id C005497. No field needs to change.",
+    "confidence": 0.8,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 437,
+    "o": 820,
+    "r": 4038,
+    "w": 0
+  }
+}

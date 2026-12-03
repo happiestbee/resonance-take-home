@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D06",
+    "predicted_denial_reason": "Claim C009632 bills 36 units of S5125 for Sunday 2026-07-19, which exceeds Harbor's 32-unit daily maximum across all HCBS services, and it also exceeds the 24 units the rules engine shows remaining on AUTH12755 (40 authorized), so Harbor will deny it. The 553 verified EVV minutes support 36 complete 15-minute units, so the EVV is not the problem.",
+    "cited_policy_source": "PY02 manual: Daily maximum",
+    "suggested_fix": "Reduce units on claim C009632 from 36 to 24 (the authorization balance and below the 32-unit daily maximum), or confirm the remaining authorization balance with Harbor and request a new authorization before resubmitting the balance. Confirm that no other claims for PT0209 on 2026-07-19 are pending, because any paid units that day count toward the 32-unit maximum.",
+    "confidence": 0.7,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 620,
+    "o": 1043,
+    "r": 4038,
+    "w": 0
+  }
+}

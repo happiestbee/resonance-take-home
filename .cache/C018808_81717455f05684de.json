@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D06",
+    "predicted_denial_reason": "The claim bills 36 units of S5125 for 2026-08-29, but Harbor's limit is 32 units per member per day across all HCBS services, and no other units were paid that day (0 + 36 = 36 > 32). The verified EVV time of 551 minutes supports 36 full 15-minute units, so the time is not the problem; the daily cap is.",
+    "cited_policy_source": "PY02 manual: Daily maximum",
+    "suggested_fix": "Change the units on claim C018808 from 36 to 32, the most Harbor will pay for this member on 2026-08-29, and keep the modifier blank since S5125 does not use one. Do not bill the remaining 4 units on another claim for that date, because the daily cap applies to all HCBS claims for the day.",
+    "confidence": 0.93,
+    "requires_human_review": false
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 523,
+    "o": 973,
+    "r": 4038,
+    "w": 0
+  }
+}

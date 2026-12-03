@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D04",
+    "predicted_denial_reason": "T1019 personal care on Saturday 2026-10-03 is past the 1 September 2026 bulletin date, so it must carry modifier U3, but the claim has no modifier. The claim also bills 36 units in one day, which exceeds Harbor's 32-unit daily maximum (0 units already paid that day), so D06 would also apply once the modifier is fixed.",
+    "cited_policy_source": "PY02 bulletin 2026-08",
+    "suggested_fix": "Set the modifier field from none to U3. Reduce units from 36 to 32 so the day's total stays within Harbor's 32-unit daily maximum; the verified EVV time of 550 minutes supports at least 32 units. Leave auth_id AUTH11124 and frequency code 1 unchanged, since this claim has not yet been submitted.",
+    "confidence": 0.9,
+    "requires_human_review": false
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 626,
+    "o": 1147,
+    "r": 4038,
+    "w": 0
+  }
+}

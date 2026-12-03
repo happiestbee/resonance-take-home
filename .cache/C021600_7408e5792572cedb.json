@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D05",
+    "predicted_denial_reason": "Northwind has already received a claim for patient PT0091, service S5125, on 2026-09-08, and this new frequency-1 claim for the same patient, service, date of service and payer will be denied as a duplicate, whatever happened to the first claim. The rest checks out: 145 verified EVV minutes support 10 units under the 8-minute rule, and AUTH11192 covers the date with 96 units authorized.",
+    "cited_policy_source": "PY01 manual \u00a76.4",
+    "suggested_fix": "Do not submit C021600 as a new claim. Find the earlier claim for PT0091 S5125 dated 2026-09-08 and check whether it was paid or denied. If that earlier claim was denied for a fixable reason, correct it with frequency code 7 and its own claim ID in original_claim_id instead of sending this claim, and if it was paid, leave this claim unsent.",
+    "confidence": 0.8,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 520,
+    "o": 1100,
+    "r": 4038,
+    "w": 0
+  }
+}

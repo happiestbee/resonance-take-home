@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D09",
+    "predicted_denial_reason": "The claim bills 32 units, but 425 verified EVV minutes support only 28 units under the 8-minute rule (420 minutes for 28 full units, with the remaining 5 minutes too short for another unit). It also bills 32 units against AUTH10842, which has only 22 of 56 units remaining, and it was submitted 37 days after the 2026-06-14 date of service, past the 30-day limit that applies because the date of service is before 1 August 2026.",
+    "cited_policy_source": "PY01 manual \u00a74.3",
+    "suggested_fix": "Change units from 32 to 22 or fewer, since AUTH10842 has 22 units remaining and the verified EVV time supports only 28. Do not rely on a corrected claim (frequency code 7, original_claim_id C011400) to cure the timely filing problem, because the 37-day submission is still past the 30-day limit; confirm with Northwind whether a timely filing exception or appeal is available before resubmitting.",
+    "confidence": 0.6,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 705,
+    "o": 1197,
+    "r": 4038,
+    "w": 0
+  }
+}

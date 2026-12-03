@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D05",
+    "predicted_denial_reason": "A claim for PT0285, T1005, date of service 2026-09-10 was already submitted to Northwind, and this claim is a new frequency-1 submission for the same patient, service, date and payer, so Northwind will deny it as a duplicate. The claim itself is otherwise in order: it was filed 33 days after service, inside the 45-day limit that applies from Bulletin 2026-07, and 294 verified minutes support 20 units under the 8-minute rule.",
+    "cited_policy_source": "PY01 manual \u00a76.4",
+    "suggested_fix": "Do not submit this frequency-1 claim again; first check the claims history for the earlier claim for PT0285, T1005, date of service 2026-09-10 and confirm its status. If that earlier claim was denied for a fixable reason, submit a corrected claim with frequency code 7 and that claim's ID in original_claim_id, keeping units at 20 and auth_id AUTH13782.",
+    "confidence": 0.8,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 519,
+    "o": 1061,
+    "r": 4038,
+    "w": 0
+  }
+}

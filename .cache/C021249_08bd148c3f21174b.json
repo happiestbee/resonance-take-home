@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D01",
+    "predicted_denial_reason": "The only EVV visit for PT0075 on 2026-10-14 is in manual_edit_pending status with 0 verified minutes, so Harbor will not treat care as verified on the date of service and will deny the T1019 claim with D01. The claim also bills 12 units, which the rules engine could not check against verified time because nothing is verified yet.",
+    "cited_policy_source": "PY02 manual: Visit verification",
+    "suggested_fix": "Do not submit C021249 yet; wait for the EVV record for 2026-10-14 to be accepted by the aggregator and reach verified status, then confirm verified minutes support 12 units (Harbor bills only complete 15-minute increments). If the record is rejected, resolve the EVV discrepancy with the caregiver or coordinator before billing.",
+    "confidence": 0.92,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 551,
+    "o": 313,
+    "r": 4038,
+    "w": 0
+  }
+}

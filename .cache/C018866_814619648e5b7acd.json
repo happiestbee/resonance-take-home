@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D07",
+    "predicted_denial_reason": "Claim C018866 has no Harbor authorization number (auth_id is null and no authorization is on file for T1005 on 2026-07-06), so Harbor will deny it for a missing prior authorization. It also bills 36 units for a single day against Harbor's 32-unit daily maximum across all HCBS services, which would be denied as D06 even with a valid authorization.",
+    "cited_policy_source": "PY02 manual: Authorizations",
+    "suggested_fix": "Obtain the current Harbor authorization for T1005 covering member PT0202 and 2026-07-06, then enter its number in the auth_id field. Reduce units from 36 to 32, since the 548 verified minutes support 36 units but Harbor caps the member at 32 units per day, and confirm no other HCBS units were paid for that date before submitting.",
+    "confidence": 0.9,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 497,
+    "o": 1160,
+    "r": 4038,
+    "w": 0
+  }
+}

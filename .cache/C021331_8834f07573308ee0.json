@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D06",
+    "predicted_denial_reason": "Harbor caps a member at 32 units per day across all HCBS services, and 20 units are already paid for PT0243 on 2026-09-14. Adding this claim's 16 units brings the day to 36, so the payer will deny it as above the daily maximum.",
+    "cited_policy_source": "PY02 manual: Daily maximum",
+    "suggested_fix": "Reduce units on claim C021331 from 16 to 12 so the day totals 32, and confirm the 20 paid units on 2026-09-14 against Harbor's claims history before submitting. The 249 verified minutes support 16 units, so the remaining 4 units cannot be billed on this date.",
+    "confidence": 0.9,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 524,
+    "o": 888,
+    "r": 4038,
+    "w": 0
+  }
+}

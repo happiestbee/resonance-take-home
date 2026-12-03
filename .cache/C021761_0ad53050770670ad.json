@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "MEDIUM",
+    "predicted_denial_code": "NONE",
+    "predicted_denial_reason": "I checked EVV (one verified visit, 120 minutes supports 8 units at 15 minutes each), the authorization (AUTH10411 covers PT0033 and T1019 from 2026-06-01 to 2026-08-31 with 456 units), modifier U2 on a weekday, and the Harbor 32-unit daily maximum, and found no denial condition. The claim is a corrected claim (frequency 7, original C017840), which the rules engine flagged for review.",
+    "cited_policy_source": "PY02 manual: Visit verification",
+    "suggested_fix": "Confirm that original claim C017840 was denied and that the corrected claim references it correctly in original_claim_id. Keep the rest of the claim unchanged.",
+    "confidence": 0.7,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 435,
+    "o": 296,
+    "r": 4038,
+    "w": 0
+  }
+}

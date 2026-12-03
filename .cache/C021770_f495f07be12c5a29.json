@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "MEDIUM",
+    "predicted_denial_code": "NONE",
+    "predicted_denial_reason": "No denial expected. The claim is a corrected claim (frequency 7) for original claim C010598, with 98 verified EVV minutes. Under the 8-minute rule that supports 7 units, which matches the 7 billed. The authorization AUTH13522 covers the patient, service and the 2026-08-23 date of service, with 388 units authorized. The claim was submitted 25 days after service, within the 45-day limit that applies to dates of service from 1 August 2026.",
+    "cited_policy_source": "PY01 bulletin 2026-07",
+    "suggested_fix": "Confirm that the original claim C010598 was denied for a fixable reason and that this correction addresses it, then keep frequency code 7 with original_claim_id C010598. No modifier is required for S5125 under Northwind's manual, so leave the modifier blank.",
+    "confidence": 0.85,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 431,
+    "o": 732,
+    "r": 4038,
+    "w": 0
+  }
+}

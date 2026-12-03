@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D09",
+    "predicted_denial_reason": "The claim bills 17 units, but the single verified EVV visit has 246 minutes, which supports only 16 whole 15-minute units (240 minutes plus a 6-minute remainder, below the 8-minute threshold). Summit will deny the one unit above verified time. The rules engine's inferred D10 whole-hour rule is unconfirmed, so it is not the primary reason.",
+    "cited_policy_source": "PY03 manual \u00a79.1",
+    "suggested_fix": "Change units from 17 to 16 and recalculate billed_amount at the Summit contract rate for 16 units (about 97.60 if the current 6.10 per-unit rate applies). Confirm the whole-hour billing term in the Summit contract, since 16 units is also a multiple of 4 and would satisfy that inferred rule.",
+    "confidence": 0.7,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 662,
+    "o": 1083,
+    "r": 4038,
+    "w": 0
+  }
+}

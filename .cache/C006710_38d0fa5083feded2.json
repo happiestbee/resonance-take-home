@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D01",
+    "predicted_denial_reason": "The only EVV visit for PT0162 on 2026-06-01 is still manual_edit_pending with 0 verified minutes, so Harbor will not treat care as having taken place and will deny the claim. Harbor would also deny the 36 units as exceeding its 32-unit daily maximum.",
+    "cited_policy_source": "PY02 manual: Visit verification",
+    "suggested_fix": "Get the EVV visit for 2026-06-01 verified through the aggregator before resubmitting, and confirm the verified minutes support the billed units. Then reduce units from 36 to no more than 32 for that date, or split the service so the daily total stays within the Harbor limit.",
+    "confidence": 0.9,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 649,
+    "o": 273,
+    "r": 4038,
+    "w": 0
+  }
+}

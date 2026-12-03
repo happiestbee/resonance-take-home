@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "MEDIUM",
+    "predicted_denial_code": "NONE",
+    "predicted_denial_reason": "The claim looks payable under Summit's published rules: one verified EVV visit of 141 minutes supports 9 full 15-minute units, 8 units are billed, AUTH13660 covers 2026-09-01 with 172 units, and the claim was submitted 24 days after service, within the 60-day limit. The modifier U1 is not addressed by any published Summit requirement, so it is unverified against the agency's contract.",
+    "cited_policy_source": "PY03 manual \u00a79.1",
+    "suggested_fix": "Confirm under the agency's Summit contract that modifier U1 is accepted for T1019, since the Summit manual does not specify a modifier and \u00a79.5 allows additional contract requirements. Confirm that original claim C016587 was denied or otherwise needs replacement, because this frequency-7 corrected claim is only valid for that purpose.",
+    "confidence": 0.7,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 433,
+    "o": 833,
+    "r": 4038,
+    "w": 0
+  }
+}

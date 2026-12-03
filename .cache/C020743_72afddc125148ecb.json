@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D10",
+    "predicted_denial_reason": "The rules engine predicts a contract-specific denial because 18 units (4.5 hours) is not a whole number of hours, under an inferred Summit whole-hour billing rule (Contract amendment 3) that is not in the published manual. The 282 verified EVV minutes do support 18 complete 15-minute units, and the authorization, timely filing and duplicate checks all pass.",
+    "cited_policy_source": "PY03 manual \u00a79.5",
+    "suggested_fix": "Confirm against the Summit contract (amendment 3) whether whole-hour billing applies before submitting. If it does, change units from 18 to 16 and document the reduction; if it does not, leave units at 18 and submit with the claim's existing modifier U1, since no published Summit rule requires a different modifier.",
+    "confidence": 0.6,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 559,
+    "o": 1134,
+    "r": 4038,
+    "w": 0
+  }
+}

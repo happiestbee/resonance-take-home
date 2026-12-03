@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "MEDIUM",
+    "predicted_denial_code": "NONE",
+    "predicted_denial_reason": "The 136 verified EVV minutes support 9 full 15-minute units (135 minutes, with 1 minute left over under the 8-minute rule), so the 9 billed units match the EVV time. The claim was submitted 35 days after the 2026-08-24 date of service, within the 45-day limit that PY01 bulletin 2026-07 sets for dates of service on or after 1 August 2026.",
+    "cited_policy_source": "PY01 bulletin 2026-07",
+    "suggested_fix": "Confirm that original claim C004319 was denied for a reason this corrected claim fixes, and keep frequency code 7 with original_claim_id C004319. Confirm that AUTH11154 still has at least 9 units remaining after earlier paid claims, since the authorization data here does not show the drawdown balance.",
+    "confidence": 0.7,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 432,
+    "o": 1188,
+    "r": 4038,
+    "w": 0
+  }
+}

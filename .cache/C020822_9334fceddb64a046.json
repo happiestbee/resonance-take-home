@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D03",
+    "predicted_denial_reason": "Claim C020822 was submitted 2027-02-06, 110 days after the 2026-10-19 date of service, but Summit requires receipt within 60 calendar days (deadline 2026-12-18). It also duplicates a claim already submitted to Summit for PT0106, T1019 on 2026-10-19, which Summit denies under \u00a79.4.",
+    "cited_policy_source": "PY03 manual \u00a79.3",
+    "suggested_fix": "Do not resubmit C020822 as a new frequency-1 claim. Check the existing Summit claim for this date of service and its status, and if it is a duplicate, stop. If no timely claim was received, contact Summit to request a timely filing exception before any submission. The engine's D10 whole-hour rule is inferred from claim history, so confirm it against the Summit contract, though it does not change the timely filing problem.",
+    "confidence": 0.7,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 747,
+    "o": 954,
+    "r": 4038,
+    "w": 0
+  }
+}

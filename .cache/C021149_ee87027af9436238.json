@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D01",
+    "predicted_denial_reason": "There is no EVV visit on file for patient PT0012, service S5125, on the date of service 2026-10-30, and Harbor pays only for care supported by a verified EVV visit on the date of service. The claim is also 64 days after service, but Harbor's manual does not apply a timely filing limit to in-state HCBS providers, so that is not a denial reason here.",
+    "cited_policy_source": "PY02 manual: Visit verification",
+    "suggested_fix": "Do not resubmit this claim until a verified EVV visit for PT0012 and S5125 on 2026-10-30 is confirmed in the EVV system. If no care was delivered on that date, remove the 14 units from this claim and void it rather than billing it.",
+    "confidence": 0.92,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 478,
+    "o": 288,
+    "r": 4038,
+    "w": 0
+  }
+}

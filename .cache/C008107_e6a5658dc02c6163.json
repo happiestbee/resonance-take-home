@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D01",
+    "predicted_denial_reason": "No EVV visit exists for patient PT0054, service S5125 on 2026-08-02, so Harbor will find no verified visit supporting the 6 billed units. Harbor pays only for care supported by a verified EVV visit on the date of service.",
+    "cited_policy_source": "PY02 manual: Visit verification",
+    "suggested_fix": "Confirm with the caregiver and EVV records whether care was delivered on 2026-08-02; if a visit exists, have the coordinator resolve its EVV status so it is verified before resubmitting. If no visit was delivered, do not submit this claim for payment.",
+    "confidence": 0.9,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 479,
+    "o": 252,
+    "r": 4038,
+    "w": 0
+  }
+}

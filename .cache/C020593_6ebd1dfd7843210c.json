@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D09",
+    "predicted_denial_reason": "The claim bills 9 units of S5125 but the single verified EVV visit (128 minutes) supports only 8 complete 15-minute units under Harbor's whole-increment rule, since 128 minutes is 8 full units plus 8 leftover minutes that cannot be billed. Harbor will deny the 9th unit as exceeding verified time.",
+    "cited_policy_source": "PY02 manual: Visit verification",
+    "suggested_fix": "Change the units field from 9 to 8 and keep the claim as frequency code 1 with no modifier, since S5125 is not T1019 and the weekend U3 notice does not apply. Confirm that the 128 verified minutes on the EVV record are correct before resubmitting.",
+    "confidence": 0.95,
+    "requires_human_review": false
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 524,
+    "o": 513,
+    "r": 4038,
+    "w": 0
+  }
+}

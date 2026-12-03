@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D06",
+    "predicted_denial_reason": "Claim C019506 bills 36 units of T1005 for 2026-10-28, but Harbor allows at most 32 HCBS units per member per day across all services combined. With 0 units already paid that day, 36 units exceeds the limit by 4, so the payer will deny the claim as a daily unit maximum violation. The 540 verified EVV minutes support 36 units, so the EVV record is not the problem.",
+    "cited_policy_source": "PY02 manual: Daily maximum",
+    "suggested_fix": "Change units from 36 to 32 on claim C019506, the Harbor daily maximum. Before resubmitting, confirm no other HCBS claims for PT0294 on 2026-10-28 are already paid or pending, because any paid units that day reduce the room under the 32-unit limit.",
+    "confidence": 0.95,
+    "requires_human_review": false
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 524,
+    "o": 989,
+    "r": 4038,
+    "w": 0
+  }
+}

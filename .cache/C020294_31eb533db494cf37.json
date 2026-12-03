@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D02",
+    "predicted_denial_reason": "Claim C020294 bills 20 units, but authorization AUTH10768 has only 6 of its 52 units remaining, so Harbor will deny the excess. The EVV record (312 verified minutes, which supports 20 full units) and the other checks (modifier U2 on a Wednesday, the date within the authorization period, daily total under 32) do not raise a problem.",
+    "cited_policy_source": "PY02 manual: Authorizations",
+    "suggested_fix": "Confirm the remaining balance on AUTH10768 in the authorization record, then change units from 20 to 6 if that balance is correct, or request a new Harbor authorization for the remaining 14 units before resubmitting. Leave modifier U2, frequency code 1 and original_claim_id empty, since this is a new claim and not a corrected one.",
+    "confidence": 0.9,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 521,
+    "o": 711,
+    "r": 4038,
+    "w": 0
+  }
+}

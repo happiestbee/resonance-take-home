@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D06",
+    "predicted_denial_reason": "Claim C004134 bills 36 units of T1005 for 2026-06-06, but Harbor allows no more than 32 units per member per day across all HCBS services combined. The rules engine found no other paid units for this member that day, so 36 units alone exceeds the limit by 4.",
+    "cited_policy_source": "PY02 manual: Daily maximum",
+    "suggested_fix": "Before submitting, change the units field on C004134 from 36 to 32, which is the most that can be billed for this date of service. Confirm that no other HCBS claim for PT0081 on 2026-06-06 is already paid or queued, because any such units would reduce the 32-unit allowance further. The 547 verified minutes support 36 units, so the 4 extra units cannot be billed on this date.",
+    "confidence": 0.9,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 523,
+    "o": 708,
+    "r": 4038,
+    "w": 0
+  }
+}

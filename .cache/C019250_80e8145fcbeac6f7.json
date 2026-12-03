@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D09",
+    "predicted_denial_reason": "The claim bills 29 units, but 414 verified EVV minutes support only 28 units under Northwind's 8-minute rule (27 full units from 405 minutes, plus a 9-minute remainder that qualifies as one more unit). Separately, the claim was submitted 78 days after the 2026-09-26 date of service, past the 45-day limit that bulletin 2026-07 sets for dates of service on or after 1 August 2026, so D03 also applies.",
+    "cited_policy_source": "PY01 manual \u00a74.3",
+    "suggested_fix": "Change the billed units from 29 to 28 on any corrected claim (frequency code 7, original_claim_id C019250). Do not resubmit until the timely filing issue is resolved: a units correction will not cure the 78-day late submission, so confirm with Northwind whether a timely filing exception or good-cause review is available.",
+    "confidence": 0.85,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 607,
+    "o": 1074,
+    "r": 4038,
+    "w": 0
+  }
+}

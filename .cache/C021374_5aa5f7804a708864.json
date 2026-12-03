@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D02",
+    "predicted_denial_reason": "Claim C021374 bills 16 units of T1005 against authorization AUTH10119, which has only 8 of 24 units remaining, so Harbor will deny the excess. The verified EVV time of 244 minutes supports 16 complete 15-minute units, so the EVV record is not the problem; the authorization balance is.",
+    "cited_policy_source": "PY02 manual: Authorizations",
+    "suggested_fix": "Change units from 16 to 8 on claim C021374 so it draws down only the remaining AUTH10119 balance. If the member needs the other 8 verified units, request a new or increased Harbor authorization for T1005 before submitting the balance as a separate claim.",
+    "confidence": 0.9,
+    "requires_human_review": false
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 518,
+    "o": 798,
+    "r": 4038,
+    "w": 0
+  }
+}

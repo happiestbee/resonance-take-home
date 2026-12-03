@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "NONE",
+    "predicted_denial_reason": "The rules engine predicts D10 from an inferred Summit whole-hour billing rule that it says 9 units is not whole hours, but that rule comes from past denial patterns and is not in the published manual. Under the published PY03 manual \u00a79.1, 135 verified minutes supports exactly 9 fifteen-minute units, and the visit is verified, timely (19 days), and within authorization AUTH12332 (236 units), so I read the claim as payable unless the contract amendment confirms whole-hour billing.",
+    "cited_policy_source": "PY03 manual \u00a79.5",
+    "suggested_fix": "Hold claim C019588 and confirm with the Summit contract (amendment 3) whether whole-hour billing applies to T1005. If it does, change units from 9 to 8; if it does not, submit as billed with 9 units.",
+    "confidence": 0.5,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 557,
+    "o": 1168,
+    "r": 4038,
+    "w": 0
+  }
+}

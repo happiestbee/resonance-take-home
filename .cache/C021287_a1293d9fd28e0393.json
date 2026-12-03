@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D02",
+    "predicted_denial_reason": "Claim bills 24 units against AUTH13714, but the rules engine shows only 11 of the 92 authorized units remain, so Harbor will deny the excess. The other checks pass: 374 verified minutes supports 24 complete 15-minute units, the U3 modifier is correct for a Sunday date of service under the 1 September 2026 bulletin, and the authorization covers the date of service.",
+    "cited_policy_source": "PY02 manual: Authorizations",
+    "suggested_fix": "Confirm the remaining balance on AUTH13714 with Harbor, since the authorization record shows only 92 units authorized and not the 11 remaining. If the balance is confirmed, either request additional units or a new authorization for the rest of the visit time, or reduce units on the claim from 24 to 11 only if your team decides to bill a partial amount. Do not submit the claim as is.",
+    "confidence": 0.88,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 520,
+    "o": 969,
+    "r": 4038,
+    "w": 0
+  }
+}

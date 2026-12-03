@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D05",
+    "predicted_denial_reason": "A claim for PT0200 T1019 on 2026-09-04 was already submitted to Summit, so this new frequency-1 claim duplicates it and will be denied. The other checks pass: 193 verified minutes support 12 complete units, the claim was submitted 51 days after service (within the 60-day limit), and AUTH12664 covers the date of service with 168 units authorized.",
+    "cited_policy_source": "PY03 manual \u00a79.4",
+    "suggested_fix": "Do not submit this frequency-1 claim again. Locate the earlier submitted claim for PT0200, T1019, 2026-09-04 and check its status. If that earlier claim was denied for a correctable reason, correct it with frequency code 7 and its claim ID in original_claim_id instead.",
+    "confidence": 0.85,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 517,
+    "o": 1021,
+    "r": 4038,
+    "w": 0
+  }
+}

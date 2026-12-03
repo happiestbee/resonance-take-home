@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D09",
+    "predicted_denial_reason": "The claim bills 8 units of T1005, but the single verified EVV visit has 113 minutes, which supports only 7 whole 15-minute units (105 minutes). Summit does not allow partial units, so the leftover 8 minutes cannot be billed and the claim will be denied as units exceeding verified time.",
+    "cited_policy_source": "PY03 manual \u00a79.1",
+    "suggested_fix": "Change units on claim C015159 from 8 to 7 before submission, keeping frequency code 1 since the claim has not been sent. Confirm that the billed amount is recalculated for 7 units.",
+    "confidence": 0.95,
+    "requires_human_review": false
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 521,
+    "o": 510,
+    "r": 4038,
+    "w": 0
+  }
+}

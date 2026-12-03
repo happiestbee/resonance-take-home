@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D03",
+    "predicted_denial_reason": "The date of service is 2026-11-04, which falls on or after 1 August 2026, so Northwind's 45-day timely filing limit applies. The claim was submitted 2027-01-26, 83 days after the date of service, so the payer will deny it as late. The other checks passed: 179 verified minutes support 12 units (11 full units plus a 14-minute remainder under the 8-minute rule), the authorization AUTH11002 covers the service and date, and 176 authorized units are enough.",
+    "cited_policy_source": "PY01 bulletin 2026-07",
+    "suggested_fix": "Do not resubmit this claim expecting payment, because a corrected claim with frequency code 7 cannot cure a filing-limit denial. Check whether you hold proof of timely original submission, such as a clearinghouse acceptance report dated on or before 2026-12-18, and if you do, raise it with Northwind. Otherwise, ask Northwind or your contract team whether a timely filing exception or appeal is available.",
+    "confidence": 0.95,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 507,
+    "o": 768,
+    "r": 4038,
+    "w": 0
+  }
+}

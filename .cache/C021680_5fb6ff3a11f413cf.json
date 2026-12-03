@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D03",
+    "predicted_denial_reason": "Claim C021680 was submitted 2027-02-01, 129 days after the 2026-09-25 date of service, and Summit's 60-day timely filing limit (PY03 manual \u00a79.3) has passed. A second rule also fires because a T1005 claim for PT0277 on the same date was already submitted, but the rules engine reports only D03 and its precedence is untested, so a human should confirm which code the payer would report.",
+    "cited_policy_source": "PY03 manual \u00a79.3",
+    "suggested_fix": "Do not submit this as a new claim (frequency 1) or as a corrected claim (frequency 7), because the timely filing limit has passed and the earlier submission would make it a duplicate. Check the claims history for the earlier PT0277 T1005 claim for 2026-09-25 and its status, and if timely filing cannot be overturned, review any appeal or exception route in the Summit contract under \u00a79.5 before deciding next steps.",
+    "confidence": 0.7,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 619,
+    "o": 946,
+    "r": 4038,
+    "w": 0
+  }
+}

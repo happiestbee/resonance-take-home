@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D09",
+    "predicted_denial_reason": "Claim C021140 bills 24 units of T1005 but the single verified EVV visit has 353 minutes, which supports only 23 complete 15-minute units under Harbor's whole-increment rule (353/15 = 23.5, and partial units are not billable). Harbor will deny the 1 extra unit as billed units exceed verified EVV time.",
+    "cited_policy_source": "PY02 manual: Visit verification",
+    "suggested_fix": "Change units from 24 to 23 and reduce billed_amount from 115.20 to 110.40 (23 x 4.80) before submitting; keep modifier blank, frequency code 1, and auth AUTH12804, which has sufficient balance (300 authorized).",
+    "confidence": 0.95,
+    "requires_human_review": false
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 523,
+    "o": 570,
+    "r": 4038,
+    "w": 0
+  }
+}

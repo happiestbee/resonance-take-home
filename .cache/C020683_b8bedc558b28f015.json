@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D09",
+    "predicted_denial_reason": "The claim bills 9 units, but 127 verified minutes support only 8 units under Northwind's 8-minute rule (8 full 15-minute units plus a 7-minute remainder, which cannot be billed). The authorization AUTH12447 also has only 6 units remaining per the rules engine, so the claim would additionally fail the unit-balance check (D02) even at 8 units.",
+    "cited_policy_source": "PY01 manual \u00a74.3",
+    "suggested_fix": "Change units from 9 to 8 to match the verified EVV time. Confirm the remaining balance on AUTH12447 before resubmitting, because 8 units still exceeds the 6 remaining that the rules engine reports; if the balance is confirmed, request a new or extended authorization from Northwind rather than resubmitting against AUTH12447.",
+    "confidence": 0.8,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 618,
+    "o": 927,
+    "r": 4038,
+    "w": 0
+  }
+}

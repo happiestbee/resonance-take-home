@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D02",
+    "predicted_denial_reason": "Claim C020118 bills 8 units against authorization AUTH12641, which has only 2 of 20 units remaining, so Northwind will deny it for exceeding the authorization balance. The 121 verified EVV minutes support 8 units under the 8-minute rule, so the EVV record is not the problem.",
+    "cited_policy_source": "PY01 manual \u00a74.5",
+    "suggested_fix": "Confirm the 2-unit remaining balance on AUTH12641 with Northwind before resubmitting. Either reduce the units on the claim from 8 to 2, or request a new or increased authorization covering the remaining 6 units and bill against that authorization. Do not resubmit with the same 8 units against AUTH12641.",
+    "confidence": 0.9,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 516,
+    "o": 913,
+    "r": 4038,
+    "w": 0
+  }
+}

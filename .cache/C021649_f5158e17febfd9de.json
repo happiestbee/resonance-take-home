@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D03",
+    "predicted_denial_reason": "DOS 2026-09-22 falls on or after 1 August 2026, so Northwind's 45-day timely filing limit applies, but the claim was submitted 47 days after service, two days late. The rules engine also flags a possible duplicate (D05) because a T1019 claim for PT0264 on the same date appears to have been submitted already, which the payer would report only if it selects that code instead.",
+    "cited_policy_source": "PY01 bulletin 2026-07",
+    "suggested_fix": "Confirm in the claims history whether an earlier T1019 claim for PT0264 on 2026-09-22 was already submitted to Northwind, and if so do not resubmit this claim. Late filing cannot be cured by a corrected claim (frequency 7), so do not expect resubmission to clear the D03 denial; escalate to Northwind for a timely filing exception if the delay was due to a payer or agency error.",
+    "confidence": 0.8,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 608,
+    "o": 1021,
+    "r": 4038,
+    "w": 0
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "MEDIUM",
+    "predicted_denial_code": "NONE",
+    "predicted_denial_reason": "The claim looks payable: 223 verified minutes support 14 complete 15-minute units, the Monday date of service correctly uses modifier U2, and AUTH13972 covers the date of service with 48 units authorized. The claim is flagged only because it is a corrected claim (frequency 7) against C012569, and the file does not show the remaining authorization balance or the original denial reason.",
+    "cited_policy_source": "PY02 manual: Visit verification",
+    "suggested_fix": "Confirm that original claim C012569 was denied for a fixable reason and that AUTH13972 still has at least 14 units remaining after earlier paid claims. Keep frequency code 7 and original_claim_id C012569, and do not change the 14 units or the U2 modifier.",
+    "confidence": 0.7,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 435,
+    "o": 694,
+    "r": 4038,
+    "w": 0
+  }
+}

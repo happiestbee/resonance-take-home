@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D05",
+    "predicted_denial_reason": "Northwind already has a claim on file for PT0141, service S5125, date of service 2026-10-30, so this new frequency-1 claim duplicates it and will be denied under manual section 6.4. The other checks pass: 210 verified EVV minutes support 14 units, AUTH11862 covers the date, and the claim was submitted 23 days after service, inside the 30-day limit.",
+    "cited_policy_source": "PY01 manual \u00a76.4",
+    "suggested_fix": "Search the claims history for PT0141, S5125, date of service 2026-10-30 to find the existing claim ID. If that existing claim is this same claim already submitted, do not resubmit it; if it is a different submission, hold C020570 until the existing claim's status is confirmed.",
+    "confidence": 0.6,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 518,
+    "o": 919,
+    "r": 4038,
+    "w": 0
+  }
+}

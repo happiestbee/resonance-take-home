@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D03",
+    "predicted_denial_reason": "The claim was submitted 99 days after the 2026-10-05 date of service, which is past the 45-day Northwind limit that Bulletin 2026-07 applies to dates of service on or after 1 August 2026. The 30-day manual limit does not apply to this date of service. The other checks passed: the verified EVV time of 304 minutes supports 20 units under the 8-minute rule, the 20 units fit within the 152 authorized units, and the authorization covers the date of service.",
+    "cited_policy_source": "PY01 bulletin 2026-07",
+    "suggested_fix": "Do not resubmit with frequency code 7 to get around the filing limit, because a corrected claim does not reset timely filing. Check whether you hold proof of timely original submission, such as a clearance report or payer acknowledgment dated within 45 days, and if so, route it to the payer's timely filing exception or appeal process. Otherwise write off or bill the patient only where the contract permits, and confirm the 45-day term against the Northwind contract.",
+    "confidence": 0.95,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 507,
+    "o": 817,
+    "r": 4038,
+    "w": 0
+  }
+}

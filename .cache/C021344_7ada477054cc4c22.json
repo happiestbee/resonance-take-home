@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D06",
+    "predicted_denial_reason": "Harbor allows at most 32 HCBS units per member per day, and 24 units were already paid for PT0162 on 2026-10-23, so this 20-unit claim would bring the day to 44 units and be denied. The EVV record (one verified visit, 313 minutes, which supports 20 complete 15-minute units) and the authorization AUTH12161 (covers the date, 64 units) check out, and no modifier is required for S5125.",
+    "cited_policy_source": "PY02 manual: Daily maximum",
+    "suggested_fix": "Reduce units on claim C021344 from 20 to 8, which is the remainder under the 32-unit daily maximum, after confirming the 24 units already paid for 2026-10-23 are correct. Confirm with Harbor whether the remaining 12 verified units can be billed on another claim or need a different treatment before resubmitting.",
+    "confidence": 0.9,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 522,
+    "o": 882,
+    "r": 4038,
+    "w": 0
+  }
+}

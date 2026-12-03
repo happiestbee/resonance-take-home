@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D03",
+    "predicted_denial_reason": "The claim was submitted 106 days after the 2026-09-24 date of service, but Northwind's 45-day timely filing limit applies to dates of service from 1 August 2026 onward, so the payer will deny it as late. The EVV visit (verified, 267 minutes, which supports 18 units under the 8-minute rule) and the authorization (AUTH13589, 60 units, valid for that date) do not cause the denial.",
+    "cited_policy_source": "PY01 bulletin 2026-07",
+    "suggested_fix": "Do not resubmit this claim as a corrected claim, since timely filing cannot be cured by changing claim fields. Check whether a proof of timely filing or an exception request is available under the Northwind contract, and if not, route C020424 for write-off or appeal review. Confirm the 45-day limit with the Northwind contract before acting.",
+    "confidence": 0.95,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 508,
+    "o": 661,
+    "r": 4038,
+    "w": 0
+  }
+}

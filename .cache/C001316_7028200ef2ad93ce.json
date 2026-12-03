@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D07",
+    "predicted_denial_reason": "The claim has no Northwind prior authorization number, which the manual requires for every claim, so the payer will deny it under D07. It was also submitted 99 days after the 2026-08-05 date of service, well past the 45-day limit that bulletin 2026-07 applies to dates of service from 1 August 2026, so D03 would also apply.",
+    "cited_policy_source": "PY01 manual \u00a74.5",
+    "suggested_fix": "Obtain the Northwind prior authorization number covering member PT0026, T1019 and the 2026-08-05 date of service, and enter it in auth_id before any resubmission. Confirm with Northwind whether a claim received 99 days after service can be accepted, because the 45-day timely filing limit has passed and a corrected claim will not cure it.",
+    "confidence": 0.7,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 483,
+    "o": 1042,
+    "r": 4038,
+    "w": 0
+  }
+}

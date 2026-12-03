@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D08",
+    "predicted_denial_reason": "The date of service 2026-09-30 falls outside authorization AUTH13917's window of 2026-06-01 to 2026-08-31, so the authorization is not valid for this date of service and Harbor will deny the claim. The 30 units billed also rely on an authorization that does not cover this date.",
+    "cited_policy_source": "PY02 manual: Authorizations",
+    "suggested_fix": "Do not resubmit under AUTH13917; confirm whether Harbor issued a new S5125 authorization covering 2026-09-30 for PT0296 and, if so, change auth_id to that new number before submitting. If no current authorization exists, request one from Harbor and hold the claim.",
+    "confidence": 0.95,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 534,
+    "o": 276,
+    "r": 4038,
+    "w": 0
+  }
+}

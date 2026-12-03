@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "MEDIUM",
+    "predicted_denial_code": "NONE",
+    "predicted_denial_reason": "The claim looks payable: it is a corrected claim (frequency 7) for C011312, the visit is verified for 111 minutes on 2026-08-26, and 4 units (60 minutes) is within the verified time and the AUTH10084 window (2026-06-01 to 2026-08-31). The claim was submitted 43 days after service, inside Summit's 60-day limit, and the rules engine found no hits, but the corrected-claim flag needs a person to confirm the original denial reason was fixed.",
+    "cited_policy_source": "PY03 manual \u00a79.1",
+    "suggested_fix": "Confirm that the original claim C011312 was denied and that this corrected claim addresses the reason, then keep frequency code 7 with original_claim_id C011312. Check whether 4 units is intended, since 111 verified minutes supports 7 full 15-minute units, and confirm the remaining balance on AUTH10084 because the authorization shows 180 units without a usage figure.",
+    "confidence": 0.7,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 431,
+    "o": 897,
+    "r": 4038,
+    "w": 0
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D05",
+    "predicted_denial_reason": "A claim for PT0005 S5125 on 2026-09-30 was already submitted to Harbor, so this new frequency-1 claim duplicates it and Harbor will deny it. Even apart from the duplicate, 30 units already paid on that date plus 30 billed totals 60, which exceeds Harbor's 32-unit daily maximum across HCBS services.",
+    "cited_policy_source": "PY02 manual: Duplicates",
+    "suggested_fix": "Do not submit this claim as frequency code 1; first confirm in claims history whether the earlier claim for 2026-09-30 was submitted and what its status is. If this is a genuine second visit, the most units that can be paid that day is 2 (32 minus 30 already paid), so reduce units from 30 to 2 only after a human confirms the duplicate question.",
+    "confidence": 0.9,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 624,
+    "o": 1180,
+    "r": 4038,
+    "w": 0
+  }
+}

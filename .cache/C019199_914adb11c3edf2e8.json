@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D06",
+    "predicted_denial_reason": "Claim C019199 bills 36 units of T1005 for 2026-11-10, but Harbor allows no more than 32 HCBS units per member per day. The 36 units exceed that limit by 4, so the payer will deny the claim, and the verified EVV record of 554 minutes supports 36 full units, so the EVV time is not the problem. Harbor's manual does not apply a timely filing limit to in-state HCBS, and the 65-day submission gap is not the cause here, though the agency should confirm the provider's in-state status.",
+    "cited_policy_source": "PY02 manual: Daily maximum",
+    "suggested_fix": "Reduce units on claim C019199 from 36 to 32 and recalculate billed_amount to match the new units (at the current rate of $4.80 per unit, 32 units is $153.60). Confirm that no other paid HCBS claims for PT0187 on 2026-11-10 would push the day's total above 32 units before resubmitting.",
+    "confidence": 0.92,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 524,
+    "o": 1039,
+    "r": 4038,
+    "w": 0
+  }
+}

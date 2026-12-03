@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D08",
+    "predicted_denial_reason": "Date of service 2026-10-07 falls after AUTH10176 ended on 2026-08-31, so the authorization is not in force for this visit. The claim also bills 36 units for the day against Harbor's 32-unit daily maximum, which would independently trigger D06.",
+    "cited_policy_source": "PY02 manual: Authorizations",
+    "suggested_fix": "Do not submit until a Harbor authorization for T1005 covering 2026-10-07 is issued and its number is entered in the auth_id field. Reduce units from 36 to 32 or fewer so the member's total for the day stays within the 32-unit daily maximum, and confirm the total across all HCBS services for that date.",
+    "confidence": 0.7,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 650,
+    "o": 868,
+    "r": 4038,
+    "w": 0
+  }
+}

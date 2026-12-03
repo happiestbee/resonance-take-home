@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D04",
+    "predicted_denial_reason": "The T1019 claim for Wednesday 2026-10-14 carries modifier U1, but Harbor requires U2 for weekday personal care, so the payer will deny it as a missing or invalid modifier. The other checks pass: 213 verified EVV minutes support 14 complete 15-minute units, 14 units fit within the 88 authorized units on AUTH11704, and the 15-day submission is within Harbor's filing rules.",
+    "cited_policy_source": "PY02 manual: Modifiers",
+    "suggested_fix": "Change the modifier on claim C020691 from U1 to U2, leaving the 14 units unchanged, and resubmit the claim as a new claim since it has not yet been paid or denied.",
+    "confidence": 0.95,
+    "requires_human_review": false
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 528,
+    "o": 559,
+    "r": 4038,
+    "w": 0
+  }
+}

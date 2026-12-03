@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D05",
+    "predicted_denial_reason": "A claim for patient PT0269, service T1019, date of service 2026-10-14 was already submitted to Northwind, so this frequency-1 claim duplicates it and will be denied under manual section 6.4. The other checks pass: EVV shows 1 verified visit with 456 minutes (about 31 units under the 8-minute rule, so 30 billed is supported), the authorization AUTH13575 covers the date, and the claim was filed 21 days after service, within the 30-day limit.",
+    "cited_policy_source": "PY01 manual \u00a76.4",
+    "suggested_fix": "Do not resubmit this as a new claim (frequency 1). Look up the earlier claim for PT0269, T1019, 2026-10-14 to confirm its status. If it was denied for a correctable reason, submit a corrected claim with frequency code 7 and that earlier claim's ID in original_claim_id. If it was paid, make no change to this claim.",
+    "confidence": 0.85,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 520,
+    "o": 848,
+    "r": 4038,
+    "w": 0
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D09",
+    "predicted_denial_reason": "The claim bills 30 units of T1005, but the single verified EVV visit has 442 minutes, which supports only 29 units under Northwind's 8-minute rule (29 full 15-minute units use 435 minutes, and the remaining 7 minutes are not enough for another unit), so Northwind will deny the 1 excess unit. The rules engine also reports a possible duplicate (D05) for PT0017 T1005 on 2026-09-09, but the earlier claim is not identified in the evidence, so that hit needs confirmation.",
+    "cited_policy_source": "PY01 manual \u00a74.3",
+    "suggested_fix": "Change units from 30 to 29 on claim C021700. Before submitting, search the claims history for an existing PT0017 T1005 claim with date of service 2026-09-09; if one was already submitted, do not submit this claim as a new frequency-1 claim, and handle it as a duplicate or, if the earlier claim needs correcting, through a frequency-7 correction referencing that claim's ID.",
+    "confidence": 0.85,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 621,
+    "o": 918,
+    "r": 4038,
+    "w": 0
+  }
+}

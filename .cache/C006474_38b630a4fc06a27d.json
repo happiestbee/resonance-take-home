@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D09",
+    "predicted_denial_reason": "The claim bills 36 units, but the EVV record shows 532 verified minutes, which supports only 35 whole 15-minute units under Harbor's rule. The 36 billed units also exceed Harbor's 32-unit daily maximum for the member on 2026-09-19, so the claim would be denied on that ground too.",
+    "cited_policy_source": "PY02 manual: Visit verification",
+    "suggested_fix": "Change units from 36 to 32 on claim C006474, which is within both the 35 EVV-supported units and the 32-unit daily maximum. Leave the modifier blank, because the PY02 weekend U3 rule applies only to T1019 and this claim is S5125. Keep frequency code 1 since this is a pre-submission correction.",
+    "confidence": 0.9,
+    "requires_human_review": false
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 626,
+    "o": 1175,
+    "r": 4038,
+    "w": 0
+  }
+}

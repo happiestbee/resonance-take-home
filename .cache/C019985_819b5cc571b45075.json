@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D08",
+    "predicted_denial_reason": "Authorization AUTH11592 covers 2026-06-01 to 2026-08-31, but the date of service is 2026-11-08, so the authorization was not in force and Harbor will deny the claim as invalid for this date of service. The claim also has no modifier and the 1 of 1 verified visit (280 minutes) would otherwise support 18 units, which is a separate point to verify.",
+    "cited_policy_source": "PY02 manual: Authorizations",
+    "suggested_fix": "Do not resubmit under AUTH11592; obtain a current Harbor authorization for T1005 covering 2026-11-08 for patient PT0123 and bill against that auth number. Also confirm the 18 units against the 280 verified minutes before resubmitting.",
+    "confidence": 0.92,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 533,
+    "o": 299,
+    "r": 4038,
+    "w": 0
+  }
+}

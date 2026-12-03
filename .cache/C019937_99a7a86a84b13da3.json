@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D02",
+    "predicted_denial_reason": "Claim C019937 bills 9 units, but AUTH10744 has only 5 of its 32 units remaining, so Northwind will deny it for exceeding the authorization balance. The verified EVV time of 138 minutes supports 9 units under the 8-minute rule, so the units are not the problem.",
+    "cited_policy_source": "PY01 manual \u00a74.5",
+    "suggested_fix": "Reduce units from 9 to 5 to fit the remaining AUTH10744 balance, or hold the claim until Northwind issues a new authorization for T1005. Confirm the remaining balance on AUTH10744 with Northwind before resubmitting.",
+    "confidence": 0.9,
+    "requires_human_review": false
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 515,
+    "o": 964,
+    "r": 4038,
+    "w": 0
+  }
+}

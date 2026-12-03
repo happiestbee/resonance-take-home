@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D03",
+    "predicted_denial_reason": "The claim was submitted 62 days after the 6 September 2026 date of service, but Northwind's bulletin 2026-07 sets a 45-day filing limit for dates of service on or after 1 August 2026, so it will be denied as untimely. The other checks pass: the EVV shows one verified visit of 366 minutes, which supports 24 units under the 8-minute rule, and AUTH13599 has 48 units authorized for the same patient and service.",
+    "cited_policy_source": "PY01 bulletin 2026-07",
+    "suggested_fix": "Do not resubmit this as a new frequency code 1 claim, because it will still be late. Confirm the payer's receipt date for C016051 and whether an earlier submission exists. If the claim was received on time, escalate to the payer with that proof. Otherwise, route it to a supervisor to review whether the contract allows an exception or appeal.",
+    "confidence": 0.95,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 506,
+    "o": 710,
+    "r": 4038,
+    "w": 0
+  }
+}

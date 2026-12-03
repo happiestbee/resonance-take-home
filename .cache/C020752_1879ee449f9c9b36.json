@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D01",
+    "predicted_denial_reason": "The only EVV visit for PT0103 on 2026-09-25 is still in manual_edit_pending status and has 0 verified minutes, so Northwind will not treat it as evidence of care and will deny the S5125 claim for lack of a verified EVV record. The 20 billed units also have no verified time behind them.",
+    "cited_policy_source": "PY01 manual \u00a74.2",
+    "suggested_fix": "Do not submit C020752 until the EVV visit for 2026-09-25 is verified by the aggregator; if the visit cannot be verified, do not bill these 20 units. Confirm the visit's clock-in and clock-out times against the caregiver record before resubmitting.",
+    "confidence": 0.92,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 545,
+    "o": 276,
+    "r": 4038,
+    "w": 0
+  }
+}

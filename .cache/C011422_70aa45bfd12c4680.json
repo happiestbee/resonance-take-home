@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D04",
+    "predicted_denial_reason": "T1019 personal care on Tuesday 2026-09-22 is billed with modifier U1, but Harbor requires U2 for weekday personal care, so the claim will be denied as a missing or invalid modifier. The weekend U3 rule in bulletin 2026-08 does not apply because this is a weekday.",
+    "cited_policy_source": "PY02 manual: Modifiers",
+    "suggested_fix": "Change the modifier on claim C011422 from U1 to U2 before submitting. The other fields check out: one verified EVV visit of 180 minutes supports 12 units, and AUTH11505 has 132 units authorized and covers the date of service.",
+    "confidence": 0.95,
+    "requires_human_review": false
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 528,
+    "o": 598,
+    "r": 4038,
+    "w": 0
+  }
+}

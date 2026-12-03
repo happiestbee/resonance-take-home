@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D09",
+    "predicted_denial_reason": "The claim bills 21 units but the single verified EVV visit (300 minutes) supports only 20 whole 15-minute units, so Summit will deny the excess unit as billed units above verified time. The rules engine's D10 comes from an inferred whole-hour rule that is not in the published manual, so D09 is the better-supported code, though the payer may still apply its contract rule.",
+    "cited_policy_source": "PY03 manual \u00a79.1",
+    "suggested_fix": "Change units from 21 to 20 so the claim matches the 300 verified minutes, and keep modifier and auth AUTH11583 unchanged. Confirm with the Summit contract whether the inferred whole-hour rule (Contract amendment 3) also applies, since 20 units is a multiple of 4 and would satisfy it.",
+    "confidence": 0.6,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 660,
+    "o": 867,
+    "r": 4038,
+    "w": 0
+  }
+}

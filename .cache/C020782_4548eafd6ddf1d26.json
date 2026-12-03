@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D08",
+    "predicted_denial_reason": "Date of service 2026-10-30 falls outside AUTH12626, which covers only 2026-06-01 to 2026-08-31, so the authorization is not valid for this date of service and Northwind will deny under D08. The other checks pass: EVV has one verified visit of 297 minutes supporting 20 units under the 8-minute rule, and submission at 45 days is within the 45-day limit that applies to dates of service from 1 August 2026.",
+    "cited_policy_source": "PY01 manual \u00a74.5",
+    "suggested_fix": "Do not submit claim C020782 with AUTH12626. Confirm with Northwind or the authorization team whether a current T1005 authorization for PT0196 covers 2026-10-30, and if so replace auth_id with that number. If none exists, request a new authorization for that date before billing, keeping units at 20.",
+    "confidence": 0.95,
+    "requires_human_review": false
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 530,
+    "o": 1217,
+    "r": 4038,
+    "w": 0
+  }
+}

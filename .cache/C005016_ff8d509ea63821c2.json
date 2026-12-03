@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D04",
+    "predicted_denial_reason": "T1019 personal care on Sunday 2026-08-23 has no modifier, but Harbor requires U2 for T1019 on that date, because the U3 weekend rule only starts for dates of service on or after 1 September 2026. Billing 36 units would also push the member's paid total for the day to 36, above Harbor's 32-unit daily maximum, which would likely produce a D06 denial as well.",
+    "cited_policy_source": "PY02 manual: Modifiers",
+    "suggested_fix": "Change the modifier from none to U2 on claim C005016. Reduce units from 36 to 32 unless you confirm that no other HCBS units were paid to PT0241 on 2026-08-23 and that the daily maximum is not exceeded. Check the remaining 4 verified units (546 minutes supports 36) before deciding whether to bill them on a different date, since the limit applies per day.",
+    "confidence": 0.88,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 625,
+    "o": 1061,
+    "r": 4038,
+    "w": 0
+  }
+}

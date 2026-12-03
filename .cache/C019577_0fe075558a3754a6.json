@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D09",
+    "predicted_denial_reason": "The claim bills 11 units of S5125 for 2026-10-16, but the single verified EVV visit records 150 minutes, which supports only 10 complete 15-minute units (150 / 15 = 10). Harbor pays only complete 15-minute increments, so the extra unit will be denied as billed units exceeding verified time.",
+    "cited_policy_source": "PY02 manual: Visit verification",
+    "suggested_fix": "Change units from 11 to 10 and recalculate billed_amount to match 10 units before submitting. Keep modifier blank and frequency code 1, since no other field is wrong.",
+    "confidence": 0.95,
+    "requires_human_review": false
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 523,
+    "o": 427,
+    "r": 4038,
+    "w": 0
+  }
+}

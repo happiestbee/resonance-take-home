@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D07",
+    "predicted_denial_reason": "Claim C020515 for T1005 respite on 2026-10-26 has no Summit authorization number (auth_id is null, and no authorization record exists for PT0046). Summit requires an authorization covering the member, service and date of service on every claim, so the claim will be denied as D07. The 16 units are supported by 249 verified EVV minutes (16 full units = 240 minutes), and the claim was submitted 10 days after service, within the 60-day limit.",
+    "cited_policy_source": "PY03 manual \u00a79.2",
+    "suggested_fix": "Obtain a Summit authorization for member PT0046, service T1005, covering 2026-10-26, and enter its number in auth_id before submitting. Confirm that the authorization has at least 16 units remaining, since paid units are drawn down from it. Leave units at 16 and the modifier blank unless the authorization or contract requires otherwise.",
+    "confidence": 0.95,
+    "requires_human_review": false
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 392,
+    "o": 801,
+    "r": 4038,
+    "w": 0
+  }
+}

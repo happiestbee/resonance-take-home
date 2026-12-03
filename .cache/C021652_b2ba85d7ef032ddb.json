@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D05",
+    "predicted_denial_reason": "A claim for PT0024 T1005 on 2026-09-18 was already submitted to Summit, so this new frequency-1 claim duplicates it and Summit will deny it under its duplicate rule. The other checks pass: 251 verified minutes supports 16 full 15-minute units, the authorization AUTH10294 covers the date, 196 units remain authorized, and the claim was filed 29 days after service, within Summit's 60-day limit.",
+    "cited_policy_source": "PY03 manual \u00a79.4",
+    "suggested_fix": "Do not resubmit this claim as frequency 1. Look up the earlier claim for PT0024, T1005, 2026-09-18 in claims history; if it was denied or voided and needs correcting, submit a frequency 7 claim with that claim's ID in original_claim_id, otherwise hold C021652 and do not send it.",
+    "confidence": 0.92,
+    "requires_human_review": false
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 517,
+    "o": 1048,
+    "r": 4038,
+    "w": 0
+  }
+}

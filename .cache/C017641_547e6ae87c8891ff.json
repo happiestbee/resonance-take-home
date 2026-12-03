@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D03",
+    "predicted_denial_reason": "Claim C017641 was submitted on 2026-09-07, 51 days after the 2026-07-18 date of service. Northwind's 30-day timely filing limit applies because the date of service is before 1 August 2026, so the claim will be denied as late.",
+    "cited_policy_source": "PY01 manual \u00a76.1",
+    "suggested_fix": "Do not resubmit this as a new claim (frequency code 1), because that would be treated as a duplicate. Confirm the original submission date and check whether proof of timely original filing exists to support a payer reconsideration or appeal. If none exists, write off the claim per agency policy. A corrected claim (frequency code 7) will not cure a timely filing denial.",
+    "confidence": 0.95,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 506,
+    "o": 603,
+    "r": 4038,
+    "w": 0
+  }
+}

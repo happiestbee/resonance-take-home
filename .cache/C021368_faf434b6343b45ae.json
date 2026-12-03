@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D06",
+    "predicted_denial_reason": "Harbor caps HCBS at 32 units per member per day across all services. The member already has 16 paid units on 2026-11-02, and this claim bills 20 more, for 36 total, which exceeds the cap by 4 units. The 312 verified EVV minutes support 20 complete 15-minute units, so the EVV time itself is not the problem.",
+    "cited_policy_source": "PY02 manual: Daily maximum",
+    "suggested_fix": "Reduce units on claim C021368 from 20 to 16 so the day's total is 32, the maximum. If the remaining 4 units of verified time must be billed, confirm the day's existing paid claims with the billing team before resubmitting.",
+    "confidence": 0.9,
+    "requires_human_review": false
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 522,
+    "o": 846,
+    "r": 4038,
+    "w": 0
+  }
+}

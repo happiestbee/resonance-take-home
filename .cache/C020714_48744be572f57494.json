@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D02",
+    "predicted_denial_reason": "Claim C020714 bills 16 units of S5125 for 2026-10-27, but authorization AUTH11275 has only 6 of its 24 units remaining, so the payer will deny the units above the balance. EVV supports 16 units (245 verified minutes gives 16 full 15-minute units plus 5 leftover minutes, which is under the 8-minute threshold), so the units are not the problem.",
+    "cited_policy_source": "PY01 manual \u00a74.5",
+    "suggested_fix": "Reduce units from 16 to 6 on the claim, or hold the claim and request a new or increased authorization from Northwind before billing the remaining 10 units. If the claim has already gone out, submit a corrected claim with frequency code 7 and original_claim_id set to C020714.",
+    "confidence": 0.92,
+    "requires_human_review": false
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 517,
+    "o": 871,
+    "r": 4038,
+    "w": 0
+  }
+}

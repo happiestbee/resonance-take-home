@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D06",
+    "predicted_denial_reason": "The claim bills 20 units for 2026-11-01, but the member already has 16 units paid that day, so the day total would be 36 units. Harbor's daily maximum is 32 units across all HCBS services, so the claim will be denied. The modifier U3 is correct for a Sunday under the 1 September 2026 bulletin, the EVV record is verified for 311 minutes (20 complete units), the authorization covers the date, and the 10-day filing gap is within Harbor's no-limit rule.",
+    "cited_policy_source": "PY02 manual: Daily maximum",
+    "suggested_fix": "Reduce units on claim C021334 from 20 to 16 so the day total reaches exactly 32, and adjust billed_amount to match. Before submitting, confirm the 16 units already paid for PT0240 on 2026-11-01 are correct, since any error there changes the allowable amount.",
+    "confidence": 0.9,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 525,
+    "o": 960,
+    "r": 4038,
+    "w": 0
+  }
+}

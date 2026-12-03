@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D01",
+    "predicted_denial_reason": "No EVV visit is on file for patient PT0022, service T1019, on 2026-09-13, so Northwind will deny the claim for lack of a verified EVV record. The claim also bills 16 units against no verified time.",
+    "cited_policy_source": "PY01 manual \u00a74.2",
+    "suggested_fix": "Do not resubmit until a verified EVV visit for PT0022 T1019 on 2026-09-13 exists; if the visit was actually worked, confirm the caregiver's clock-in record and that the visit reaches verified status. If no visit exists, hold or void claim C019880 rather than resubmitting it.",
+    "confidence": 0.9,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 479,
+    "o": 258,
+    "r": 4038,
+    "w": 0
+  }
+}

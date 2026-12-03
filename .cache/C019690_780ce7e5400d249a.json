@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D08",
+    "predicted_denial_reason": "Authorization AUTH10176 ended on 2026-08-31, so it does not cover the 2026-10-07 date of service for T1005. The claim would also exceed Harbor's 32-unit daily maximum, since 36 units are billed for that day.",
+    "cited_policy_source": "PY02 manual: Authorizations",
+    "suggested_fix": "Obtain a new Harbor T1005 authorization that covers 2026-10-07 and enter its number in auth_id in place of AUTH10176. Change units from 36 to 32 so the claim stays within the 32-unit daily maximum, since the 545 verified minutes support 36 units but Harbor caps the day at 32.",
+    "confidence": 0.92,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 636,
+    "o": 912,
+    "r": 4038,
+    "w": 0
+  }
+}

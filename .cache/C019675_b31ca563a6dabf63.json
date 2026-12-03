@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D01",
+    "predicted_denial_reason": "There is no EVV visit on file for patient PT0102, service T1019, on 2026-10-22, and Summit requires a verified EVV record for each billed date of service. The claim also has 20 units billed with no verified time to support them.",
+    "cited_policy_source": "PY03 manual \u00a79.1",
+    "suggested_fix": "Do not resubmit until a verified EVV visit for PT0102 on 2026-10-22 is located; if no verified visit exists, hold or withdraw the 20 units rather than submitting them. Note that the claim was submitted 57 days after service, which is within Summit's 60-day limit but close to it, so confirm the verification timeline before any corrected claim.",
+    "confidence": 0.9,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 476,
+    "o": 276,
+    "r": 4038,
+    "w": 0
+  }
+}

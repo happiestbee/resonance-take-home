@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D04",
+    "predicted_denial_reason": "Harbor requires modifier U2 on weekday personal care (T1019), and this claim carries U1 for a Tuesday date of service (2026-10-13). The bulletin's U3 weekend rule does not apply because the date is a weekday, so the payer will deny it as a missing or invalid modifier.",
+    "cited_policy_source": "PY02 manual: Modifiers",
+    "suggested_fix": "Change the modifier on claim C020859 from U1 to U2 before submitting. Leave units at 16 (249 verified minutes supports 16 complete 15-minute units), and keep frequency code 1 because the claim has not yet been submitted.",
+    "confidence": 0.95,
+    "requires_human_review": false
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 528,
+    "o": 608,
+    "r": 4038,
+    "w": 0
+  }
+}

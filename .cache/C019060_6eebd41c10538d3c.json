@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D05",
+    "predicted_denial_reason": "The rules engine predicts a duplicate-claim denial because it reports an existing claim for PT0049, S5125, on 2026-10-22, but no second claim ID is given, so the match may be this claim matching itself. I checked the other items: 116 verified minutes yield 8 units under the 8-minute rule, the authorization AUTH10637 covers the date of service with 180 units, and the claim is 43 days from service, which is within the 45-day limit that bulletin 2026-07 sets for dates of service from 1 August 2026.",
+    "cited_policy_source": "PY01 manual \u00a76.4",
+    "suggested_fix": "Search the claims history for another submitted claim for PT0049, S5125, DOS 2026-10-22 under PY01 before submitting. If none exists, the duplicate hit looks like a false positive, so escalate it to the rules-engine owner rather than changing the claim. If a prior claim does exist, do not submit this one as a new claim with frequency code 1; if the prior claim was denied and needs correction, correct that claim using frequency code 7.",
+    "confidence": 0.55,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 519,
+    "o": 1131,
+    "r": 0,
+    "w": 4038
+  }
+}

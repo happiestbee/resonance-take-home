@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D05",
+    "predicted_denial_reason": "Harbor will deny this new frequency-1 claim as a duplicate because a T1005 claim for PT0084 on 2026-09-03 was already submitted to this payer. Billing the same day again would also push the member's paid total to 36 units against Harbor's 32-unit daily maximum (18 already paid plus 18 billed), so D06 is a second problem, though only one code is reported.",
+    "cited_policy_source": "PY02 manual: Duplicates",
+    "suggested_fix": "Do not submit this claim as frequency 1. Confirm the status of the earlier 2026-09-03 T1005 claim for PT0084; if it was paid, hold this claim and do not resubmit it. If that earlier claim was denied for a fixable reason, correct it with frequency code 7 and its claim ID in original_claim_id instead.",
+    "confidence": 0.72,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 623,
+    "o": 1234,
+    "r": 4038,
+    "w": 0
+  }
+}

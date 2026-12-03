@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D03",
+    "predicted_denial_reason": "Date of service 2026-11-03 falls on or after 1 August 2026, so Northwind's 45-day timely filing limit applies under bulletin 2026-07. The claim was submitted 2027-01-07, 65 days after service, which is 20 days past the limit (the deadline was 2026-12-18). The units (12 from 176 verified minutes) and the authorization (AUTH11138, 100 units, in date range) check out.",
+    "cited_policy_source": "PY01 bulletin 2026-07",
+    "suggested_fix": "Do not resubmit this as a new or corrected claim to get around the filing limit, since the payer will still measure timeliness from the date of service. Check whether the Northwind contract allows a good-cause or timely filing exception, and if so, gather proof of the original submission date and the reason for the delay. If no exception applies, route the claim for write-off or adjustment according to agency policy.",
+    "confidence": 0.95,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 507,
+    "o": 708,
+    "r": 4038,
+    "w": 0
+  }
+}

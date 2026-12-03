@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D03",
+    "predicted_denial_reason": "Date of service is 2026-10-31, which falls on or after 1 August 2026, so Northwind's 45-day timely filing limit applies. The claim is being submitted 61 days after the date of service (2026-12-31), so the payer will deny it as untimely.",
+    "cited_policy_source": "PY01 bulletin 2026-07",
+    "suggested_fix": "Do not resubmit this claim expecting payment, since no field change cures a late filing. Confirm the claim has not already been submitted, then escalate to Northwind for a timely filing exception or follow the agency's contract and write-off process. Any future claim for this date of service would be late for the same reason.",
+    "confidence": 0.95,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 506,
+    "o": 634,
+    "r": 4038,
+    "w": 0
+  }
+}

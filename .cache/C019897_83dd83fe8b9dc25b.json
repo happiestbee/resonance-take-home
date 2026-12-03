@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D07",
+    "predicted_denial_reason": "The claim has no prior authorization number (auth_id is null), and Northwind requires the authorization covering the member, service and date of service on every claim. EVV is sound: one verified visit of 92 minutes supports 6 units under the 8-minute rule, and the claim was filed 15 days after the 2026-09-30 date of service, inside the 30-day limit.",
+    "cited_policy_source": "PY01 manual \u00a74.5",
+    "suggested_fix": "Obtain the Northwind prior authorization for member PT0169, service T1005, covering 2026-09-30, and enter its number in auth_id before submitting. Confirm the authorization has at least 6 units remaining. Leave units at 6 and frequency_code at 1, since the claim has not yet been submitted.",
+    "confidence": 0.95,
+    "requires_human_review": false
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 395,
+    "o": 618,
+    "r": 4038,
+    "w": 0
+  }
+}

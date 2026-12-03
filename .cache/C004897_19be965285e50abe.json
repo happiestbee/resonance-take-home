@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D07",
+    "predicted_denial_reason": "The claim has no Summit prior authorization number (auth_id is null), and Summit requires one on every claim under \u00a79.2, so it will be denied as missing. The other checks pass: the single verified EVV visit supports 126 minutes, which is 8 full 15-minute units, matching the 8 billed, and the claim was submitted 12 days after service, within Summit's 60-day limit.",
+    "cited_policy_source": "PY03 manual \u00a79.2",
+    "suggested_fix": "Confirm whether an active Summit authorization covers T1005 for patient PT0247 on 2026-09-05, and if one exists enter its number in auth_id. If none exists, do not resubmit this claim until Summit issues one, then resubmit with the authorization number.",
+    "confidence": 0.92,
+    "requires_human_review": false
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 393,
+    "o": 759,
+    "r": 4038,
+    "w": 0
+  }
+}

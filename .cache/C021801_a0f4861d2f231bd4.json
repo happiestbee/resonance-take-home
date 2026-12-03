@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "MEDIUM",
+    "predicted_denial_code": "NONE",
+    "predicted_denial_reason": "No defect found: one verified visit of 124 minutes supports 8 complete 15-minute units (124/15 = 8.27), matching the 8 billed, and AUTH12594 covers PT0193 and T1005 from 2026-09-01 to 2026-11-30 with 148 units. The claim is flagged as a corrected claim (frequency 7 against C003261), and the original denial reason is not in the data, so the fix cannot be verified from this record.",
+    "cited_policy_source": "PY02 manual: Visit verification",
+    "suggested_fix": "Confirm from the remittance for C003261 that the original denial reason has been resolved before releasing this corrected claim. Check that PT0193's total paid HCBS units for 2026-09-22 plus these 8 units stay within Harbor's 32-unit daily maximum, since the rules engine had no paid-total data for that day.",
+    "confidence": 0.8,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 435,
+    "o": 965,
+    "r": 4038,
+    "w": 0
+  }
+}

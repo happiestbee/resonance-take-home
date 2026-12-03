@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D06",
+    "predicted_denial_reason": "Claim C020735 bills 36 units of S5125 for 2026-10-15, but Harbor allows no more than 32 HCBS units per member per day, and the member has 0 units already paid that day, so the claim exceeds the limit by 4 units. The 554 verified EVV minutes support 36 complete 15-minute units, so the EVV time is not the problem.",
+    "cited_policy_source": "PY02 manual: Daily maximum",
+    "suggested_fix": "Change units on claim C020735 from 36 to 32 and recalculate billed_amount at the same $5.40 per-unit rate ($172.80). Confirm with the caregiver schedule whether the remaining 4 units belong to a different date of service, and bill them separately only if that date is supported by its own verified EVV visit.",
+    "confidence": 0.92,
+    "requires_human_review": false
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 523,
+    "o": 919,
+    "r": 4038,
+    "w": 0
+  }
+}

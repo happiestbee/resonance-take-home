@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D01",
+    "predicted_denial_reason": "No EVV visit record exists for patient PT0212, service T1005, on 2026-09-14, so Summit will deny the claim for lacking verified EVV support for the date of service. Summit requires a verified EVV record for each billed date of service, member and service, and the 20 billed units cannot be supported without one.",
+    "cited_policy_source": "PY03 manual \u00a79.1",
+    "suggested_fix": "Locate the caregiver's clock-in and clock-out record for PT0212 on 2026-09-14 in the EVV system and confirm it reaches verified status before resubmitting. If no visit took place, do not bill the 20 units and void this claim.",
+    "confidence": 0.9,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 475,
+    "o": 265,
+    "r": 4038,
+    "w": 0
+  }
+}

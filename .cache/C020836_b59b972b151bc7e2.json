@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D01",
+    "predicted_denial_reason": "No EVV visit exists for patient PT0114 and service T1019 on 2026-09-10, and Summit \u00a79.1 requires a verified EVV record for each billed date of service, so the claim will be denied. The claim is filed 51 days after service, within Summit's 60-day limit, and the authorization AUTH11462 covers the date with 96 units, so neither is a problem.",
+    "cited_policy_source": "PY03 manual \u00a79.1",
+    "suggested_fix": "Search the EVV records for PT0114, T1019, 2026-09-10 to confirm whether any visit was clocked in. If a visit exists, have it verified before resubmitting; if none exists, do not submit this claim for payment. Also confirm with the Summit contract that modifier U1 is accepted for T1019, since the manual does not specify a modifier.",
+    "confidence": 0.9,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 478,
+    "o": 783,
+    "r": 4038,
+    "w": 0
+  }
+}

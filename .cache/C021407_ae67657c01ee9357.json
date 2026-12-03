@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D06",
+    "predicted_denial_reason": "The rules engine predicts a daily-maximum denial because it says 20 units were already paid to PT0035 on 2026-09-11, which with this claim's 20 units gives 40 against Harbor's 32-unit daily cap. The claim data supplied contains no other paid claim for that date, so the prior 20 units are unverified; on this claim alone, 20 units is under the cap.",
+    "cited_policy_source": "PY02 manual: Daily maximum",
+    "suggested_fix": "Pull Harbor claims history for PT0035 on 2026-09-11 across all HCBS services and confirm the paid-unit total before release. If no other units were paid that day, escalate to the rules-engine owner to correct the D06 hit, since the 20 units billed (305 verified minutes = 20 full units, 5 leftover minutes) appear correct and within the cap. Do not change the units or modifier.",
+    "confidence": 0.5,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 524,
+    "o": 1019,
+    "r": 4038,
+    "w": 0
+  }
+}

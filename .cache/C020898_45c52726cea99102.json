@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D09",
+    "predicted_denial_reason": "The claim bills 8 units of T1005 but the single verified EVV visit has 108 minutes, which supports only 7 whole 15-minute units under Harbor's rule that partial units are not billable. Harbor will deny the 8th unit as billed time exceeds verified time.",
+    "cited_policy_source": "PY02 manual: Visit verification",
+    "suggested_fix": "Change units from 8 to 7 on claim C020898, and recalculate billed_amount at the same per-unit rate (38.40 / 8 = 4.80, so 33.60 for 7 units). Keep frequency code 1 because the claim has not been submitted yet.",
+    "confidence": 0.95,
+    "requires_human_review": false
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 524,
+    "o": 471,
+    "r": 4038,
+    "w": 0
+  }
+}

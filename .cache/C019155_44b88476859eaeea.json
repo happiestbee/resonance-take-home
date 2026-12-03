@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D05",
+    "predicted_denial_reason": "A claim for PT0178 T1005 on 2026-09-14 was already submitted to Summit, so this new frequency-1 claim for the same patient, service, date of service and payer will be denied as a duplicate under \u00a79.4, whatever happened to the first claim. The other checks pass: 494 verified minutes support 32 units (partial units are not billable under \u00a79.1), the authorization AUTH12415 covers the date, and the claim was filed 19 days after service.",
+    "cited_policy_source": "PY03 manual \u00a79.4",
+    "suggested_fix": "Do not submit C019155 as a new claim. Locate the earlier Summit claim for PT0178 T1005 on 2026-09-14 and confirm its status. If that claim was denied for a fixable reason, submit a corrected claim with frequency code 7 and that claim's ID in original_claim_id; if it was paid or is pending, hold C019155 and do not send it.",
+    "confidence": 0.9,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 517,
+    "o": 1156,
+    "r": 4038,
+    "w": 0
+  }
+}

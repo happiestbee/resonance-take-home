@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D07",
+    "predicted_denial_reason": "The claim has no Northwind prior authorization number and no authorization record exists for PT0223 and S5125 on 2026-09-29, so Northwind will deny it for a missing auth. It was also submitted 63 days after the date of service, and the 45-day limit in PY01 bulletin 2026-07 applies to this date of service, so a timely filing denial (D03) is likely as well.",
+    "cited_policy_source": "PY01 manual \u00a74.5",
+    "suggested_fix": "Do not resubmit this claim as a new or corrected claim until a Northwind authorization covering S5125 for PT0223 on 2026-09-29 is obtained, then enter its number in auth_id. Because the claim was filed 18 days past the 45-day limit, confirm with Northwind whether a timely filing exception or appeal is available before any resubmission, and escalate to a supervisor.",
+    "confidence": 0.8,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 483,
+    "o": 1151,
+    "r": 4038,
+    "w": 0
+  }
+}

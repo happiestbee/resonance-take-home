@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D09",
+    "predicted_denial_reason": "The claim bills 10 units of T1019 on 2026-10-10, but the single verified EVV visit records 128 minutes, which supports only 8 complete 15-minute units under Harbor's rule that partial units are not billable. Harbor will deny the 2 excess units as billed units exceeding EVV-verified time.",
+    "cited_policy_source": "PY02 manual: Visit verification",
+    "suggested_fix": "Change the units field from 10 to 8 and keep modifier U3, which is correct for a Saturday date of service after 1 September 2026. Confirm the auth AUTH11197 balance is unaffected, since it has 232 units authorized and this claim draws down only 8.",
+    "confidence": 0.95,
+    "requires_human_review": false
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 526,
+    "o": 596,
+    "r": 4038,
+    "w": 0
+  }
+}

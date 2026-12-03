@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "MEDIUM",
+    "predicted_denial_code": "NONE",
+    "predicted_denial_reason": "The claim appears payable. EVV shows 1 verified visit with 368 minutes, which supports 24 full 15-minute units (360 minutes), and AUTH13133 covers PT0237, T1019 and the 2026-09-21 date of service with 136 units authorized. The 8-minute remainder is not billable under Summit's partial-unit rule, so 24 units is correct.",
+    "cited_policy_source": "PY03 manual \u00a79.1",
+    "suggested_fix": "Confirm that original claim C013146 was denied or otherwise eligible for correction before keeping frequency code 7 and original_claim_id C013146. Confirm that AUTH13133 still has at least 24 units remaining, since the authorization balance was not provided. No field change is needed for units or modifier.",
+    "confidence": 0.7,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 429,
+    "o": 634,
+    "r": 4038,
+    "w": 0
+  }
+}

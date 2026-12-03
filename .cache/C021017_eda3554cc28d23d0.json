@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D01",
+    "predicted_denial_reason": "The only EVV visit for PT0270 S5125 on 2026-10-17 is in manual_edit_pending status with 0 verified minutes, so Summit will not treat care as verified and will deny the claim for lacking a verified EVV record. The 32 units billed also cannot be supported by any verified time.",
+    "cited_policy_source": "PY03 manual \u00a79.1",
+    "suggested_fix": "Do not resubmit until the EVV visit for 2026-10-17 is verified through the aggregator; then confirm the verified minutes support 32 units (8 hours) before billing. Hold claim C021017 rather than changing the modifier or units now.",
+    "confidence": 0.9,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 545,
+    "o": 265,
+    "r": 4038,
+    "w": 0
+  }
+}

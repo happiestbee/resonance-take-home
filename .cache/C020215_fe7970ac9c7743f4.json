@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D06",
+    "predicted_denial_reason": "Claim C020215 bills 36 units of T1019 for 2026-10-06, but Harbor's daily maximum is 32 units per member across all HCBS services combined, so the claim will be denied as D06. The single verified visit of 544 minutes does support 36 units, so the limit is the only problem.",
+    "cited_policy_source": "PY02 manual: Daily maximum",
+    "suggested_fix": "Before submitting, confirm that no other HCBS units are billed for PT0216 on 2026-10-06, then change units from 36 to 32 or fewer, and recalculate billed_amount at the same per-unit rate (219.60 / 36 is about 6.10 per unit, so about 195.20 for 32 units). Keep frequency_code 1, since the claim has not been submitted yet.",
+    "confidence": 0.95,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 526,
+    "o": 925,
+    "r": 4038,
+    "w": 0
+  }
+}

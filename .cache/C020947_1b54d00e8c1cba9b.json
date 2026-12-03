@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D09",
+    "predicted_denial_reason": "The claim bills 16 units, but 181 verified EVV minutes support only 12 units under the 8-minute rule (12 full 15-minute units = 180 minutes, and the remaining 1 minute is under 8). It is also 76 days after the 5 Sep 2026 date of service, beyond the 45-day limit that applies to dates of service on or after 1 Aug 2026, so D03 would apply independently and cannot be fixed by reducing units.",
+    "cited_policy_source": "PY01 manual \u00a74.3",
+    "suggested_fix": "Reduce units from 16 to 12 on the corrected claim (frequency code 7 with original_claim_id set to the original claim's ID), then confirm with Northwind whether a timely filing exception applies, because a 76-day submission exceeds the 45-day limit in PY01 bulletin 2026-07 and the claim will likely still be denied.",
+    "confidence": 0.6,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 607,
+    "o": 1084,
+    "r": 4038,
+    "w": 0
+  }
+}

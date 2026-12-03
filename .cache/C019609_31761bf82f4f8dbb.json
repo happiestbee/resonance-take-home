@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D03",
+    "predicted_denial_reason": "Claim C019609 was submitted on 2026-12-13, 70 days after the 2026-10-04 date of service. Summit's timely filing limit under \u00a79.3 is 60 calendar days, so the claim will be denied as untimely. The EVV visit (1 visit, 247 verified minutes, verified), the AUTH11414 authorization (valid 2026-09-01 to 2026-11-30, 200 units) and the 16 units billed (240 full-unit minutes, with the 7-minute remainder correctly not billed) all check out.",
+    "cited_policy_source": "PY03 manual \u00a79.3",
+    "suggested_fix": "Do not resubmit this claim as frequency code 1, because it would be a duplicate and would still be late. Search for proof that Summit received an earlier claim for this service and date of service, and if you find it, follow up with Summit on that record. If there is no such proof, treat the claim as untimely and decide on write-off or appeal under your Summit contract, since a corrected claim with frequency code 7 will not cure a timely filing denial.",
+    "confidence": 0.95,
+    "requires_human_review": false
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 505,
+    "o": 984,
+    "r": 4038,
+    "w": 0
+  }
+}

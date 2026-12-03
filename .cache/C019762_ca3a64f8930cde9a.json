@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D02",
+    "predicted_denial_reason": "Claim bills 32 units, but AUTH11038 has only 24 units authorized and none remaining, so Northwind will deny it for exceeding the authorization balance. The claim is also 106 days after the 16 September 2026 date of service, beyond the 45-day limit in bulletin 2026-07, so timely filing (D03) likely applies as well and the payer reports only one code.",
+    "cited_policy_source": "PY01 manual \u00a74.5",
+    "suggested_fix": "Do not resubmit this claim as a new or corrected claim to fix units, because the 32 units are supported by 477 verified minutes under the 8-minute rule and the authorization is the constraint. Confirm with Northwind whether timely filing is waived or escalate for a timely-filing exception or write-off decision, and ask the payer or case manager for an authorization increase to at least 32 units for future claims.",
+    "confidence": 0.7,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 605,
+    "o": 1206,
+    "r": 4038,
+    "w": 0
+  }
+}

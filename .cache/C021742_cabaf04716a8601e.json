@@ -1,0 +1,18 @@
+{
+  "triage": {
+    "risk_level": "HIGH",
+    "predicted_denial_code": "D03",
+    "predicted_denial_reason": "The claim was submitted 2027-02-02, 106 days after the 2026-10-19 date of service, which is past Summit's 60-day filing limit (deadline 2026-12-18). The rules engine's D10 whole-hour rule is inferred from claim history and is not in the published manual, and 10 units (160 verified minutes) is fully supported by EVV, so timely filing is the clear denial reason.",
+    "cited_policy_source": "PY03 manual \u00a79.3",
+    "suggested_fix": "Do not resubmit this as a new frequency-1 claim, because it would be a duplicate and the filing deadline has passed. Confirm with the Summit contract whether a timely-filing exception or appeal applies, and keep the 160 verified EVV minutes and the claim submission history as supporting documentation. Note the inferred D10 whole-hour rule separately and verify it against Contract amendment 3 before any corrected claim is considered.",
+    "confidence": 0.7,
+    "requires_human_review": true
+  },
+  "model": "claude-haiku-5-5",
+  "usage": {
+    "i": 646,
+    "o": 1168,
+    "r": 4038,
+    "w": 0
+  }
+}
