@@ -75,7 +75,54 @@ PRECEDENCE: dict[str, list[str]] = {
     "PY03": ["D01", "D07", "D08", "D10", "D09", "D02", "D03", "D05", "D04", "D06"],
 }
 
-NEEDS_REVIEW_FLAGS = ("inferred_rule", "corrected_claim", "pending_evv")
+# The evidence behind PRECEDENCE: (reported, also-fired) pairs seen on DEV claims where two or more rules
+# fired and the payer reported one of them. `src.evaluator.precedence_evidence` recomputes this and a test
+# checks it still matches the data and never contradicts PRECEDENCE. Because a payer checks in one fixed
+# order, a chain of observations also counts (Summit D10>D09 and D09>D03 imply D10>D03).
+OBSERVED_PAIRS: dict[str, frozenset[tuple[str, str]]] = {
+    "PY01": frozenset({("D01", "D03"), ("D01", "D08"), ("D02", "D03"), ("D03", "D05"), ("D07", "D03"), ("D08", "D03"),
+                       ("D09", "D02"), ("D09", "D03"), ("D09", "D05"), ("D09", "D07"), ("D09", "D08")}),
+    "PY02": frozenset({("D01", "D04"), ("D01", "D06"), ("D01", "D07"), ("D01", "D08"), ("D04", "D06"), ("D05", "D06"),
+                       ("D06", "D02"), ("D07", "D06"), ("D08", "D02"), ("D09", "D02"), ("D09", "D04"), ("D09", "D06"),
+                       ("D09", "D07")}),
+    "PY03": frozenset({("D01", "D02"), ("D01", "D03"), ("D01", "D10"), ("D02", "D03"), ("D07", "D03"), ("D07", "D09"),
+                       ("D07", "D10"), ("D08", "D02"), ("D08", "D03"), ("D08", "D09"), ("D09", "D02"), ("D09", "D03"),
+                       ("D10", "D05"), ("D10", "D09")}),
+}
+
+
+def supported_order(pairs: frozenset[tuple[str, str]] | set[tuple[str, str]]) -> set[tuple[str, str]]:
+    """Every (before, after) order the evidence supports, directly or through a chain (transitive closure)."""
+    closure = set(pairs)
+    while True:
+        extra = {(a, d) for a, b in closure for c, d in closure if b == c and a != d} - closure
+        if not extra:
+            return closure
+        closure |= extra
+
+
+SUPPORTED_ORDER = {payer: supported_order(pairs) for payer, pairs in OBSERVED_PAIRS.items()}
+
+
+def untested_precedence(hits: list["RuleHit"], payer_id: str) -> list[str]:
+    """Other fired codes whose order against the reported code no past claim supports. The claim is denied
+    either way; only WHICH code the payer reports rests on PRECEDENCE's default placement."""
+    if len({h.code for h in hits}) < 2:
+        return []
+    code = pick_code(hits, payer_id)
+    return sorted({h.code for h in hits} - {code} - {b for a, b in SUPPORTED_ORDER[payer_id] if a == code})
+
+
+NEEDS_REVIEW_FLAGS = ("inferred_rule", "corrected_claim", "pending_evv", "untested_precedence")
+
+# What each flag means for the person reviewing the claim (shown in the app).
+FLAG_MESSAGES = {
+    "inferred_rule": "Inferred rule: not in any published policy; confirm with the payer contract.",
+    "corrected_claim": "Corrected claim (frequency 7): a person should confirm it fixes the original.",
+    "pending_evv": "An EVV visit is manual_edit_pending: not verified until the aggregator accepts it.",
+    "untested_precedence": "Several rules fired and no past claim shows which one this payer reports first. The claim "
+                           "is denied either way, but the payer may report one of the other codes; fix every hit.",
+}
 
 
 class RuleHit(BaseModel):
@@ -309,6 +356,8 @@ def evaluate_claim(claim: dict, ctx: Context, state: State, source: str = "to_ch
     day = evv_day(claim, ctx)
     if day is not None and "manual_edit_pending" in day["statuses"]:
         flags.append("pending_evv")
+    if untested_precedence(hits, p.payer_id):
+        flags.append("untested_precedence")
 
     code = pick_code(hits, p.payer_id)
     return RuleVerdict(claim_id=claim["claim_id"], source=source,

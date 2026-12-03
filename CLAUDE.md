@@ -40,6 +40,7 @@ Maintain a clean, auditable boundary:
 - Tests: `pytest -q`
 - Data check + frozen split: `python -m src.evaluator --split-report`
 - Rules backtest: `python -m src.evaluator --rules-only --split dev --check-targets` (`--split eval` is a one-time run; it refuses to repeat without `--allow-eval-rerun`)
+- AI triage scored on past claims: `python -m src.evaluator --llm --split dev --limit 40 --check-targets` (~$0.02, cached; same `--dry-run` / `--approve-cost` guards)
 - Predictions, rules only, $0: `python -m src.pipeline --rules-only --all --out predictions.csv`
 - Sample pipeline with Haiku triage: `python -m src.pipeline --limit 15` (`--dry-run` prints the estimate only; more than 50 live calls need `--approve-cost`)
 - Demo UI: `streamlit run app.py`

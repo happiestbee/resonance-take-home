@@ -13,6 +13,7 @@ import streamlit as st
 
 from src import pipeline
 from src.loader import DATA_DIR, all_sections, load_policy_docs
+from src.rules import FLAG_MESSAGES
 
 st.set_page_config(page_title="Claims pre-submission assistant", layout="wide")
 
@@ -42,9 +43,13 @@ def load_queue() -> list[dict]:
     return read_queue(str(path), path.stat().st_mtime)
 
 
-def load_metrics(name: str) -> dict | None:
-    path = pipeline.OUTPUT_DIR / f"metrics_{name}.json"
+def load_json(filename: str) -> dict | None:
+    path = pipeline.OUTPUT_DIR / filename
     return json.loads(path.read_text()) if path.exists() else None
+
+
+def load_metrics(name: str) -> dict | None:
+    return load_json(f"metrics_{name}.json")
 
 
 try:
@@ -117,9 +122,8 @@ with tab_queue:
                                     "needs_review": st.column_config.CheckboxColumn("needs review"),
                                     "ai": st.column_config.TextColumn("AI triage", help="llm = fresh call, cache = saved result, — = none")})
 
-        pick = st.selectbox("Open a claim", list(shown["claim_id"]), key="claim_pick",
-                            format_func=lambda cid: f"{cid} · {table.set_index('claim_id').loc[cid, 'code']} · "
-                                                    f"${table.set_index('claim_id').loc[cid, 'billed']:,.2f}")
+        label = {r.claim_id: f"{r.claim_id} · {r.code} · ${r.billed:,.2f}" for r in shown.itertuples()}
+        pick = st.selectbox("Open a claim", list(shown["claim_id"]), key="claim_pick", format_func=label.__getitem__)
         rec = by_id[pick]
         c, v, t = rec["claim"], rec["verdict"], rec["triage"]
         st.divider()
@@ -142,9 +146,7 @@ with tab_queue:
             else:
                 st.success("Rules predict this claim will be **paid**")
             for flag in v["review_flags"]:
-                st.warning({"inferred_rule": "Inferred rule: not in any published policy; confirm with the payer contract.",
-                            "corrected_claim": "Corrected claim (frequency 7): a person should confirm it fixes the original.",
-                            "pending_evv": "An EVV visit is manual_edit_pending: not verified until the aggregator accepts it."}[flag])
+                st.warning(FLAG_MESSAGES.get(flag, flag.replace("_", " ")))
             for h in v["hits"]:
                 with st.expander(f"{h['code']} · {h['rule']}" + ("  (inferred)" if h["inferred"] else ""),
                                  expanded=h["code"] == v["predicted_code"]):
@@ -167,6 +169,9 @@ with tab_queue:
                 if quote:
                     with st.expander("Quoted policy"):
                         st.markdown("> " + quote.replace("\n", "\n> "))
+                if t["source"] == "fallback":
+                    st.info("The AI call failed, so this is the rules engine's own explanation"
+                            + (f" (reason: {t['error']})" if t.get("error") else "") + ". It is retried on the next run.")
                 if t["review_reasons"]:
                     st.warning("A person must look because: " + ", ".join(r.replace("_", " ") for r in t["review_reasons"]))
             else:
@@ -179,7 +184,8 @@ with tab_queue:
             st.caption(f"Last decision: **{prior['decision']}** at {prior['timestamp']}"
                        + (f" by {prior['reviewer']}" if prior["reviewer"] else "") + (f" — {prior['reason']}" if prior["reason"] else ""))
         reviewer = st.text_input("Your initials", key="reviewer")
-        reason = st.text_area("Reason (required to override)", key="override_reason", height=70)
+        # Keyed per claim: a reason typed for one claim must never carry over to the next one opened.
+        reason = st.text_area("Reason (required to override)", key=f"reason_{pick}", height=70)
         b = st.columns(3)
         ctx = dict(claim_id=pick, reviewer=reviewer, predicted_code=v["predicted_code"], triage_source=t["source"] if t else "")
         if b[0].button("✅ Approve recommendation", key="approve", help="You agree; you will apply the fix yourself."):
@@ -224,4 +230,30 @@ with tab_eval:
         c2.dataframe(pd.DataFrame(shown_metrics["production"]["by_code"]).T, width="stretch")
         st.warning("These are synthetic data whose outcomes follow rules like these, so treat the scores as an upper bound for "
                    "real payers, not a forecast. The Summit whole-hour rule is inferred, not published.")
+
+    st.subheader("The AI second reading, checked against past claims")
+    llm = load_json("llm_metrics_dev.json") or load_json("llm_metrics_eval.json")
+    if not llm:
+        st.info("No AI evaluation yet. Run `python -m src.evaluator --llm --split dev --limit 40` (about $0.02, cached).")
+    else:
+        n = llm["counts"]
+        def frac(k: str) -> str:
+            return f"{n[k]['hits']}/{n[k]['n']}" if n[k]["n"] else "—"
+        st.caption(f"Haiku 5.5 on {llm['claims']} past flagged claims (stratified: bulletin-governed and multi-rule claims "
+                   "first), scored against what the payer actually did. Small sample: read the counts, not just the rates.")
+        st.dataframe(pd.DataFrame([
+            {"check": "Returned a valid structured result", "result": frac("parsed_rate")},
+            {"check": "Cited a real section of this payer's documents", "result": frac("citation_valid_rate")},
+            {"check": "Cited the bulletin where a bulletin governs", "result": frac("bulletin_citation_rate")},
+            {"check": "Agreed with the rules' denial code", "result": frac("agrees_with_rules_rate")},
+            {"check": "AI's own code matched the payer", "result": frac("model_code_accuracy")},
+            {"check": "Rules' code matched the payer (same claims)", "result": frac("rules_code_accuracy_same_claims")},
+            {"check": "Sent to a person by the guards", "result": frac("review_rate")},
+        ]), hide_index=True, width="stretch")
+        right = [d["right"] for d in llm["disagreements"]]
+        st.markdown(f"**When the AI disagreed with the rules ({len(right)} claims), the payer sided with the rules "
+                    f"{right.count('rules')} times and with the AI {right.count('model')} times.** "
+                    f"AI confidence averaged {llm['mean_confidence_when_model_right'] or '—'} when it was right and "
+                    f"{llm['mean_confidence_when_model_wrong'] or '—'} when it was wrong. "
+                    "This is why the rules decide and the AI only explains.")
     st.caption(f"Page loaded {datetime.now():%H:%M:%S}.")

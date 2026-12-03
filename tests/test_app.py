@@ -152,10 +152,21 @@ def test_override_without_a_reason_is_refused_and_with_a_reason_is_logged(queue_
     at.button(key="override").click().run()
     assert any("reason" in e.value.lower() for e in at.error)
     assert not (queue_dir / "review_log.csv").exists()
-    at.text_area(key="override_reason").input("Payer confirmed 9 units by phone").run()
+    at.text_area(key="reason_C1").input("Payer confirmed 9 units by phone").run()
     at.button(key="override").click().run()
     log = pd.read_csv(queue_dir / "review_log.csv", dtype=str, keep_default_na=False)
     assert log.loc[0, "decision"] == "override" and log.loc[0, "reason"] == "Payer confirmed 9 units by phone"
+
+
+def test_a_reason_typed_for_one_claim_never_carries_over_to_the_next(queue_dir):
+    at = run_app()
+    assert len(at.text_area) == 1                                                  # the one reason box, found by position
+    at.text_area[0].input("Payer confirmed 9 units by phone").run()
+    at.selectbox(key="claim_pick").select_index(1).run()                          # open the next claim, C3
+    assert at.selectbox(key="claim_pick").value == "C3" and at.text_area[0].value == ""
+    at.button(key="override").click().run()
+    assert any("reason" in e.value.lower() for e in at.error)                      # refused: C3 has no reason of its own
+    assert not (queue_dir / "review_log.csv").exists()
 
 
 def test_hold_is_logged_and_never_changes_the_claim_or_the_verdict(queue_dir):
@@ -181,8 +192,32 @@ def test_a_corrected_claim_is_flagged_for_a_person(queue_dir):
     assert any("Corrected claim" in w.value for w in at.warning)
 
 
+def test_an_untested_precedence_flag_and_an_ai_failure_reason_are_shown(tmp_path, monkeypatch):
+    flagged = D09_VERDICT.model_copy(update={"review_flags": ["untested_precedence"]})
+    failed = triager(tmp_path, FakeClient(text="{not json", stop_reason="max_tokens")).triage(D09_CLAIM, flagged)
+    out = tmp_path / "out"
+    pipeline.write_outputs([(full_claim(D09_CLAIM), flagged)], {"C1": failed}, out)
+    monkeypatch.setattr(pipeline, "OUTPUT_DIR", out)
+    at = run_app()
+    assert not at.exception
+    assert any("no past claim shows which one this payer reports first" in w.value for w in at.warning)
+    assert any("truncated" in i.value and "rules engine's own explanation" in i.value for i in at.info)
+
+
 def test_the_evaluation_tab_says_so_when_there_is_no_backtest_yet(queue_dir):
-    assert any("No backtest yet" in i.value for i in run_app().info)
+    info = [i.value for i in run_app().info]
+    assert any("No backtest yet" in v for v in info) and any("No AI evaluation yet" in v for v in info)
+
+
+def test_the_evaluation_tab_shows_the_ai_evaluation_and_who_was_right(queue_dir):
+    from src.evaluator import score_triage
+    from tests.test_evaluator import rec
+    m = score_triage([rec(), rec(cid="C2", rules="D10", model="D09", actual="D10", confidence=0.6)])
+    (queue_dir / "llm_metrics_dev.json").write_text(json.dumps(m))
+    at = run_app()
+    assert not at.exception and not any("No AI evaluation yet" in i.value for i in at.info)
+    text = " ".join(e.value for e in at.markdown)
+    assert "payer sided with the rules 1 times and with the AI 0 times" in text
 
 
 def test_the_evaluation_tab_shows_dev_and_eval_metrics_when_present(queue_dir):

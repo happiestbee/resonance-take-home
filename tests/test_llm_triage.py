@@ -67,17 +67,21 @@ def good(**kw):
 
 
 class FakeClient:
-    """Stands in for anthropic.Anthropic(): records calls and returns a canned parsed result."""
-    def __init__(self, result=None, error=None, usage=(2000, 300, 0, 0)):
+    """Stands in for anthropic.Anthropic(): records calls and returns a canned message whose text block holds
+    `result` as JSON (or `text` verbatim, to simulate a broken output)."""
+    def __init__(self, result=None, error=None, usage=(2000, 300, 0, 0), text=None, stop_reason="end_turn"):
         self.calls, self.result, self.error, self.usage = [], result, error, usage
-        self.messages = SimpleNamespace(parse=self._parse)
+        self.text, self.stop_reason = text, stop_reason
+        self.messages = SimpleNamespace(create=self._create)
 
-    def _parse(self, **kwargs):
+    def _create(self, **kwargs):
         self.calls.append(kwargs)
         if self.error:
             raise self.error
         i, o, r, w = self.usage
-        return SimpleNamespace(parsed_output=self.result, stop_reason="end_turn",
+        body = self.text if self.text is not None else (self.result.model_dump_json() if self.result else "")
+        return SimpleNamespace(content=[SimpleNamespace(type="text", text=body)] if body else [],
+                               stop_reason=self.stop_reason,
                                usage=SimpleNamespace(input_tokens=i, output_tokens=o,
                                                      cache_read_input_tokens=r, cache_creation_input_tokens=w))
 
@@ -240,8 +244,10 @@ def test_the_call_uses_haiku_a_cached_system_prefix_and_strict_structured_output
     call = client.calls[0]
     assert call["model"] == MODEL == "claude-haiku-5-5"
     assert call["system"][0]["cache_control"] == {"type": "ephemeral"}
-    assert call["output_format"] is TriageResult and call["output_config"] == {"effort": "low"}
-    assert call["max_tokens"] > 0
+    schema = anthropic.transform_schema(TriageResult.model_json_schema())          # what messages.parse would send
+    assert call["output_config"] == {"effort": "low", "format": {"type": "json_schema", "schema": schema}}
+    assert schema["additionalProperties"] is False and set(schema["required"]) == set(TriageResult.model_fields)
+    assert call["max_tokens"] >= 4000                                         # Haiku 5.5's thinking counts toward it
     assert not {"temperature", "top_p", "top_k"} & set(call)                   # sampling params are rejected by Haiku 5.5
     assert "127" in call["messages"][0]["content"]
 
@@ -302,6 +308,50 @@ def test_a_failed_call_or_parse_falls_back_to_review_and_is_not_cached(tmp_path,
 def test_a_refusal_or_truncated_response_with_no_parsed_output_falls_back(tmp_path):
     o = triager(tmp_path, FakeClient(result=None)).triage(D09_CLAIM, D09_VERDICT)
     assert o.source == "fallback" and o.triage.requires_human_review and o.triage.confidence == 0.0
+
+
+@pytest.mark.parametrize("error,why", [
+    (ValueError("bad request"), "client_error"),
+    (anthropic.APIConnectionError(request=httpx2.Request("POST", "https://api.anthropic.com")),
+     "api_error: APIConnectionError"),
+    (anthropic.InternalServerError(message="overloaded", body=None, response=httpx2.Response(
+        529, request=httpx2.Request("POST", "https://api.anthropic.com"))), "api_error: HTTP 529")])
+def test_a_fallback_records_why_the_call_failed(tmp_path, error, why):
+    o = triager(tmp_path, FakeClient(error=error)).triage(D09_CLAIM, D09_VERDICT)
+    assert o.source == "fallback" and o.error.startswith(why)
+    assert "C1" not in o.error and "PY01" not in o.error                         # the failure type only, no claim data
+
+
+def test_a_response_without_a_result_records_the_stop_reason_and_keeps_the_billed_usage(tmp_path):
+    o = triager(tmp_path, FakeClient(result=None, stop_reason="refusal")).triage(D09_CLAIM, D09_VERDICT)
+    assert o.error == "no_output: stop_reason=refusal"
+    assert o.input_tokens == 2000 and o.cost_usd > 0                             # tokens were spent, so they are counted
+
+
+def test_output_cut_off_at_max_tokens_is_reported_as_truncated_and_still_costed(tmp_path):
+    client = FakeClient(text='{"risk_level": "HIGH", "predicted_denial_code": "D0', stop_reason="max_tokens",
+                        usage=(500, 4000, 2000, 0))
+    t = triager(tmp_path, client)
+    o = t.triage(D09_CLAIM, D09_VERDICT)
+    assert o.source == "fallback" and o.error.startswith("truncated") and o.triage.requires_human_review
+    assert o.output_tokens == 4000 and o.cost_usd == cost_usd(500, 4000, 2000, 0)
+    assert not list((tmp_path / "cache").glob("*.json"))                         # never cached: retried next run
+
+
+@pytest.mark.parametrize("change,why", [
+    ({"confidence": 85}, "confidence (less_than_equal)"),                        # 85 instead of 0.85
+    ({"suggested_fix": ""}, "suggested_fix (string_too_short)"),
+    ({"extra": "x"}, "extra (extra_forbidden)")])
+def test_json_that_breaks_the_pydantic_schema_is_rejected_and_names_the_field(tmp_path, change, why):
+    text = json.dumps({**good().model_dump(), **change})
+    o = triager(tmp_path, FakeClient(text=text)).triage(D09_CLAIM, D09_VERDICT)
+    assert o.source == "fallback" and o.error == f"schema_violation: {why}"
+    assert o.triage.confidence == 0.0 and "llm_unavailable" in o.review_reasons     # the rules' own explanation instead
+
+
+def test_a_successful_or_cached_result_has_no_error(tmp_path):
+    t = triager(tmp_path, FakeClient(good()))
+    assert t.triage(D09_CLAIM, D09_VERDICT).error == "" and t.triage(D09_CLAIM, D09_VERDICT).error == ""
 
 
 def test_a_corrupt_cache_file_is_ignored_and_refreshed(tmp_path):

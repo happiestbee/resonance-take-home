@@ -8,9 +8,10 @@ from pydantic import ValidationError
 
 from src.evaluator import check_targets, compute_metrics, label_columns
 from src.loader import DATA_DIR, DataPack, all_sections, load_policy_docs
-from src.rules import (PAYER_RULES, PRECEDENCE, Context, RuleHit, RuleVerdict, State, evaluate_claim,
-                       filing_limit, pick_code, replay, required_modifier, rule_d01, rule_d02, rule_d03,
-                       rule_d04, rule_d05, rule_d06, rule_d07, rule_d08, rule_d09, rule_d10, supported_units)
+from src.rules import (FLAG_MESSAGES, NEEDS_REVIEW_FLAGS, OBSERVED_PAIRS, PAYER_RULES, PRECEDENCE, SUPPORTED_ORDER,
+                       Context, RuleHit, RuleVerdict, State, evaluate_claim, filing_limit, pick_code, replay,
+                       required_modifier, rule_d01, rule_d02, rule_d03, rule_d04, rule_d05, rule_d06, rule_d07,
+                       rule_d08, rule_d09, rule_d10, supported_order, supported_units, untested_precedence)
 
 D = pd.Timestamp
 P1, P2, P3 = PAYER_RULES["PY01"], PAYER_RULES["PY02"], PAYER_RULES["PY03"]
@@ -299,6 +300,31 @@ def test_pick_code_with_no_hits_is_empty_meaning_paid():
     assert pick_code([], "PY01") == ""
 
 
+@pytest.mark.parametrize("payer", ["PY01", "PY02", "PY03"])
+def test_every_observed_precedence_pair_agrees_with_the_payers_order(payer):
+    order = PRECEDENCE[payer]
+    contradictions = [(w, l) for w, l in OBSERVED_PAIRS[payer] if order.index(w) > order.index(l)]
+    assert OBSERVED_PAIRS[payer] and contradictions == []
+
+
+def test_supported_order_follows_chains_of_evidence():
+    assert supported_order({("A", "B"), ("B", "C"), ("C", "D")}) >= {("A", "C"), ("A", "D"), ("B", "D")}
+    assert ("C", "A") not in supported_order({("A", "B"), ("B", "C")})                 # never reversed
+    assert ("D10", "D03") in SUPPORTED_ORDER["PY03"]                                    # Summit: D10>D09, D09>D03
+
+
+@pytest.mark.parametrize("payer,codes,untested", [
+    ("PY02", ["D08", "D06"], ["D06"]),            # never seen together on dev: D08 wins by default placement only
+    ("PY02", ["D09", "D05"], ["D05"]),
+    ("PY03", ["D03", "D05"], ["D05"]),
+    ("PY03", ["D10", "D09"], []),                 # seen directly on dev
+    ("PY03", ["D10", "D03"], []),                 # implied by a chain
+    ("PY01", ["D09", "D07", "D03"], []),
+    ("PY01", ["D09"], []), ("PY01", [], [])])
+def test_untested_precedence_names_the_codes_without_evidence(payer, codes, untested):
+    assert untested_precedence(hits(*codes), payer) == untested
+
+
 def test_evaluate_claim_reports_one_code_and_keeps_every_hit_visible():
     c = claim(units=9, auth_id="", date_of_service=D("2026-07-01"), submitted_date=D("2026-09-30"))
     v = evaluate_claim(c, ctx(evv_row(127), c=c), State.empty())
@@ -319,6 +345,25 @@ def test_corrected_claims_and_pending_evv_are_flagged_even_when_nothing_fires():
     assert corrected.predicted_status == "paid" and corrected.review_flags == ["corrected_claim"] and corrected.needs_llm
     pending = evaluate_claim(claim(), ctx(evv_row(verified=False, statuses="manual_edit_pending")), State.empty())
     assert pending.predicted_code == "D01" and pending.review_flags == ["pending_evv"]
+
+
+def test_a_code_chosen_without_precedence_evidence_is_flagged_but_still_denied():
+    c = claim(payer_id="PY02", units=9, modifier="U2")                        # Harbor floors 127 min to 8 units: D09
+    state = State.empty()
+    state.seen.add(("PY02", "PT1", "T1019", date(2026, 7, 1)))                # billed before: D05
+    v = evaluate_claim(c, ctx(evv_row(127), auths={"AUTH1": auth_row(payer_id="PY02")}, c=c), state)
+    assert [h.code for h in v.hits] == ["D09", "D05"] and v.predicted_code == "D09"
+    assert v.review_flags == ["untested_precedence"] and v.predicted_status == "denied"
+
+
+def test_a_code_chosen_with_precedence_evidence_is_not_flagged():
+    c = claim(units=9, auth_id="")                                            # Northwind D09 over D07: seen on dev
+    v = evaluate_claim(c, ctx(evv_row(127), c=c), State.empty())
+    assert [h.code for h in v.hits] == ["D09", "D07"] and v.review_flags == []
+
+
+def test_every_review_flag_has_a_message_for_the_reviewer():
+    assert set(FLAG_MESSAGES) == set(NEEDS_REVIEW_FLAGS)
 
 
 # --- Pydantic schemas ------------------------------------------------------------------------------

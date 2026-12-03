@@ -70,3 +70,79 @@
 - **All 11 disagreements with the rules are Summit's inferred D10.** In 10 the claim also tripped a documented rule (D09 ×6, D03 ×3, D02 ×1) and Haiku chose that over D10; in 1 it said NONE for a single-hit D10. The 6 single-hit D10 claims all agree. The model cannot know that, in the history, Summit reports D10 ahead of D09 (the payer-specific order was learned from data and is not in the prompt), and it is sceptical of an unpublished rule, which is a defensible reading. No prediction changed: the rules are authoritative and the inferred-rule flag already sent all 18 D10-flagged claims to a person.
 - Possible v2 follow-up, not done: put each payer's learned precedence order in the (cached) prompt so the model's second reading is comparable, and measure whether the disagreements fall.
 - Predictions unchanged: `predictions.csv` is produced by the rules only and was identical after this run.
+
+## Review against the brief — analysis, an AI evaluation on dev, and fixes
+**Free analysis (rules only, no API).**
+- Corrected claims: each of the 14 fixes the problem its original was denied for. Twelve are now predicted paid. C021766 is predicted D10, with both D10 and D09 firing, and C021797 is predicted D02.
+- The 27 predicted D05 duplicates each bill the same units as an earlier claim for the same patient, service and date, submitted 2 to 42 days earlier (median 17). The earlier claim was a paid history claim 18 times, another unsubmitted claim 7 times and a D99 history claim twice.
+- No unsubmitted claim is submitted before or on its date of service.
+
+**Untested precedence is now visible.**
+- In 29 predicted denials more than one rule fires. `rules.OBSERVED_PAIRS` records the code pairs seen on dev where the payer reported one of the codes that fired. `evaluator.precedence_evidence` recomputes them, and a test checks they still match the data and never contradict `PRECEDENCE`.
+- A payer checks rules in one fixed order, so a chain of observations also counts as evidence (Summit D10>D09 and D09>D03 imply D10>D03).
+- The new review flag `untested_precedence` fires when no past claim supports the reported code over another code that fired. It hits 3 unsubmitted claims and 3 history claims:
+  - C019690 (Harbor, D08 over D06)
+  - C021703 (Harbor, D09 over D05)
+  - C021680 (Summit, D03 over D05)
+- Counting only direct pairs would have flagged 7 claims. The 4 Summit D10 cases are covered by chains.
+- The status is "denied" either way; only the reported code is uncertain. `predictions.csv` is byte-identical and the backtest is unchanged.
+- The flag is part of the triage payload, so those 3 claims were re-triaged: 3 calls, $0.0019. All 3 came back with low confidence (0.6–0.7).
+
+**AI evaluation on dev (`python -m src.evaluator --llm --split dev --limit 40`).** The plan budgeted ~$0.02 for this.
+- The sample is 40 flagged past claims, stratified by actual outcome × kind, hard cases first: 4 bulletin-governed, 17 multi-hit, 19 single-rule.
+- The model sees only the fields an unsubmitted claim has. A test checks that status, denial code and remark never reach the prompt.
+- Results:
+
+  | Check | Result |
+  |---|---|
+  | Parsed | 40/40 |
+  | Valid citation | 40/40 |
+  | Cited the bulletin where a bulletin governs | 4/4 |
+  | Agreed with the rules | 37/40 |
+  | Model's code matched the payer | 36/40 |
+  | Rules' code matched the payer (same claims) | 39/40 |
+  | Sent to a person | 28/40 |
+
+- All four targets were met.
+- **In all 3 disagreements the payer sided with the rules:**
+  - two Summit D10+D09 claims where the payer reported D10;
+  - one Northwind D02+D03 claim where the payer reported D02.
+- Mean confidence was 0.86 when the model was right and 0.68 when it was wrong. The disagreement guard sent every disagreement to a person.
+- The only claim the rules got wrong is the dev false positive C012372 (predicted D02, actually paid). The model agreed with the rules at confidence 0.92, so the second reading does not catch stateful errors. The claim still reaches a person, because every predicted denial is in the queue.
+- **What this means for the 11 disagreements in the unsubmitted queue.** Six are Summit D10+D09, an order observed directly on dev. They are very likely model errors, and the guard already routes them to a person.
+- The prompt stays at v1, because changing it would invalidate the cache for all 181 queue results. Putting the learned order into the prompt remains the v2 idea, and it now has a harness to measure it.
+
+**Root cause of a failure, and the fix.**
+- The first evaluation run had 1 fallback (C007725). It failed validation on every retry.
+- Diagnosis took one raw call costing $0.0008. The 891-character answer had used **1,484 output tokens**. Claude Haiku 5.5 always runs adaptive thinking, and thinking counts toward `max_tokens`, so the 1,500 cap truncated the JSON on harder claims.
+- Fixes:
+  - `MAX_TOKENS` raised from 1,500 to 4,000. Only generated tokens are billed, and the cache key is unaffected.
+  - The call is now `messages.create` with `output_config.format` built by the SDK's public `anthropic.transform_schema`, with pydantic validation done locally. This sends exactly the request `messages.parse` sends, but a failure keeps the billed usage and names its cause: `truncated`, `schema_violation: <field> (<type>)`, `no_output`, or `api_error: HTTP <code>`.
+  - The reason appears in results.csv, the evaluation output and the app.
+- Before this fix a failed parse was recorded as $0 even though it had been billed. Two such calls (~$0.0016) went unrecorded.
+- After the fix: 40/40 parsed, and the 39 cached results still hit.
+
+**Human-in-the-loop bug fixed.** The override-reason box had one widget key for every claim. A reason typed for one claim stayed in the box when the reviewer opened the next, so an override could be logged on the wrong claim with a stale reason. The box is now keyed per claim. The new test finds the box by position. I confirmed it fails against the old shared key and passes with the fix.
+
+**Smaller changes.**
+- Flag messages moved to `rules.FLAG_MESSAGES`; the app tolerates unknown flags.
+- The claim picker's labels are computed once per render, no longer by re-indexing the table for every option.
+- The Eval tab shows the AI evaluation and who was right when the two disagreed.
+
+**Tests:** 253 passing, up from 210:
+- loader 39
+- rules 106
+- triage 69
+- evaluator 16 (new: end-to-end split report, dev backtest, the eval re-run guard, and the AI evaluation with a fake client, covering leakage, the cache, dry run, budget and missing key)
+- app 23
+
+**API spend.** Total for the project ≈ **$0.115** of the $40 credit:
+
+| Item | Cost |
+|---|---|
+| 15-claim check | $0.0068 |
+| Full queue triage | $0.0820 |
+| Dev AI evaluation | $0.0216 |
+| Unrecorded failed parses | ~$0.0016 |
+| Diagnosis call | $0.0008 |
+| Re-triage of the 3 newly flagged claims | $0.0019 |

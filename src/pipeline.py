@@ -58,7 +58,8 @@ def write_outputs(items: list[tuple[dict, RuleVerdict]], outcomes: dict[str, Tri
                      "triage_confidence": o.triage.confidence if o else "",
                      "cited_policy_source": o.triage.cited_policy_source if o else "",
                      "suggested_fix": o.triage.suggested_fix if o else "",
-                     "review_reasons": ",".join(o.review_reasons) if o else ""})
+                     "review_reasons": ",".join(o.review_reasons) if o else "",
+                     "triage_error": o.error if o else ""})
         rich.append({"claim": c, "verdict": verdict.model_dump(), "needs_review": needs_review,
                      "triage": o.model_dump() if o else None})
     pd.DataFrame(flat).to_csv(out_dir / "results.csv", index=False)
@@ -186,6 +187,9 @@ def main(argv: list[str] | None = None) -> int:
               f"{sum(o.cache_read_tokens for o in got):,} cache-read, {sum(o.cache_write_tokens for o in got):,} cache-write "
               f"| cost ${sum(o.cost_usd for o in got):.4f}")
         print(f"        human review required on {sum(o.triage.requires_human_review for o in got)} of {len(got)} triaged claims")
+        for o in got:
+            if o.source == "fallback":
+                print(f"        fallback {o.claim_id}: {o.error} (the rules' explanation is shown instead; retried next run)")
 
     attached = attach_cached(items, outcomes, triager)
     if attached:

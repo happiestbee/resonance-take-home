@@ -8,7 +8,7 @@ Deterministic guards then force `requires_human_review = True` when:
   - confidence < 0.75,
   - the citation is not a real section of this payer's manual or bulletins,
   - the model's own code disagrees with the rules engine,
-  - the rules engine raised a flag (inferred rule, corrected claim, pending EVV),
+  - the rules engine raised a flag (inferred rule, corrected claim, pending EVV, untested precedence),
   - or the model itself asked for review.
 Responses are cached in `.cache/` (claim id + prompt/payload hash), so repeat runs cost $0 and work offline.
 Nothing here edits or submits a claim.
@@ -30,7 +30,10 @@ from src.rules import PAYER_RULES, Context, RuleVerdict, evv_day
 MODEL = "claude-haiku-5-5"
 PROMPT_VERSION = "v1"
 CONFIDENCE_FLOOR = 0.75
-MAX_TOKENS = 1500
+# Haiku 5.5 always thinks (adaptive) and its thinking counts toward max_tokens: a ~900-character answer used
+# 1,484 output tokens, so the first cap of 1,500 truncated the JSON on harder claims. Only generated tokens are
+# billed, so headroom costs nothing on normal calls. (max_tokens is not part of the cache key.)
+MAX_TOKENS = 4000
 MAX_UNAPPROVED_CALLS = 50          # more live calls than this needs an explicit --approve-cost
 CACHE_DIR = Path(__file__).resolve().parent.parent / ".cache"
 
@@ -60,11 +63,16 @@ class TriageResult(BaseModel):
     requires_human_review: bool
 
 
+# The JSON schema the API constrains decoding to: the SDK's own transform, exactly what `messages.parse` sends.
+OUTPUT_FORMAT = {"type": "json_schema", "schema": anthropic.transform_schema(TriageResult.model_json_schema())}
+
+
 class TriageOutcome(BaseModel):
     claim_id: str
     triage: TriageResult                      # after the guards: this is what the UI shows
     review_reasons: list[str]
     source: Literal["llm", "cache", "fallback"]
+    error: str = ""                            # why a fallback happened (failure type only, never the payload)
     input_tokens: int = 0
     output_tokens: int = 0
     cache_read_tokens: int = 0
@@ -269,33 +277,54 @@ class Triager:
         raw = self._read_cache(path)
         usage = dict(i=0, o=0, r=0, w=0)
         source = "cache"
+        error = ""
         if raw is None:
-            raw, usage = self._call(payload)
+            raw, usage, error = self._call(payload)
             source = "llm" if raw is not None else "fallback"
             if raw is not None:
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text(json.dumps({"triage": raw.model_dump(), "model": MODEL, "usage": usage}, indent=2))
         final, reasons = apply_guards(raw, claim, verdict, self.whitelist)
         return TriageOutcome(claim_id=claim["claim_id"], triage=final, review_reasons=reasons, source=source,
-                             input_tokens=usage["i"], output_tokens=usage["o"], cache_read_tokens=usage["r"],
-                             cache_write_tokens=usage["w"],
+                             error=error, input_tokens=usage["i"], output_tokens=usage["o"],
+                             cache_read_tokens=usage["r"], cache_write_tokens=usage["w"],
                              cost_usd=cost_usd(usage["i"], usage["o"], usage["r"], usage["w"]))
 
-    def _call(self, payload: dict) -> tuple[TriageResult | None, dict]:
+    def _call(self, payload: dict) -> tuple[TriageResult | None, dict, str]:
+        """The model's result, the token usage, and why there is no result (empty on success).
+
+        Strict structured output: the API constrains decoding to OUTPUT_FORMAT, then pydantic validates the JSON
+        here (ranges and lengths are only checked client-side). This is what `messages.parse` does internally;
+        doing it here keeps the billed usage and the exact reason when validation fails. The reason names the
+        failure type and field only, never the payload or the key."""
         client = self._client_or_create()          # a missing key is a setup error, so it is not swallowed
         try:
-            response = client.messages.parse(
+            response = client.messages.create(
                 model=MODEL, max_tokens=MAX_TOKENS,
                 system=[{"type": "text", "text": self.system_prompt, "cache_control": {"type": "ephemeral"}}],
                 messages=[{"role": "user", "content": json.dumps(payload, indent=2, default=str)}],
-                output_format=TriageResult, output_config={"effort": "low"})
-        except (anthropic.APIError, ValidationError, ValueError):
-            return None, dict(i=0, o=0, r=0, w=0)
+                output_config={"effort": "low", "format": OUTPUT_FORMAT})
+        except anthropic.APIStatusError as e:
+            return None, dict(i=0, o=0, r=0, w=0), f"api_error: HTTP {e.status_code} ({type(e).__name__})"
+        except anthropic.APIError as e:
+            return None, dict(i=0, o=0, r=0, w=0), f"api_error: {type(e).__name__}"
+        except (ValidationError, ValueError) as e:
+            return None, dict(i=0, o=0, r=0, w=0), f"client_error: {type(e).__name__}"
         u = response.usage
         usage = dict(i=int(getattr(u, "input_tokens", 0) or 0), o=int(getattr(u, "output_tokens", 0) or 0),
                      r=int(getattr(u, "cache_read_input_tokens", 0) or 0),
-                     w=int(getattr(u, "cache_creation_input_tokens", 0) or 0))
-        return getattr(response, "parsed_output", None), usage   # None: refusal or truncated output
+                     w=int(getattr(u, "cache_creation_input_tokens", 0) or 0))   # billed even if the output is unusable
+        stop = getattr(response, "stop_reason", None)
+        text = "".join(b.text for b in response.content if getattr(b, "type", "") == "text")
+        if not text:
+            return None, usage, f"no_output: stop_reason={stop}"
+        try:
+            return TriageResult.model_validate_json(text), usage, ""
+        except ValidationError as e:
+            if stop == "max_tokens":
+                return None, usage, f"truncated: the output hit max_tokens={MAX_TOKENS}"
+            fields = ", ".join(f"{'.'.join(map(str, err['loc'])) or 'output'} ({err['type']})" for err in e.errors())
+            return None, usage, f"schema_violation: {fields}"
 
 
 def select_for_triage(items: list[tuple[dict, RuleVerdict]], limit: int | None) -> list[tuple[dict, RuleVerdict]]:
