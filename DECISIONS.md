@@ -187,7 +187,7 @@ I checked the layout itself for the first time, using screenshots from headless 
   - the disagreement badge.
 
 ## 2026-12-03 — Packaging for submission
-- **Private GitHub repo** (the user's choice). It holds the synthetic data pack, every saved AI response (`.cache/`, 224 files) and the evaluation record (`outputs/metrics_*.json`, `results_eval.csv`, `llm_*_dev.*`). A reviewer can run everything offline with no API key and at $0.
+- **Public GitHub repo** (the user's choice): github.com/happiestbee/resonance-take-home. It holds the synthetic data pack, every saved AI response (`.cache/`, 224 files) and the evaluation record (`outputs/metrics_*.json`, `results_eval.csv`, `llm_*_dev.*`). A reviewer can run everything offline with no API key and at $0.
 - **Why the evaluation record is committed:**
   - The held-out eval is scored once.
   - `metrics_eval.json` is both the record of that run and the guard against repeating it. Without it, a fresh clone would lose the guard.
