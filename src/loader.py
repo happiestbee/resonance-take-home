@@ -203,6 +203,12 @@ def all_sections(docs: list[PolicyDoc]) -> list[Section]:
     return [s for d in docs for s in d.sections]
 
 
+def load_reference(data_dir: Path = DATA_DIR) -> dict[str, str]:
+    """The two help articles that go into the LLM prompt verbatim."""
+    return {"billing_basics": (data_dir / "billing_basics.md").read_text().strip(),
+            "denial_codes": (data_dir / "denial_codes.md").read_text().strip()}
+
+
 # --- everything together -------------------------------------------------------------------
 
 @dataclass
@@ -215,6 +221,7 @@ class DataPack:
     docs: list[PolicyDoc]
     history_rows_raw: int
     history_dups_removed: int
+    reference: dict[str, str] = field(default_factory=dict)
 
 
 def load_all(data_dir: Path = DATA_DIR) -> DataPack:
@@ -229,4 +236,5 @@ def load_all(data_dir: Path = DATA_DIR) -> DataPack:
         docs=load_policy_docs(data_dir / "payers"),
         history_rows_raw=len(history) + removed,
         history_dups_removed=removed,
+        reference=load_reference(data_dir),
     )

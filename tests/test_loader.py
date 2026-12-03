@@ -4,7 +4,7 @@ import pytest
 
 from src.evaluator import EVAL_FRACTION, check_split, make_split
 from src.loader import (PAYER_ALIASES, aggregate_evv, load_auths, load_evv, load_history,
-                        load_to_check, parse_dates, parse_policy_doc)
+                        load_reference, load_to_check, parse_dates, parse_policy_doc)
 from tests.conftest import CLAIM_COLS, HISTORY_COLS
 
 
@@ -193,6 +193,13 @@ def test_unnumbered_heading_falls_back_to_its_title():
 def test_bulletin_is_one_section_named_by_issue():
     doc = parse_policy_doc(BULLETIN, "PY01", "bulletin", "PY01_northwind_bulletin_2026-07.md")
     assert ids(doc) == ["PY01 bulletin 2026-07"] and "Extended timely filing" in doc.sections[0].text
+
+
+def test_reference_articles_load_verbatim_without_surrounding_whitespace(tmp_path):
+    (tmp_path / "billing_basics.md").write_text("# Basics\n\nA visit belongs to the clock-in date.\n")
+    (tmp_path / "denial_codes.md").write_text("| D01 | No verified EVV |\n")
+    assert load_reference(tmp_path) == {"billing_basics": "# Basics\n\nA visit belongs to the clock-in date.",
+                                        "denial_codes": "| D01 | No verified EVV |"}
 
 
 # --- dev/eval split --------------------------------------------------------------------------
