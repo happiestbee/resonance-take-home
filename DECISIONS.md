@@ -146,3 +146,42 @@
 | Unrecorded failed parses | ~$0.0016 |
 | Diagnosis call | $0.0008 |
 | Re-triage of the 3 newly flagged claims | $0.0019 |
+
+## Review queue redesign: more readable, more informative
+I checked the layout itself for the first time, using screenshots from headless Chromium driven by Playwright from a script outside the repo; nothing was added to requirements. Each problem found, and what changed:
+- **The default red accent clashed with "denied" red.** A blue accent now comes from `.streamlit/config.toml`, so red only ever means a predicted denial. The Deploy toolbar is hidden.
+- **Raw column names and jargon in the queue table** (`claim_id`, "cache", an all-ticked "needs review" box). The table now shows:
+  - the claim;
+  - payer · service;
+  - the service date, units and billed amount;
+  - the prediction with the code's meaning (e.g. "D06 · Daily unit cap");
+  - the risk;
+  - an **Also check** column listing only the reasons beyond the denial itself (inferred rule, AI disagrees, low AI confidence, corrected claim, EVV pending, code order untested, AI call failed);
+  - the decision.
+- **No view of the batch as a whole.** A batch overview has two ranked single-hue bar charts, each with its value at the bar's tip:
+  - $ at risk by predicted denial reason;
+  - why claims are in front of a person.
+  
+  The AI's own "please review" is not counted, because it asks on most claims.
+- **The evidence a specialist would check wasn't on screen.** Each claim now shows "Evidence on file": EVV visits and status, verified minutes, the units that time supports under the payer's rounding, and the authorization's patient, service, window and units. `pipeline.claim_facts` computes these at build time from the same payload the AI sees, so the app still never reads raw data.
+- **The claim detail was hard to scan.** It now has:
+  - a verdict banner;
+  - each rule hit as a card marked "Reported code", "Also fails" or "Inferred rule";
+  - the AI's suggested fix first, with a confidence bar;
+  - a badge when the AI reads the code differently from the rules (for example "Reads it as D03, not D10").
+- **The Eval tab was walls of 1.0s.** It now has:
+  - held-out headline tiles, each with its target;
+  - a stacked bar of denials caught versus missed by the payer's reason. Every miss is an opaque D99; that caption is shown only while it is true.
+  - progress-bar columns for per-payer results and the AI checks;
+  - a table of where the AI and the rules disagreed.
+- **Chart colors are validated, not eyeballed.** The two-series chart uses categorical slots 1 and 2 (blue and orange), checked with the palette validator: colorblind ΔE 26.6, normal-vision ΔE 35.2. The orange is below 3:1 contrast against white, so the chart prints the counts and offers a table view.
+- **Screenshots caught three things the tests could not:**
+  - a bar label clipped at the chart edge;
+  - a stacked chart whose fixed height compressed the rows and dropped every other label (now sized per row);
+  - table columns pushed off-screen.
+- **Tests:** 258 passing. One app-test assertion was updated to the reworded disagreement sentence; its meaning is unchanged (rules 1, AI 0). New tests cover:
+  - the build-time facts;
+  - the evidence panel;
+  - the Also check column;
+  - the overview charts;
+  - the disagreement badge.

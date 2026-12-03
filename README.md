@@ -53,7 +53,7 @@ You need Python 3.11+. Put the provided data pack in `data/` (it is not committe
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
-pytest -q                                                    # 253 tests, no network, $0
+pytest -q                                                    # 258 tests, no network, $0
 python -m src.evaluator --split-report                       # verify the data and the frozen dev/eval split
 python -m src.evaluator --rules-only --split dev --check-targets   # rules backtest (eval split: scored once)
 python -m src.evaluator --llm --split dev --limit 40 --check-targets  # AI triage scored on past claims (~$0.02, cached)
@@ -123,7 +123,7 @@ streamlit run app.py                                         # the review queue;
 
 ## Demo path (about 10 minutes)
 
-1. **Problem (1 min):** the 546 claims, 169 predicted denials, $17.8k at risk. These are the KPI tiles on the Review queue tab.
+1. **Problem (1 min):** the 546 claims, 169 predicted denials, $17.8k at risk. These are the KPI tiles on the Review queue tab. The batch overview below them shows which denial reasons hold the money and why claims need a person.
 2. **A denial with a fix (2 min).** The top of the queue is the highest risk × dollars. Open it to show the rules verdict, the evidence (for example verified minutes against billed units), the quoted policy, then the AI's plain-English reason, its fix and its citation.
 3. **Where a person matters (2 min):**
    - a Summit D10 claim (inferred rule, AI disagrees);
@@ -161,7 +161,8 @@ streamlit run app.py                                         # the review queue;
 **How its work was checked:**
 - a read-only inspection of the data before any design;
 - a frozen split and a one-shot eval;
-- tests with a pass and a fail case for every rule and schema: 253 tests, none weakened to make them pass;
+- tests with a pass and a fail case for every rule and schema: 258 tests, none weakened to make them pass;
+- screenshots of the running app in a headless browser, to check the layout itself (tests only check content);
 - an evaluation of the AI against real outcomes;
 - reading the model's outputs by hand.
 

@@ -17,10 +17,10 @@ from pathlib import Path
 
 import pandas as pd
 
-from src.llm_triage import (MODEL, BudgetError, MissingApiKey, TriageOutcome, Triager,
+from src.llm_triage import (MODEL, BudgetError, MissingApiKey, TriageOutcome, Triager, build_payload,
                             check_budget, select_for_triage)
 from src.loader import load_all
-from src.rules import Context, RuleVerdict, replay
+from src.rules import PAYER_RULES, Context, RuleVerdict, replay, supported_units
 
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUT_DIR = ROOT / "outputs"
@@ -44,7 +44,23 @@ def _jsonable_claim(claim: dict) -> dict:
     return {k: (f"{v:%Y-%m-%d}" if isinstance(v, pd.Timestamp) else v) for k, v in claim.items()}
 
 
-def write_outputs(items: list[tuple[dict, RuleVerdict]], outcomes: dict[str, TriageOutcome], out_dir: Path) -> None:
+ROUNDING_NOTE = {"8_minute": "8-minute rule", "floor": "whole 15-minute units"}
+
+
+def claim_facts(claim: dict, verdict: RuleVerdict, ctx: Context) -> dict:
+    """The EVV and authorization on file for a claim (the same facts the AI is shown), plus the units the
+    verified time supports under the payer's rounding. The review queue shows them beside the rules' findings."""
+    payload = build_payload(claim, verdict, ctx)
+    evv = payload["evv"]
+    if evv is not None:
+        rounding = PAYER_RULES[claim["payer_id"]].rounding
+        evv = {**evv, "units_supported": supported_units(evv["verified_minutes"], rounding),
+               "rounding": ROUNDING_NOTE[rounding]}
+    return {"evv": evv, "authorization": payload["authorization"]}
+
+
+def write_outputs(items: list[tuple[dict, RuleVerdict]], outcomes: dict[str, TriageOutcome], out_dir: Path,
+                  ctx: Context | None = None) -> None:
     out_dir.mkdir(exist_ok=True)
     flat, rich = [], []
     for claim, verdict in items:
@@ -61,7 +77,8 @@ def write_outputs(items: list[tuple[dict, RuleVerdict]], outcomes: dict[str, Tri
                      "review_reasons": ",".join(o.review_reasons) if o else "",
                      "triage_error": o.error if o else ""})
         rich.append({"claim": c, "verdict": verdict.model_dump(), "needs_review": needs_review,
-                     "triage": o.model_dump() if o else None})
+                     "triage": o.model_dump() if o else None,
+                     "facts": claim_facts(claim, verdict, ctx) if ctx is not None else None})
     pd.DataFrame(flat).to_csv(out_dir / "results.csv", index=False)
     (out_dir / "review_queue.json").write_text(json.dumps(rich, indent=2, default=str))
 
@@ -101,9 +118,10 @@ def build_rules_outputs(out_dir: Path | None = None) -> None:
     """Rules run ($0, no new LLM calls): enough to populate the review queue, plus any cached AI triage."""
     pack = load_all()
     items = claim_items(pack, replay(pack))
+    ctx = Context.from_pack(pack)
     outcomes: dict[str, TriageOutcome] = {}
-    attach_cached(items, outcomes, Triager(pack.docs, pack.reference, Context.from_pack(pack)))
-    write_outputs(items, outcomes, out_dir or OUTPUT_DIR)
+    attach_cached(items, outcomes, Triager(pack.docs, pack.reference, ctx))
+    write_outputs(items, outcomes, out_dir or OUTPUT_DIR, ctx)
 
 
 def append_decision(out_dir: Path, claim_id: str, decision: str, reason: str = "", reviewer: str = "",
@@ -157,7 +175,8 @@ def main(argv: list[str] | None = None) -> int:
     items = claim_items(pack, verdicts)
     summarize_rules(items)
     outcomes: dict[str, TriageOutcome] = {}
-    triager = Triager(pack.docs, pack.reference, Context.from_pack(pack))
+    ctx = Context.from_pack(pack)
+    triager = Triager(pack.docs, pack.reference, ctx)
 
     if not args.rules_only:
         chosen = select_for_triage(items, None if args.all else args.limit)
@@ -194,7 +213,7 @@ def main(argv: list[str] | None = None) -> int:
     attached = attach_cached(items, outcomes, triager)
     if attached:
         print(f"cache   {attached} more AI triage result(s) from earlier runs added to the queue (no API calls)")
-    write_outputs(items, outcomes, OUTPUT_DIR)
+    write_outputs(items, outcomes, OUTPUT_DIR, ctx)
     print(f"wrote   {OUTPUT_DIR / 'results.csv'} and {OUTPUT_DIR / 'review_queue.json'}")
     if args.out:
         write_predictions(items, args.out)

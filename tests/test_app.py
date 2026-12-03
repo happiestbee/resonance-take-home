@@ -103,7 +103,7 @@ def queue_dir(tmp_path, monkeypatch):
              (corrected, evaluate_claim(corrected, CTX, State.empty()))]
     outcome = triager(tmp_path, FakeClient(good())).triage(D09_CLAIM, D09_VERDICT)
     out = tmp_path / "out"
-    pipeline.write_outputs(items, {"C1": outcome}, out)
+    pipeline.write_outputs(items, {"C1": outcome}, out, CTX)
     monkeypatch.setattr(pipeline, "OUTPUT_DIR", out)
     return out
 
@@ -135,6 +135,43 @@ def test_the_detail_shows_the_rules_evidence_policy_and_the_ai_second_reading(qu
     assert "127 verified minutes" in text                                         # the evidence behind it
     assert "PY01 manual §4.3" in text                                             # the citation
     assert "Reduce units from 9 to 8" in text                                     # the AI's suggested fix
+
+
+def test_claim_facts_give_the_evidence_on_file_and_the_units_it_supports():
+    facts = pipeline.claim_facts(D09_CLAIM, D09_VERDICT, CTX)
+    assert facts["evv"]["verified_minutes"] == 127 and facts["evv"]["units_supported"] == 8     # Northwind 8-minute rule
+    assert facts["evv"]["rounding"] == "8-minute rule" and facts["authorization"]["auth_id"] == "AUTH1"
+    no_visit = {**D09_CLAIM, "date_of_service": pd.Timestamp("2026-07-02")}
+    assert pipeline.claim_facts(no_visit, D09_VERDICT, CTX)["evv"] is None
+
+
+def test_the_detail_shows_the_evidence_on_file_next_to_the_claim(queue_dir):
+    text = " ".join(e.value for e in run_app().markdown)
+    assert "Evidence on file" in text and "127 minutes" in text and "8 (8-minute rule)" in text
+    assert "AUTH1" in text and "Units authorized" in text
+
+
+def test_the_queue_table_names_the_code_and_the_extra_reasons_to_look(queue_dir):
+    at = run_app()
+    at.radio(key="view").set_value("All claims").run()
+    df = at.dataframe[0].value.set_index("claim_id")
+    assert df.loc["C1", "prediction"] == "D09 · Units exceed EVV time" and df.loc["C2", "prediction"] == "Paid"
+    assert df.loc["C3", "also"] == "Corrected claim" and df.loc["C1", "also"] == ""          # the denial itself is not repeated
+
+
+def test_the_batch_overview_charts_money_at_risk_and_why_claims_need_a_person(queue_dir):
+    at = run_app()
+    assert len(at.get("vega_lite_chart")) == 2 and not at.exception
+    assert any("$ at risk by predicted denial reason" in m.value for m in at.markdown)
+
+
+def test_an_ai_reading_that_disagrees_with_the_rules_is_badged(tmp_path, monkeypatch):
+    other = triager(tmp_path, FakeClient(good(predicted_denial_code="D07"))).triage(D09_CLAIM, D09_VERDICT)
+    out = tmp_path / "out"
+    pipeline.write_outputs([(full_claim(D09_CLAIM), D09_VERDICT)], {"C1": other}, out, CTX)
+    monkeypatch.setattr(pipeline, "OUTPUT_DIR", out)
+    text = " ".join(e.value for e in run_app().markdown)
+    assert "Reads it as D07, not D09" in text
 
 
 def test_approve_writes_a_log_row_and_the_queue_shows_the_decision(queue_dir):
@@ -217,7 +254,7 @@ def test_the_evaluation_tab_shows_the_ai_evaluation_and_who_was_right(queue_dir)
     at = run_app()
     assert not at.exception and not any("No AI evaluation yet" in i.value for i in at.info)
     text = " ".join(e.value for e in at.markdown)
-    assert "payer sided with the rules 1 times and with the AI 0 times" in text
+    assert "The payer agreed with the rules on 1 of them and with the AI on 0" in text
 
 
 def test_the_evaluation_tab_shows_dev_and_eval_metrics_when_present(queue_dir):
