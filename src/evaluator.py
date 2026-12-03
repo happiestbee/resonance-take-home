@@ -1,11 +1,16 @@
-"""Dev/eval split, data sanity checks, and (from slice 2) the rules backtest.
+"""Dev/eval split, data sanity checks and the rules backtest.
 
 The split is made once, written to `splits/dev_eval_split.csv` and then frozen: later runs
 load it and verify it still matches the history instead of regenerating it.
+
+"Denied" is the positive class. Metrics are reported on RAW labels (exactly the payer's codes) and
+NORMALIZED labels (Summit's "amendment 3" denials coded D99 are counted as D10, and opaque D99
+denials such as "contact payer" are left out of code accuracy but still count against recall).
 """
 from __future__ import annotations
 
 import argparse
+import json
 import random
 import sys
 from pathlib import Path
@@ -13,10 +18,15 @@ from pathlib import Path
 import pandas as pd
 
 from src.loader import DataPack, load_all
+from src.rules import replay, verdicts_frame
 
-SPLIT_PATH = Path(__file__).resolve().parent.parent / "splits" / "dev_eval_split.csv"
+ROOT = Path(__file__).resolve().parent.parent
+SPLIT_PATH = ROOT / "splits" / "dev_eval_split.csv"
+OUTPUT_DIR = ROOT / "outputs"
 SEED = 42
 EVAL_FRACTION = 0.30
+
+TARGETS = {"precision": 0.95, "recall": 0.90, "false_positive_rate": 0.02, "code_accuracy": 0.90}
 
 # Row counts and headline numbers of the data pack, as found by the read-only inspection.
 EXPECTED = {
@@ -118,12 +128,133 @@ def split_report() -> int:
     return 0
 
 
+# --- metrics ----------------------------------------------------------------------------------
+
+def label_columns(df: pd.DataFrame) -> pd.DataFrame:
+    """Add the label views used for scoring: raw, normalized, and whether a denial is opaque."""
+    out = df.copy()
+    out["predicted"] = out["predicted_code"].replace("", "PAID")
+    amendment = (out["outcome"] == "D99") & out["remark"].str.contains("amendment 3", case=False)
+    out["actual_norm"] = out["outcome"].where(~amendment, "D10")
+    out["opaque"] = (out["outcome"] == "D99") & ~amendment
+    return out
+
+
+def _ratio(num: float, den: float) -> float | None:
+    return round(num / den, 4) if den else None
+
+
+def compute_metrics(df: pd.DataFrame) -> dict:
+    """df needs: outcome, remark, predicted_code, payer_id, billed_amount (one row per scored claim)."""
+    d = label_columns(df)
+    actual_denied, pred_denied = d["outcome"] != "PAID", d["predicted"] != "PAID"
+    tp, fp = int((actual_denied & pred_denied).sum()), int((~actual_denied & pred_denied).sum())
+    fn, tn = int((actual_denied & ~pred_denied).sum()), int((~actual_denied & ~pred_denied).sum())
+    caught = d[actual_denied & pred_denied]
+    scored = caught[~caught["opaque"]]
+    metrics = {
+        "claims": len(d), "denied": int(actual_denied.sum()), "tp": tp, "fp": fp, "fn": fn, "tn": tn,
+        "precision": _ratio(tp, tp + fp), "recall": _ratio(tp, tp + fn),
+        "false_positive_rate": _ratio(fp, fp + tn),
+        "code_accuracy_raw": _ratio(int((caught["predicted"] == caught["outcome"]).sum()), len(caught)),
+        "code_accuracy": _ratio(int((scored["predicted"] == scored["actual_norm"]).sum()), len(scored)),
+        "dollar_recall": _ratio(d.loc[actual_denied & pred_denied, "billed_amount"].sum(),
+                                d.loc[actual_denied, "billed_amount"].sum()),
+        "opaque_d99_denials": int((d["opaque"]).sum()),
+        "recall_ceiling": _ratio(int(actual_denied.sum() - d["opaque"].sum()), int(actual_denied.sum())),
+    }
+    by_payer = {}
+    for payer, g in d.groupby("payer_id"):
+        ad, pdn = g["outcome"] != "PAID", g["predicted"] != "PAID"
+        by_payer[payer] = {
+            "claims": len(g), "denied": int(ad.sum()),
+            "precision": _ratio(int((ad & pdn).sum()), int(pdn.sum())),
+            "recall": _ratio(int((ad & pdn).sum()), int(ad.sum())),
+            "false_positive_rate": _ratio(int((~ad & pdn).sum()), int((~ad).sum())),
+        }
+    by_code = {}
+    for code in sorted((set(d["actual_norm"]) | set(d["predicted"])) - {"PAID"}):
+        exact = int(((d["predicted"] == code) & (d["actual_norm"] == code)).sum())
+        n_pred, n_actual = int((d["predicted"] == code).sum()), int((d["actual_norm"] == code).sum())
+        by_code[code] = {"actual": n_actual, "predicted": n_pred, "exact": exact,
+                         "precision": _ratio(exact, n_pred), "recall": _ratio(exact, n_actual)}
+    confusion = {a: {p: int(n) for p, n in row.items() if n}
+                 for a, row in pd.crosstab(d["outcome"], d["predicted"]).to_dict("index").items()}
+    return {**metrics, "by_payer": by_payer, "by_code": by_code, "confusion_raw_actual_to_predicted": confusion}
+
+
+def check_targets(metrics: dict) -> list[str]:
+    failures = []
+    for name, target in TARGETS.items():
+        value = metrics[name]
+        ok = value is not None and (value <= target if name == "false_positive_rate" else value >= target)
+        if not ok:
+            failures.append(f"{name} = {value}, target {'<=' if name == 'false_positive_rate' else '>='} {target}")
+    return failures
+
+
+def print_metrics(name: str, m: dict) -> None:
+    print(f"\n== {name} ==")
+    print(f"claims {m['claims']}  denied {m['denied']}  |  TP {m['tp']}  FP {m['fp']}  FN {m['fn']}  TN {m['tn']}")
+    print(f"precision {m['precision']}   recall {m['recall']} (ceiling {m['recall_ceiling']}: "
+          f"{m['opaque_d99_denials']} opaque D99)   false-positive rate {m['false_positive_rate']}")
+    print(f"code accuracy: normalized {m['code_accuracy']} | raw {m['code_accuracy_raw']}   "
+          f"denied-$ recall {m['dollar_recall']}")
+    print("by payer: " + "; ".join(f"{p} P={v['precision']} R={v['recall']} FPR={v['false_positive_rate']} (n={v['claims']})"
+                                   for p, v in m["by_payer"].items()))
+    print("by code (normalized actual): " + "; ".join(
+        f"{c} {v['exact']}/{v['actual']} caught, precision {v['precision']}" for c, v in m["by_code"].items()))
+
+
+def run_backtest(split_name: str, check: bool, allow_rerun: bool) -> int:
+    pack = load_all()
+    split = ensure_split(pack.history)
+    guard = OUTPUT_DIR / "metrics_eval.json"
+    if split_name == "eval" and guard.exists() and not allow_rerun:
+        print(f"refusing to re-run the eval split: {guard} already exists (eval is scored once). "
+              "Use --allow-eval-rerun only if you are deliberately re-measuring.")
+        return 2
+
+    ids = set(split.loc[split["split"] == split_name, "claim_id"])
+    history = pack.history[pack.history["claim_id"].isin(ids)][
+        ["claim_id", "payer_id", "outcome", "remark", "billed_amount", "status"]]
+    results, all_metrics = None, {}
+    for mode, actual_state in (("production", True), ("free_running", False)):
+        v = verdicts_frame(replay(pack, actual_state=actual_state))
+        scored = history.merge(v[v["source"] == "history"], on="claim_id")
+        all_metrics[mode] = compute_metrics(scored)
+        if mode == "production":
+            results = scored
+    print(f"rules-only backtest on the {split_name.upper()} split "
+          f"({len(ids)} claims; stateful rules replay the full chronology)")
+    print_metrics("production state (earlier claims' real outcomes feed D02/D05/D06)", all_metrics["production"])
+    print_metrics("free-running state (predictions feed the state; harsher)", all_metrics["free_running"])
+
+    OUTPUT_DIR.mkdir(exist_ok=True)
+    results.to_csv(OUTPUT_DIR / f"results_{split_name}.csv", index=False)
+    (OUTPUT_DIR / f"metrics_{split_name}.json").write_text(json.dumps(all_metrics, indent=2))
+
+    if check:
+        failures = check_targets(all_metrics["production"])
+        if failures:
+            print("\nTARGETS MISSED:\n - " + "\n - ".join(failures))
+            return 1
+        print(f"\nTARGETS MET: {', '.join(f'{k} {v}' for k, v in TARGETS.items())}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m src.evaluator")
     ap.add_argument("--split-report", action="store_true", help="load data, verify counts, create/verify the frozen split")
+    ap.add_argument("--rules-only", action="store_true", help="backtest the deterministic rules (no LLM, $0)")
+    ap.add_argument("--split", choices=["dev", "eval"], default="dev", help="which claims to score (default dev)")
+    ap.add_argument("--check-targets", action="store_true", help="exit 1 if any target metric is missed")
+    ap.add_argument("--allow-eval-rerun", action="store_true", help="re-run the eval split after it was already scored")
     args = ap.parse_args(argv)
     if args.split_report:
         return split_report()
+    if args.rules_only:
+        return run_backtest(args.split, args.check_targets, args.allow_eval_rerun)
     ap.print_help()
     return 2
 
