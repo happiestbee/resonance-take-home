@@ -50,7 +50,7 @@ Past claims with known outcomes, split 70/30 stratified by payer × outcome (see
 - **Recall stops at ~94.5% on purpose:** 5.5% of denials are coded D99 with remarks like "contact payer", with no visible cause. Every other denial in the held-out set was caught.
 - "Code accuracy" counts Summit's "amendment 3" denials as D10 even where the payer coded them D99; the raw figure is the strict one.
 - **Read this honestly:** the data are synthetic and their outcomes follow rules much like these, so these scores are an upper bound for real payers, not a forecast.
-- **AI triage cost** (measured on 15 live calls): about $0.00042 per claim, roughly $0.14 per 1,000 claims, about $0.08 to triage all 181 flagged claims.
+- **AI triage, all 181 flagged claims:** 0 failures, 0 invalid citations, **$0.089 in total** (about $0.0005 per claim, roughly $0.16 per 1,000 claims at the observed 33% flagged rate). A person is asked to review 133 of the 181. Haiku disagreed with the rules on 11 claims, all Summit's inferred D10 rule, where it preferred a documented rule that also fired; the rules' order is learned from history, which the model does not see.
 
 On the 546 unsubmitted claims the rules predict 169 denials ($17.8k at risk): D01 28, D02 13, D03 26, D04 2, D05 27, D06 18, D07 9, D08 5, D09 24, D10 17.
 

@@ -37,10 +37,10 @@ CACHE_DIR = Path(__file__).resolve().parent.parent / ".cache"
 # $ per million tokens, Haiku 5.5 for prompts up to 100K tokens. Cache read = 0.1x input and a
 # 5-minute cache write = 1.25x input (published multiples; the real bill is whatever `usage` says).
 PRICE_IN, PRICE_OUT, PRICE_CACHE_READ, PRICE_CACHE_WRITE = 0.10, 0.50, 0.01, 0.125
-# Calibrated on the first live 15-claim run: a 4,038-token cached prefix, ~506 uncached claim tokens and
-# ~656 output tokens per call (the first guesses of 3.5 chars/token and 350 output tokens under-estimated).
+# Calibrated on live runs: a 4,038-token cached prefix and ~510 uncached claim tokens per call. Output
+# averaged 656 tokens over the first 15 calls but 797 over the 166 calls of the full run, so use 800.
 CHARS_PER_TOKEN = 2.3
-EST_OUTPUT_TOKENS = 650
+EST_OUTPUT_TOKENS = 800
 
 DenialCode = Literal["D01", "D02", "D03", "D04", "D05", "D06", "D07", "D08", "D09", "D10", "D99", "NONE"]
 RISK_RANK = {"LOW": 0, "MEDIUM": 1, "HIGH": 2}

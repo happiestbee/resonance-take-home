@@ -61,3 +61,12 @@
 - Streamlit 1.68 deprecates `use_container_width`; the app uses `width="stretch"`.
 - CLAUDE.md "Commands" section updated now that the scaffolding exists.
 - `data/`, the exercise PDF and the DOCX remain untracked, so a fresh clone needs the data pack placed in `data/`; the tests that need it skip when it is absent.
+
+## Full triage run — all 181 flagged unsubmitted claims (approved by the user)
+- Approval and guardrails: the printed estimate was ~$0.068 for 166 live calls (15 already cached) against the ~$0.08 approved; run with `--all --approve-cost`. Total spend on the API for this project: $0.0068 (15-claim check) + $0.0820 = **$0.0888**.
+- Result: 181/181 triaged, 166 live calls, 0 fallbacks, 0 invalid citations. Tokens for the 166 calls: 87,318 uncached in, 132,234 out, 666,270 cache-read, 4,038 cache-write. Output averaged 797 tokens per call (656 on the first 15), $0.00049 per call.
+- The estimate was ~20% low ($0.068 vs $0.082) because 15 calls was too small a sample for output length. `EST_OUTPUT_TOKENS` raised to 800. Measured projections: ~$0.16 per 1,000 claims at the 33% flagged rate; ~$0.49 per 1,000 if every claim were triaged.
+- Confidence: mean 0.86, minimum 0.50, 36 claims below 0.75. 133 of 181 require human review, every one of them including a `model_requested_review`; the model asks for review on most claims (D01 28/28, D05 25/27, D10 17/17, D03 20/26, but D09 only 6/24, D04 0/2), so it is a weak signal and the code-side guards remain the control.
+- **All 11 disagreements with the rules are Summit's inferred D10.** In 10 the claim also tripped a documented rule (D09 ×6, D03 ×3, D02 ×1) and Haiku chose that over D10; in 1 it said NONE for a single-hit D10. The 6 single-hit D10 claims all agree. The model cannot know that, in the history, Summit reports D10 ahead of D09 (the payer-specific order was learned from data and is not in the prompt), and it is sceptical of an unpublished rule, which is a defensible reading. No prediction changed: the rules are authoritative and the inferred-rule flag already sent all 18 D10-flagged claims to a person.
+- Possible v2 follow-up, not done: put each payer's learned precedence order in the (cached) prompt so the model's second reading is comparable, and measure whether the disagreements fall.
+- Predictions unchanged: `predictions.csv` is produced by the rules only and was identical after this run.
