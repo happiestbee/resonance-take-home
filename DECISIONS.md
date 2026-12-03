@@ -20,3 +20,10 @@
 ## 2026-12-03 — Build environment
 - Branch `v1-build`; `.venv` with pandas 3.1.2, pydantic 2.14.4, anthropic 2.16.0, pytest 9.2.0, streamlit 1.68.0 (the inspection numbers above were produced on pandas 2.3.3, so slice 1 re-verifies them).
 - `data/`, the exercise PDF and the DOCX are left untracked and are not committed by the slice commits.
+
+## Slice 1 — loader and frozen split (verified)
+- Verify: `pytest -q tests/test_loader.py` (38 passed) and `python -m src.evaluator --split-report` (exit 0).
+- Inspection numbers reproduce on pandas 3.1.2: 3,862 raw rows → 3,830 unique claims (32 duplicates removed), 1,099 denied (28.7%), $377,464 billed, $114,913 denied; 546 to check; 5,076 EVV visits (5,067 patient/service/days); 780 authorizations.
+- Payer docs split into 19 citable sections (e.g. `PY01 manual §6.1`, `PY03 manual §9.3`, `PY02 bulletin 2026-08`); this is the citation whitelist for slice 3.
+- Split frozen in `splits/dev_eval_split.csv` (seed 42): dev 2,679 claims (767 denied), eval 1,151 claims (332 denied), 29 payer×outcome strata, worst deviation from 30% eval 0.50 claims. Slightly different from the plan's ~2,681/~1,149 because rounding is per stratum.
+- Loader fails loudly (unmapped payer, unparseable date, same claim_id with different content, status/denial_code disagreement) instead of coercing.
