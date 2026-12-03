@@ -36,8 +36,10 @@ Maintain a clean, auditable boundary:
 - **Verification:** Every deterministic rule and Pydantic schema must have `pytest` tests (pass + fail cases). Never alter or weaken a failing test to make it pass.
 - **Decision log:** Append major scope choices, rules-vs-AI boundaries, and evaluation numbers to `DECISIONS.md` as we go.
 
-## Commands (Update after scaffolding)
+## Commands (run inside the `.venv`: `source .venv/bin/activate`)
 - Tests: `pytest -q`
-- Rules backtest: `python -m src.evaluator --rules-only`
-- Sample pipeline: `python -m src.pipeline --limit 15`
+- Data check + frozen split: `python -m src.evaluator --split-report`
+- Rules backtest: `python -m src.evaluator --rules-only --split dev --check-targets` (`--split eval` is a one-time run; it refuses to repeat without `--allow-eval-rerun`)
+- Predictions, rules only, $0: `python -m src.pipeline --rules-only --all --out predictions.csv`
+- Sample pipeline with Haiku triage: `python -m src.pipeline --limit 15` (`--dry-run` prints the estimate only; more than 50 live calls need `--approve-cost`)
 - Demo UI: `streamlit run app.py`

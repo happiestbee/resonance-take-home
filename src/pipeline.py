@@ -65,6 +65,71 @@ def write_outputs(items: list[tuple[dict, RuleVerdict]], outcomes: dict[str, Tri
     (out_dir / "review_queue.json").write_text(json.dumps(rich, indent=2, default=str))
 
 
+# --- the human-in-the-loop layer: priority and the review log -----------------------------------------------
+
+DECISIONS = ("approve", "override", "hold")
+REVIEW_LOG_COLUMNS = ["timestamp", "claim_id", "decision", "reason", "reviewer", "predicted_code", "triage_source"]
+RISK_WEIGHT = {"HIGH": 3, "MEDIUM": 2, "LOW": 1}
+
+
+def record_risk(rec: dict) -> str:
+    """The AI's risk level when the claim was triaged, otherwise what the rules imply."""
+    if rec["triage"]:
+        return rec["triage"]["triage"]["risk_level"]
+    v = rec["verdict"]
+    return "HIGH" if v["predicted_status"] == "denied" else ("MEDIUM" if v["review_flags"] else "LOW")
+
+
+def priority_score(rec: dict) -> float:
+    """Queue order: risk weight x dollars, so a high-value likely denial comes first."""
+    return RISK_WEIGHT[record_risk(rec)] * float(rec["claim"]["billed_amount"])
+
+
+def attach_cached(items: list[tuple[dict, RuleVerdict]], outcomes: dict[str, TriageOutcome], triager: Triager) -> int:
+    """Add every AI triage already saved in .cache/ to the queue. A cache read makes no API call and costs $0,
+    so a rules-only rebuild never wipes explanations that were paid for earlier."""
+    added = 0
+    for claim, verdict in items:
+        if claim["claim_id"] not in outcomes and verdict.needs_llm and triager.is_cached(claim, verdict):
+            outcomes[claim["claim_id"]] = triager.triage(claim, verdict)
+            added += 1
+    return added
+
+
+def build_rules_outputs(out_dir: Path | None = None) -> None:
+    """Rules run ($0, no new LLM calls): enough to populate the review queue, plus any cached AI triage."""
+    pack = load_all()
+    items = claim_items(pack, replay(pack))
+    outcomes: dict[str, TriageOutcome] = {}
+    attach_cached(items, outcomes, Triager(pack.docs, pack.reference, Context.from_pack(pack)))
+    write_outputs(items, outcomes, out_dir or OUTPUT_DIR)
+
+
+def append_decision(out_dir: Path, claim_id: str, decision: str, reason: str = "", reviewer: str = "",
+                    predicted_code: str = "", triage_source: str = "") -> dict:
+    """Record a specialist's decision. Nothing is submitted or edited; this is only a log."""
+    if decision not in DECISIONS:
+        raise ValueError(f"decision must be one of {DECISIONS}")
+    if decision == "override" and not reason.strip():
+        raise ValueError("an override needs a reason")
+    row = {"timestamp": pd.Timestamp.now().isoformat(timespec="seconds"), "claim_id": claim_id,
+           "decision": decision, "reason": reason.strip(), "reviewer": reviewer.strip(),
+           "predicted_code": predicted_code, "triage_source": triage_source}
+    out_dir.mkdir(exist_ok=True)
+    path = out_dir / "review_log.csv"
+    pd.DataFrame([row], columns=REVIEW_LOG_COLUMNS).to_csv(path, mode="a", header=not path.exists(), index=False)
+    return row
+
+
+def latest_decisions(out_dir: Path) -> dict[str, dict]:
+    """The most recent decision per claim (the log is append-only, so history is kept)."""
+    path = out_dir / "review_log.csv"
+    if not path.exists():
+        return {}
+    log = pd.read_csv(path, dtype=str, keep_default_na=False)
+    return {r["claim_id"]: r for r in log.to_dict("records")}
+
+
 def summarize_rules(items: list[tuple[dict, RuleVerdict]]) -> None:
     n = len(items)
     denied = [(c, v) for c, v in items if v.predicted_status == "denied"]
@@ -91,10 +156,10 @@ def main(argv: list[str] | None = None) -> int:
     items = claim_items(pack, verdicts)
     summarize_rules(items)
     outcomes: dict[str, TriageOutcome] = {}
+    triager = Triager(pack.docs, pack.reference, Context.from_pack(pack))
 
     if not args.rules_only:
         chosen = select_for_triage(items, None if args.all else args.limit)
-        triager = Triager(pack.docs, pack.reference, Context.from_pack(pack))
         est = triager.estimate(chosen)
         print(f"triage  {MODEL}: {est['selected']} flagged claims selected, {est['cached']} cached, {est['calls']} live calls")
         if est["calls"]:
@@ -122,6 +187,9 @@ def main(argv: list[str] | None = None) -> int:
               f"| cost ${sum(o.cost_usd for o in got):.4f}")
         print(f"        human review required on {sum(o.triage.requires_human_review for o in got)} of {len(got)} triaged claims")
 
+    attached = attach_cached(items, outcomes, triager)
+    if attached:
+        print(f"cache   {attached} more AI triage result(s) from earlier runs added to the queue (no API calls)")
     write_outputs(items, outcomes, OUTPUT_DIR)
     print(f"wrote   {OUTPUT_DIR / 'results.csv'} and {OUTPUT_DIR / 'review_queue.json'}")
     if args.out:
